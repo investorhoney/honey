@@ -220,6 +220,16 @@
     font-size:10.5px;font-weight:700;color:#a7b6da;background:rgba(255,255,255,.07);
     border:1px solid var(--line);border-radius:6px;padding:1px 6px;
   }
+  .newsitem .nactions{
+    display:flex;align-items:center;gap:6px;margin-top:9px;flex-wrap:wrap;
+  }
+  .newsitem .nactions .npress{margin-left:0;padding:2px 6px}
+  .newsitem .nlink{
+    font-size:11.5px;font-weight:750;color:#a9b8e8;text-decoration:none;
+    border:1px solid var(--line);border-radius:9px;padding:4px 9px;background:rgba(255,255,255,.04);
+    white-space:nowrap;transition:all .16s;
+  }
+  .newsitem .nlink:hover{color:#fff;background:rgba(140,155,255,.18);border-color:rgba(140,155,255,.35)}
   .newsfoot{margin-top:14px;padding-top:11px;border-top:1px dashed rgba(255,255,255,.09);font-size:11px;color:var(--muted-2);line-height:1.6}
   .newsfoot b{color:#a9b8da;font-weight:700}
   @media (max-width:760px){
@@ -229,6 +239,8 @@
     .newsitem{padding:11px 12px;border-radius:14px;gap:9px}
     .newsitem h3{font-size:13.6px}
     .newsitem p{font-size:12.3px;line-height:1.58}
+    .newsitem .nactions{margin-top:8px;gap:5px}
+    .newsitem .nlink{font-size:11px;padding:3.5px 8px}
     .newshead .newslink{font-size:11px;padding:7px 10px}
     .newscats{margin:0 -14px 12px;padding-left:14px;padding-right:14px}
     .newscats .chip{font-size:11.2px;padding:6px 10px}
@@ -5447,14 +5459,27 @@
       '<span class="ln" aria-hidden="true"></span></div>' +
       '<div class="newssec-b">' + cards + '</div></section>';
   }
+  function newsSearchUrl(it) {
+    var q = it.head ? String(it.head) : String(it.body || '').slice(0, 40);
+    if (it.head && it.press) q += ' ' + it.press;
+    q = q.replace(/\s+/g, ' ').trim();
+    if (!q) return '';
+    return 'https://search.naver.com/search.naver?where=news&query=' + encodeURIComponent(q);
+  }
   function coreBlock(rec) {
     var items = (isArr(rec.items) ? rec.items : []).slice().sort(function (a, b) { return (a.num || 0) - (b.num || 0); });
+    var blogUrl = rec.sourceUrl || 'https://blog.naver.com/abcd9361';
     var list = items.map(function (it, i) {
       var press = it.press ? '<span class="npress">' + esc(it.press) + '</span>' : '';
-      var body = it.body ? '<p>' + esc(it.body).replace(/\n/g, '<br>') + press + '</p>' : (press ? '<p>' + press + '</p>' : '');
+      var body = it.body ? '<p>' + esc(it.body).replace(/\n/g, '<br>') + '</p>' : '';
+      var surl = newsSearchUrl(it);
       return '<article class="newsitem" style="animation-delay:' + Math.min(i * 22, 260) + 'ms">' +
         '<span class="nnum">' + (it.num || i + 1) + '</span>' +
-        '<div class="nbody"><h3>' + esc(it.head || it.body || '') + '</h3>' + body + '</div></article>';
+        '<div class="nbody"><h3>' + esc(it.head || it.body || '') + '</h3>' + body +
+        '<div class="nactions">' + press +
+        (surl ? '<a class="nlink" href="' + esc(surl) + '" target="_blank" rel="noopener">기사 검색 ↗</a>' : '') +
+        '<a class="nlink" href="' + esc(blogUrl) + '" target="_blank" rel="noopener">블로그 원문 ↗</a>' +
+        '</div></div></article>';
     }).join('');
     return '<section class="newssec core" data-sec="core">' +
       '<div class="newssec-h"><span class="ico" aria-hidden="true">📰</span><h3>자전과 공전 · 핵심 10줄</h3>' +
