@@ -1,0 +1,1483 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04101c">
+<meta name="description" content="2027 쭈꾸미·갑오징어 예약 오픈 일정, 항구별 선사 도감, 나의 출조 계획과 조행 일지, 채비 체크리스트를 한 화면에서">
+<title>나만의 낚시 계획 · 선사 도감</title>
+<style>
+  :root{
+    --bg:#04101c;
+    --bg2:#061a2b;
+    --panel:rgba(255,255,255,.045);
+    --panel-2:rgba(255,255,255,.028);
+    --line:rgba(125,211,252,.14);
+    --line-2:rgba(125,211,252,.30);
+    --text:#e9f5ff;
+    --muted:#8fa9bf;
+    --muted-2:#6d879d;
+    --teal:#2dd4bf;
+    --teal-d:#0d9488;
+    --sky:#38bdf8;
+    --sky-d:#0c4a6e;
+    --amber:#fbbf24;
+    --pink:#f0abfc;
+    --cream:#F7FCFE;
+    --cream-line:#D3E8F2;
+    --cream-ink:#5A7C90;
+    --radius:18px;
+    --shadow:0 18px 44px -24px rgba(0,0,0,.9);
+    --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","맑은 고딕",system-ui,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    line-height:1.45;
+    letter-spacing:-.012em;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before,body::after{
+    content:"";position:fixed;z-index:0;pointer-events:none;filter:blur(70px);opacity:.55;
+  }
+  body::before{
+    width:520px;height:520px;left:-170px;top:-210px;border-radius:50%;
+    background:radial-gradient(circle,rgba(56,189,248,.42),transparent 68%);
+  }
+  body::after{
+    width:560px;height:560px;right:-220px;top:80px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,212,191,.30),transparent 70%);
+  }
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 16px 64px}
+
+  /* ---------- header ---------- */
+  .topbar{position:relative;z-index:2;padding:18px 0 10px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .logo{
+    width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;font-size:22px;
+    background:linear-gradient(145deg,#0ea5e9,#0d9488);
+    box-shadow:0 10px 24px -10px rgba(45,212,191,.85), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .brand h1{margin:0;font-size:17.5px;font-weight:800;letter-spacing:-.035em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand p{margin:2px 0 0;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .head-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .sync{
+    display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
+    font-size:11px;font-weight:700;border:1px solid var(--line);color:var(--muted);
+    background:rgba(255,255,255,.04);white-space:nowrap;
+  }
+  .sync i{width:7px;height:7px;border-radius:50%;background:var(--muted-2);display:inline-block}
+  .sync.on{color:#8ef4e3;border-color:rgba(45,212,191,.35);background:rgba(45,212,191,.10)}
+  .sync.on i{background:var(--teal);box-shadow:0 0 8px var(--teal)}
+  .sync.off{color:#ffd28a;border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.08)}
+  .sync.off i{background:var(--amber)}
+  .head-note{margin-left:auto;font-size:11px;color:var(--muted-2);text-align:right;line-height:1.35}
+
+  /* ---------- capsule tabbar (honey style) ---------- */
+  .tabbar{
+    position:sticky;top:0;z-index:46;
+    margin:0 -16px;padding:10px 16px 11px;
+    background:linear-gradient(180deg,rgba(4,16,28,.97) 56%,rgba(4,16,28,.86));
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid rgba(125,211,252,.08);
+  }
+  .tabbar-in{
+    display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    background:var(--cream);border:1px solid var(--cream-line);border-radius:999px;padding:6px;
+    box-shadow:0 14px 30px -20px rgba(56,189,248,.9), inset 0 1px 0 #fff;
+  }
+  .tabbar-in::-webkit-scrollbar{display:none}
+  .tab{
+    flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:7px 10px;border:0;border-radius:999px;background:transparent;cursor:pointer;
+    color:var(--cream-ink);font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.03em;
+    line-height:1.15;min-width:74px;transition:background .18s,color .18s,box-shadow .18s;
+  }
+  .tab em{font-style:normal;font-size:15px;line-height:1.05}
+  .tab span{white-space:nowrap}
+  .tab[aria-selected="true"]{
+    background:linear-gradient(145deg,#0c4a6e,#0f766e);color:#f0fdff;
+    box-shadow:0 6px 16px -8px rgba(13,148,136,.95), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+
+  /* ---------- views ---------- */
+  .view{display:none;padding-top:14px}
+  .view.active{display:block}
+  .hero{
+    position:relative;overflow:hidden;border-radius:20px;padding:16px 16px 14px;margin-bottom:14px;
+    background:linear-gradient(150deg,rgba(56,189,248,.16),rgba(13,148,136,.10) 55%,rgba(255,255,255,.03));
+    border:1px solid var(--line-2);box-shadow:var(--shadow);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-40px;bottom:-60px;width:170px;height:170px;border-radius:46%;
+    background:radial-gradient(circle,rgba(45,212,191,.28),transparent 70%);pointer-events:none;
+  }
+  .hero-k{font-size:11px;font-weight:800;letter-spacing:.08em;color:#8ef4e3;text-transform:uppercase}
+  .hero-main{margin-top:5px;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+  .hero-main b{color:#a5f3fc}
+  .hero-sub{margin-top:4px;font-size:12.5px;color:#b8d4e6}
+  .hero-stats{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+  .hstat{
+    flex:1 1 0;min-width:76px;border-radius:12px;padding:8px 10px;background:rgba(4,16,28,.45);
+    border:1px solid rgba(125,211,252,.12);text-align:center;
+  }
+  .hstat b{display:block;font-size:16px;font-weight:800;color:#eafcff;font-variant-numeric:tabular-nums}
+  .hstat span{font-size:10.5px;color:var(--muted)}
+  .hstat.warn b{color:#ffd77a}
+
+  .sec-head{display:flex;align-items:center;gap:8px;margin:18px 2px 9px}
+  .sec-head h2{margin:0;font-size:14px;font-weight:800;letter-spacing:-.02em}
+  .sec-head .count{font-size:11.5px;color:var(--muted);font-weight:700}
+  .sec-head .right{margin-left:auto;font-size:11px;color:var(--muted-2)}
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .chip{
+    border:1px solid var(--line);background:rgba(255,255,255,.045);color:#b9d3e6;
+    border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;font-family:inherit;
+    cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:background .16s,border-color .16s,color .16s;
+  }
+  .chip:active{transform:scale(.97)}
+  .chip.on{
+    background:linear-gradient(145deg,#0e7490,#0d9488);color:#f2fffe;border-color:transparent;
+    box-shadow:0 6px 16px -10px rgba(45,212,191,.9);
+  }
+  .chip.star.on{background:linear-gradient(145deg,#b45309,#d97706);color:#fff8e6}
+  .chip.sm{padding:6px 11px;font-size:12px}
+
+  .filter-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .select{
+    appearance:none;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#b9d3e6;
+    border-radius:999px;padding:7px 30px 7px 13px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,#7fb7d0 50%),linear-gradient(135deg,#7fb7d0 50%,transparent 50%);
+    background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;
+    background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+  }
+  .select:focus{outline:none;border-color:var(--line-2)}
+  .search-wrap{position:relative;flex:1;min-width:0}
+  .search-wrap::before{content:"🔍";position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:12px;opacity:.7}
+  .search{
+    width:100%;padding:9px 12px 9px 32px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(255,255,255,.05);color:var(--text);font-family:inherit;font-size:13px;
+  }
+  .search::placeholder{color:var(--muted-2)}
+  .search:focus{outline:none;border-color:var(--line-2);background:rgba(56,189,248,.08)}
+
+  /* ---------- cards ---------- */
+  .card{
+    position:relative;border-radius:var(--radius);padding:13px 14px;margin-bottom:9px;
+    background:linear-gradient(155deg,rgba(56,189,248,.085),rgba(13,148,136,.05) 55%,rgba(255,255,255,.028));
+    border:1px solid var(--line);box-shadow:0 12px 28px -26px rgba(0,0,0,.95);
+  }
+  .card.past{opacity:.6}
+  .card.soon{border-color:rgba(251,191,36,.34);background:linear-gradient(155deg,rgba(251,191,36,.10),rgba(13,148,136,.05) 60%,rgba(255,255,255,.028))}
+  .card-top{display:flex;align-items:flex-start;gap:8px}
+  .card-top .grow{flex:1;min-width:0}
+  .dd{
+    flex:0 0 auto;font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:9px;font-variant-numeric:tabular-nums;
+    background:rgba(45,212,191,.14);color:#8ef4e3;border:1px solid rgba(45,212,191,.32);white-space:nowrap;
+  }
+  .dd.soon{background:rgba(251,191,36,.16);color:#ffd77a;border-color:rgba(251,191,36,.4)}
+  .dd.past{background:rgba(255,255,255,.06);color:var(--muted);border-color:rgba(255,255,255,.08)}
+  .when{font-size:12px;color:#bcd8e8;font-weight:700;font-variant-numeric:tabular-nums}
+  .who{font-size:15.5px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+  .who .alias{font-size:11px;font-weight:600;color:var(--muted);margin-left:4px}
+  .meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;align-items:center}
+  .tag{
+    display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;
+    padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.06);color:#a9c6d9;border:1px solid rgba(255,255,255,.075);
+  }
+  .tag.port{background:rgba(56,189,248,.13);color:#9cdcff;border-color:rgba(56,189,248,.28)}
+  .tag.mine{background:rgba(45,212,191,.15);color:#8ef4e3;border-color:rgba(45,212,191,.32)}
+  .tag.plat{background:rgba(240,171,252,.13);color:#f4c9ff;border-color:rgba(240,171,252,.26)}
+  .tag.warn{background:rgba(251,191,36,.14);color:#ffd77a;border-color:rgba(251,191,36,.3)}
+  .tag.added{background:rgba(255,255,255,.05);color:var(--muted)}
+  .note{font-size:11.5px;color:var(--muted);margin-top:7px}
+  .card-foot{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .muted-note{font-size:11px;color:var(--muted-2)}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    padding:8px 13px;border-radius:10px;border:1px solid var(--line-2);background:rgba(255,255,255,.05);
+    color:#cfe9f8;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none;
+    transition:background .16s,transform .12s,border-color .16s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn.solid{background:linear-gradient(145deg,#0ea5e9,#0d9488);border-color:transparent;color:#f2fffe;box-shadow:0 8px 18px -12px rgba(45,212,191,.95)}
+  .btn.ghost{background:transparent}
+  .btn.wide{width:100%}
+  .btn.danger{color:#ffb3bf;border-color:rgba(255,107,129,.35);background:rgba(255,107,129,.08)}
+  .btn.sm{padding:6px 10px;font-size:11.5px;border-radius:9px}
+  .btn[disabled]{opacity:.5;cursor:default}
+
+  /* ---------- fleet dictionary ---------- */
+  .region-head{
+    display:flex;align-items:baseline;gap:7px;margin:16px 2px 8px;
+    padding-bottom:6px;border-bottom:1px dashed rgba(125,211,252,.16);
+  }
+  .region-head b{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  .region-head span{font-size:11px;color:var(--muted)}
+  .region-head em{margin-left:auto;font-style:normal;font-size:11px;color:var(--muted-2)}
+  .region-head.mine b::before{content:"●";color:var(--teal);font-size:9px;margin-right:5px;vertical-align:1px}
+  .fleet-card{
+    border-radius:16px;margin-bottom:8px;border:1px solid var(--line);
+    background:linear-gradient(155deg,rgba(56,189,248,.07),rgba(255,255,255,.028));
+    overflow:hidden;
+  }
+  .fleet-card.recorded{border-color:rgba(45,212,191,.3)}
+  .fleet-top{display:flex;gap:9px;align-items:flex-start;padding:12px 13px;cursor:pointer}
+  .fleet-top:active{background:rgba(255,255,255,.03)}
+  .fleet-main{flex:1;min-width:0}
+  .fleet-name{font-size:14.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .fleet-name .rc{font-size:11px;color:var(--amber);font-weight:800}
+  .fleet-meta{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .fleet-side{text-align:right;flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+  .status-pill{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:7px;border:1px solid transparent;white-space:nowrap}
+  .s-none{background:rgba(255,255,255,.06);color:var(--muted);border-color:rgba(255,255,255,.08)}
+  .s-wish{background:rgba(240,171,252,.14);color:#f4c9ff;border-color:rgba(240,171,252,.3)}
+  .s-booked{background:rgba(45,212,191,.16);color:#8ef4e3;border-color:rgba(45,212,191,.36)}
+  .s-visited{background:rgba(56,189,248,.16);color:#a5e3ff;border-color:rgba(56,189,248,.34)}
+  .stars-view{font-size:11px;color:var(--amber);letter-spacing:.5px;white-space:nowrap}
+  .stars-view .off{color:rgba(255,255,255,.16)}
+  .fleet-memo{padding:0 13px 11px;font-size:11.5px;color:#a9c6d9;white-space:pre-wrap;word-break:break-word}
+  .fleet-memo.empty{display:none}
+  .editor{display:none;padding:0 13px 13px;border-top:1px solid rgba(125,211,252,.1);margin-top:0}
+  .fleet-card.open .editor{display:block}
+  .fleet-card.open .fleet-top{background:rgba(56,189,248,.06)}
+  .ed-row{margin-top:11px}
+  .ed-label{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--muted-2);text-transform:uppercase;margin-bottom:6px}
+  .seg{display:flex;gap:5px;flex-wrap:wrap}
+  .seg button{
+    flex:1 1 0;min-width:62px;padding:7px 6px;border-radius:9px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--muted);font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
+  }
+  .seg button.on{color:#f2fffe;border-color:transparent;background:linear-gradient(145deg,#0e7490,#0d9488)}
+  .seg button[data-v="wish"].on{background:linear-gradient(145deg,#7e22ce,#a21caf)}
+  .seg button[data-v="visited"].on{background:linear-gradient(145deg,#0369a1,#0284c7)}
+  .star-input{display:flex;gap:3px;align-items:center}
+  .star-input button{
+    background:none;border:0;font-size:23px;line-height:1;padding:1px 2px;cursor:pointer;
+    color:rgba(255,255,255,.18);font-family:inherit;
+  }
+  .star-input button.on{color:var(--amber)}
+  .star-input .clear{margin-left:6px;font-size:10.5px;color:var(--muted-2);border:1px solid var(--line);border-radius:7px;padding:3px 7px}
+  textarea,.inp{
+    width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(4,16,28,.55);color:var(--text);font-family:inherit;font-size:13px;line-height:1.45;
+    resize:vertical;
+  }
+  textarea::placeholder,.inp::placeholder{color:var(--muted-2)}
+  textarea:focus,.inp:focus{outline:none;border-color:var(--line-2);background:rgba(56,189,248,.08)}
+  .ed-actions{display:flex;gap:7px;margin-top:12px}
+  .ed-actions .btn{flex:1}
+
+  /* ---------- trip planner ---------- */
+  .form-panel{
+    border-radius:16px;border:1px solid var(--line-2);padding:13px;
+    background:linear-gradient(155deg,rgba(56,189,248,.12),rgba(13,148,136,.07));margin-bottom:12px;
+  }
+  .form-title{font-size:13px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .form-grid .full{grid-column:1 / -1}
+  .field label{display:block;font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:4px;letter-spacing:.03em}
+  .field .inp,.field select,.field textarea{font-size:12.5px;padding:8px 9px;border-radius:9px}
+  .field select{
+    width:100%;appearance:none;background:rgba(4,16,28,.55);border:1px solid var(--line);color:var(--text);
+    font-family:inherit;
+  }
+  .form-actions{display:flex;gap:7px;margin-top:10px}
+  .form-actions .btn{flex:1}
+
+  .trip-card{border-radius:16px;border:1px solid var(--line);padding:12px 13px;margin-bottom:9px;
+    background:linear-gradient(155deg,rgba(56,189,248,.08),rgba(255,255,255,.028));}
+  .trip-card.done{opacity:.72}
+  .trip-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .trip-date{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+  .trip-body{margin-top:6px;font-size:12.5px;color:#c3dcea}
+  .trip-body b{color:#eafcff;font-weight:800}
+  .trip-line{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:11.5px;color:var(--muted)}
+  .trip-memo{margin-top:7px;font-size:11.5px;color:#a9c6d9;white-space:pre-wrap}
+  .trip-actions{display:flex;gap:6px;margin-top:9px}
+
+  /* ---------- gear ---------- */
+  .gear-grid{display:grid;grid-template-columns:1fr;gap:8px}
+  .gear-card{display:flex;gap:11px;align-items:flex-start;border-radius:14px;padding:11px 12px;
+    border:1px solid var(--line);background:linear-gradient(155deg,rgba(56,189,248,.07),rgba(255,255,255,.026));}
+  .gear-ico{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.22)}
+  .gear-body b{display:block;font-size:13px;font-weight:800;letter-spacing:-.01em}
+  .gear-body span{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45}
+  .gear-body .caution{display:inline;color:#ffd28a}
+
+  .check-group{border-radius:16px;border:1px solid var(--line);padding:12px 13px;margin-bottom:10px;
+    background:linear-gradient(155deg,rgba(13,148,136,.10),rgba(255,255,255,.026));}
+  .check-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .check-head b{font-size:13.5px;font-weight:800}
+  .check-head .prog{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:10px}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#2dd4bf);transition:width .25s}
+  .check-item{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(125,211,252,.07);cursor:pointer}
+  .check-item:last-child{border-bottom:0}
+  .check-item input{position:absolute;opacity:0;pointer-events:none}
+  .box{
+    flex:0 0 19px;width:19px;height:19px;border-radius:6px;border:1.5px solid rgba(125,211,252,.35);
+    display:grid;place-items:center;font-size:12px;color:transparent;margin-top:1px;transition:background .15s,border-color .15s;
+  }
+  .check-item input:checked + .box{background:linear-gradient(145deg,#0ea5e9,#0d9488);border-color:transparent;color:#fff}
+  .check-item .txt{font-size:12.5px;color:#cfe6f4;line-height:1.4}
+  .check-item.checked .txt{color:var(--muted-2);text-decoration:line-through}
+  .check-item .sub{display:block;font-size:10.5px;color:var(--muted-2);margin-top:2px;text-decoration:none}
+
+  .empty{
+    text-align:center;padding:34px 16px;border:1px dashed rgba(125,211,252,.2);border-radius:16px;
+    color:var(--muted);font-size:12.5px;
+  }
+  .empty em{display:block;font-size:26px;font-style:normal;margin-bottom:8px;opacity:.8}
+
+  footer{margin-top:26px;padding-top:14px;border-top:1px solid rgba(125,211,252,.08);font-size:10.5px;color:var(--muted-2);line-height:1.6;text-align:center}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+    background:rgba(8,30,44,.96);border:1px solid rgba(45,212,191,.4);color:#dffaf6;
+    padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:700;z-index:90;
+    opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:88vw;text-align:center;
+    box-shadow:0 16px 40px -18px rgba(0,0,0,.9);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:560px){
+    .gear-grid{grid-template-columns:1fr 1fr}
+    .hero-main{font-size:21px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🎣</div>
+      <div style="min-width:0">
+        <h1>나만의 낚시 계획 · 선사 도감</h1>
+        <p>2027 쭈꾸미·갑오징어 오픈일정 · 항구별 선사 · 출조 일지</p>
+      </div>
+    </div>
+    <div class="head-row">
+      <span class="sync" id="syncChip" title="기록은 Firebase rooms/kgh-fishing-log-2026/state 에 저장돼요"><i></i><span id="syncText">연결 중</span></span>
+      <div class="head-note">오천 · 삼길포 · 회변 · 대천<br>내 관심 항구 기준</div>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="화면 선택">
+    <div class="tabbar-in" id="tabbar">
+      <button class="tab" data-act="tab" data-tab="open" aria-selected="true"><em>📅</em><span>오픈일정</span></button>
+      <button class="tab" data-act="tab" data-tab="fleet" aria-selected="false"><em>🚢</em><span>선사도감</span></button>
+      <button class="tab" data-act="tab" data-tab="trips" aria-selected="false"><em>🗓️</em><span>출조계획</span></button>
+      <button class="tab" data-act="tab" data-tab="gear" aria-selected="false"><em>🎒</em><span>채비·체크</span></button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ================= 오픈일정 ================= -->
+    <section class="view active" id="view-open">
+      <div class="hero">
+        <div class="hero-k" id="openNextK">NEXT OPEN</div>
+        <div class="hero-main" id="openNextMain">오픈 일정을 불러오는 중…</div>
+        <div class="hero-sub" id="openNextSub"></div>
+        <div class="hero-stats">
+          <div class="hstat"><b id="statAll">0</b><span>전체 일정</span></div>
+          <div class="hstat"><b id="statMine">0</b><span>관심 항구</span></div>
+          <div class="hstat warn"><b id="statSoon">0</b><span>3일 내 오픈</span></div>
+        </div>
+      </div>
+
+      <div class="chips" id="openPortChips">
+        <button class="chip on" data-act="openPort" data-v="all">전체</button>
+        <button class="chip" data-act="openPort" data-v="mine">내 관심 항구만 (오천·삼길포·회변·대천)</button>
+      </div>
+      <div class="chips" id="openMonthChips">
+        <button class="chip on" data-act="openMonth" data-v="all">전체</button>
+        <button class="chip" data-act="openMonth" data-v="12">12월</button>
+        <button class="chip" data-act="openMonth" data-v="1">1월</button>
+        <button class="chip" data-act="openMonth" data-v="2">2월</button>
+        <button class="chip" data-act="openMonth" data-v="3">3월</button>
+      </div>
+
+      <div class="sec-head"><h2>2027 쭈꾸미·갑오징어 예약 오픈</h2><span class="count" id="openCount"></span></div>
+      <div id="openList"></div>
+    </section>
+
+    <!-- ================= 선사도감 ================= -->
+    <section class="view" id="view-fleet">
+      <div class="search-wrap"><input class="search" id="fleetSearch" type="search" placeholder="선사명 · 항구 · 어종 검색 (예: 워너비, 오천, 갑오징어)" autocomplete="off"></div>
+      <div class="chips" style="margin-top:10px" id="fleetQuickChips">
+        <button class="chip on" data-act="fleetPort" data-v="all">전체</button>
+        <button class="chip" data-act="fleetPort" data-v="오천항">오천항</button>
+        <button class="chip" data-act="fleetPort" data-v="삼길포항">삼길포항</button>
+        <button class="chip" data-act="fleetPort" data-v="회변항">회변항</button>
+        <button class="chip" data-act="fleetPort" data-v="대천항">대천항</button>
+      </div>
+      <div class="filter-row">
+        <select class="select" id="fleetPortSelect" aria-label="항구 선택"></select>
+        <button class="chip on sm" data-act="fleetStar" data-v="star">⭐ 주인장 추천</button>
+        <button class="chip sm" data-act="fleetRecorded" data-v="rec">내 기록 있는 배</button>
+      </div>
+      <div class="sec-head"><h2>선사 도감</h2><span class="count" id="fleetCount"></span><span class="right" id="fleetHint"></span></div>
+      <div id="fleetList"></div>
+      <button class="btn wide ghost" data-act="fleetAddToggle" id="fleetAddBtn" style="margin-top:12px;border-style:dashed">＋ 선사 직접 추가</button>
+      <div id="fleetAddPanel"></div>
+    </section>
+
+    <!-- ================= 출조계획 ================= -->
+    <section class="view" id="view-trips">
+      <div class="hero" style="padding:13px 14px">
+        <div class="hero-k">MY TRIPS</div>
+        <div class="hero-main" id="tripSummary" style="font-size:16px">출조 기록을 불러오는 중…</div>
+        <div class="hero-sub" id="tripNext"></div>
+        <div class="hero-stats">
+          <div class="hstat"><b id="tripStatPlanned">0</b><span>계획</span></div>
+          <div class="hstat"><b id="tripStatBooked">0</b><span>예약완료</span></div>
+          <div class="hstat"><b id="tripStatDone">0</b><span>출조완료</span></div>
+          <div class="hstat"><b id="tripStatCatch">0</b><span>누적 마릿수</span></div>
+        </div>
+      </div>
+      <button class="btn solid wide" data-act="tripAddToggle" id="tripAddBtn">＋ 출조 계획 추가</button>
+      <div id="tripFormPanel"></div>
+      <div class="sec-head"><h2>다가오는 출조</h2><span class="count" id="tripUpCount"></span></div>
+      <div id="tripUpList"></div>
+      <div class="sec-head"><h2>지난 조행</h2><span class="count" id="tripPastCount"></span></div>
+      <div id="tripPastList"></div>
+    </section>
+
+    <!-- ================= 채비·체크 ================= -->
+    <section class="view" id="view-gear">
+      <div class="sec-head"><h2>🎣 내 장비</h2><span class="count" id="gearCount"></span></div>
+      <div class="gear-grid" id="gearList"></div>
+      <div class="sec-head"><h2>🎒 시즌 체크리스트</h2><span class="right">체크는 자동 저장</span></div>
+      <div id="checkList"></div>
+      <button class="btn ghost wide" data-act="checkReset" style="margin-top:4px">체크 모두 지우기</button>
+    </section>
+  </main>
+
+  <footer>
+    예약 링크는 확인된 주소만 연결했어요 · 기록은 <b>rooms/kgh-fishing-log-2026</b>에 실시간 저장<br>
+    오픈 일시는 선사 사정으로 바뀔 수 있으니 예약 전 공지를 한 번 더 확인하세요.
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================ Firebase ============================ */
+  var FB_CFG = {
+    apiKey: 'AIzaSyAFwaymq3tN5uvaVDyWSXHsX2AoMh15erY',
+    authDomain: 'family-log-56c73.firebaseapp.com',
+    databaseURL: 'https://family-log-56c73-default-rtdb.firebaseio.com',
+    projectId: 'family-log-56c73',
+    storageBucket: 'family-log-56c73.firebasestorage.app',
+    messagingSenderId: '432591790583',
+    appId: '1:432591790583:web:6f3f532628cb4e86c54ef2'
+  };
+  var FB_ROOM = 'kgh-fishing-log-2026';
+  var STORE_KEY = 'kgh-fishing-plan-v1';
+  var fb = { ready:false, root:null, connected:false };
+
+  /* ============================ 기본 데이터 ============================ */
+  var WD = ['일','월','화','수','목','금','토'];
+  var INTEREST = ['오천항','삼길포항','회변항','대천항'];
+  var STATUS = {
+    none:    { l:'미정',     c:'s-none' },
+    wish:    { l:'가고싶음', c:'s-wish' },
+    booked:  { l:'예약완료', c:'s-booked' },
+    visited: { l:'승선완료', c:'s-visited' }
+  };
+  var TSTATUS = {
+    planned: { l:'계획',     c:'s-none' },
+    booked:  { l:'예약완료', c:'s-booked' },
+    done:    { l:'출조완료', c:'s-visited' }
+  };
+
+  /* --- 2027 쭈꾸미·갑오징어 예약 오픈 일정 24건 --- */
+  var OPEN = [
+    { dt:'2026-12-12T12:00', port:'영흥도', boat:'은하1호' },
+    { dt:'2026-12-13T20:00', port:'오천항', boat:'도지호', plat:'선상24', url:'https://doji.sunsang24.com' },
+    { dt:'2026-12-15T19:00', port:'영흥도', boat:'영석호' },
+    { dt:'2026-12-30T12:00', port:'영흥도', boat:'명성호' },
+    { dt:'2026-12-31T12:00', port:'오천항', boat:'야무진피싱', plat:'더피싱', url:'http://www.yamujinfishing.com', alias:'야무진호' },
+    { dt:'2027-01-01T00:00', port:'오천항', boat:'나폴리호', plat:'더피싱', url:'http://napoliho.thefishing.kr', midnight:'12/31 자정' },
+    { dt:'2027-01-01T12:00', port:'영흥도', boat:'짱구피싱', alias:'짱구피싱호' },
+    { dt:'2027-01-01T14:00', port:'홍원항', boat:'피싱매니아호' },
+    { dt:'2027-01-03T09:00', port:'홍원항', boat:'레드펄호' },
+    { dt:'2027-01-04T12:00', port:'마검포항', boat:'뉴패밀리호' },
+    { dt:'2027-01-04T19:00', port:'삼길포항', boat:'천마호', plat:'선상24', url:'https://metafishingclub.sunsang24.com' },
+    { dt:'2027-01-04T19:00', port:'방포항', boat:'헬로우피싱' },
+    { dt:'2027-01-05T20:00', port:'오천항', boat:'금땡이호', plat:'더피싱', url:'http://xn--jj0bj3lvmq92n.kr' },
+    { dt:'2027-01-10T12:00', port:'구매항', boat:'아라온피싱호', note:'※ 대상 시즌 재확인 필요' },
+    { dt:'2027-01-31T21:00', port:'구매항', boat:'악바리호' },
+    { dt:'2027-02-01T09:00', port:'남당항', boat:'거북선호' },
+    { dt:'2027-02-01T10:00', port:'홍원항', boat:'뉴해양호' },
+    { dt:'2027-02-01T10:00', port:'장고항', boat:'해안선호', note:'※ 오픈 예정' },
+    { dt:'2027-02-01T21:00', port:'영목항', boat:'맥가이버호' },
+    { dt:'2027-02-01T00:00', port:'마량항', boat:'파워피싱호', time:'미정' },
+    { dt:'2027-02-05T17:00', port:'영종도', boat:'뉴바다로호' },
+    { dt:'2027-03-01T09:00', port:'오천항', boat:'해모수호', plat:'선상24', url:'https://haemosoo.sunsang24.com' },
+    { dt:'2027-03-01T09:00', port:'오천항', boat:'동문낚시', plat:'선상24', url:'https://dongmun.sunsang24.com' },
+    { dt:'2027-03-01T14:00', port:'남당항', boat:'유니콘호' }
+  ];
+
+  /* --- 선사 도감: 네이버 블로그 20개 권역 + 오픈일정 선사 --- */
+  var REGIONS = [
+    { name:'인천권', port:'인천 남항·연안부두', sub:'남항·연안부두' , boats:[
+      {n:'보스호', sp:'쭈/갑'}, {n:'루키나2호', sp:'갑'}, {n:'시크릿호', sp:'갑'},
+      {n:'슈퍼노바호', sp:'갑', star:true}, {n:'모비딕호', sp:'갑'}, {n:'테슬란호', sp:'갑'},
+      {n:'스모키호', sp:'갑'}, {n:'청마호', sp:'쭈/갑', loc:'영종도'},
+      {n:'뉴바다로호', sp:'쭈/갑', loc:'영종도', add:true}
+    ]},
+    { name:'안산권', port:'오이도', sub:'오이도', boats:[
+      {n:'안산호', sp:'쭈'}, {n:'재벌호', sp:'쭈'}
+    ]},
+    { name:'영흥도', port:'영흥도', sub:'진두', boats:[
+      {n:'만수1호', sp:'갑'}, {n:'명성호', sp:'갑', star:true}, {n:'금강7호', sp:'갑'},
+      {n:'짱구피싱호', sp:'갑', alias:'짱구피싱'}, {n:'페라리호', sp:'갑'},
+      {n:'은하1호', sp:'쭈/갑', add:true}, {n:'영석호', sp:'쭈/갑', add:true}
+    ]},
+    { name:'전곡항', port:'전곡항', boats:[
+      {n:'왕선장호', sp:'갑'}, {n:'예지퀸호', sp:'쭈/갑'}, {n:'엠퍼러호', sp:'갑'}
+    ]},
+    { name:'삼길포항', port:'삼길포항', boats:[
+      {n:'만석호', sp:'쭈/갑'}, {n:'헤르메스호', sp:'쭈/갑'}, {n:'동성호', sp:'쭈/갑'},
+      {n:'뉴항구호', sp:'쭈/갑'}, {n:'천마호', sp:'쭈/갑', add:true}
+    ]},
+    { name:'천리포항', port:'천리포항', boats:[
+      {n:'팀스카이 선단', sp:'갑'}
+    ]},
+    { name:'신진도항', port:'신진도항', note:'다운샷·외수질 위주라 두족류 선사는 따로 없어요.', boats:[] },
+    { name:'당암포구', port:'당암포구', boats:[
+      {n:'하와이호', sp:'갑'}
+    ]},
+    { name:'마검포항', port:'마검포항', boats:[
+      {n:'뉴미르호', sp:'갑'}, {n:'뉴패밀리호', sp:'갑', add:true}
+    ]},
+    { name:'백사장항', port:'백사장항', boats:[
+      {n:'천일호', sp:'갑'}, {n:'해신1호', sp:'쭈'}
+    ]},
+    { name:'남당항', port:'남당항', boats:[
+      {n:'라마르호', sp:'쭈', star:true}, {n:'워너비호', sp:'쭈', star:true}, {n:'장현호', sp:'쭈'},
+      {n:'뉴대성호', sp:'쭈'}, {n:'대성호', sp:'쭈'}, {n:'해성호', sp:'쭈/갑'}, {n:'동백호', sp:'갑'},
+      {n:'거북선호', sp:'쭈/갑', add:true}, {n:'유니콘호', sp:'쭈/갑', add:true}
+    ]},
+    { name:'대야도항', port:'대야도항', boats:[
+      {n:'아일랜드호', sp:'갑', star:true}, {n:'복성호', sp:'갑', star:true}
+    ]},
+    { name:'회변항', port:'회변항', boats:[
+      {n:'오성스타호', sp:'갑'}, {n:'몽스타호', sp:'쭈/갑'}
+    ]},
+    { name:'영목항', port:'영목항', boats:[
+      {n:'청광호', sp:'갑', star:true}, {n:'청남호', sp:'갑'}, {n:'구라미끼호', sp:'갑'},
+      {n:'해성2호', sp:'갑'}, {n:'해복호', sp:'갑'}, {n:'맥가이버호', sp:'쭈/갑', add:true}
+    ]},
+    { name:'오천항', port:'오천항', boats:[
+      {n:'나폴리호', sp:'갑', star:true}, {n:'뉴나폴리호', sp:'갑'}, {n:'샤크호', sp:'갑', star:true},
+      {n:'범블비호', sp:'갑', star:true}, {n:'한프로호', sp:'갑'}, {n:'씨빙이호', sp:'갑'},
+      {n:'바이트호', sp:'쭈/갑'}, {n:'똥까호', sp:'갑'}, {n:'야무진호', sp:'갑', alias:'야무진피싱'},
+      {n:'유진호', sp:'쭈/갑'}, {n:'물돌이호', sp:'쭈'}, {n:'자이언트호', sp:'쭈/갑'},
+      {n:'성령5호', sp:'쭈'}, {n:'프랜드호', sp:'갑'}, {n:'발키리호', sp:'쭈/갑'},
+      {n:'꽃돼지호', sp:'쭈', star:true}, {n:'호랭이호', sp:'쭈'},
+      {n:'도지호', sp:'쭈/갑', add:true}, {n:'금땡이호', sp:'쭈/갑', add:true},
+      {n:'해모수호', sp:'쭈/갑', add:true}, {n:'동문낚시', sp:'쭈/갑', add:true}
+    ]},
+    { name:'대천항', port:'대천항', boats:[
+      {n:'뉴아인스호', sp:'갑'}, {n:'아인스호', sp:'갑'}, {n:'제우스호', sp:'쭈'},
+      {n:'아크호', sp:'갑'}, {n:'스페이스호', sp:'쭈'}, {n:'금까마귀호', sp:'쭈/갑'}
+    ]},
+    { name:'무창포항', port:'무창포항', boats:[
+      {n:'글로리호', sp:'갑', star:true}, {n:'지니피싱호', sp:'갑'}, {n:'배짱호', sp:'갑', star:true},
+      {n:'청춘호', sp:'갑'}, {n:'뉴체이스호', sp:'갑'}, {n:'히트호', sp:'갑'},
+      {n:'킹피쉬호', sp:'갑'}, {n:'피싱마린호', sp:'갑'}
+    ]},
+    { name:'홍원항', port:'홍원항', boats:[
+      {n:'비너스마린호', sp:'문어', star:true}, {n:'뉴카니발호', sp:'쭈', star:true},
+      {n:'도깨비호', sp:'쭈/갑'}, {n:'타이탄호', sp:'쭈/갑'}, {n:'제이티호', sp:'쭈'},
+      {n:'피싱매니아호', sp:'쭈/갑', add:true}, {n:'레드펄호', sp:'쭈/갑', add:true}, {n:'뉴해양호', sp:'쭈/갑', add:true}
+    ]},
+    { name:'비응항', port:'비응항', boats:[
+      {n:'이글스호', sp:'갑', star:true}, {n:'블랙이글스호', sp:'문어', star:true}, {n:'갈매기호', sp:'문어', star:true},
+      {n:'샤크호', sp:'쭈/갑'}, {n:'슈퍼마린호', sp:'갑', star:true}, {n:'닥스호', sp:'갑', star:true},
+      {n:'뚱스호', sp:'갑', star:true}, {n:'먹깨비호', sp:'갑'}, {n:'임마누엘호', sp:'문어/갑', star:true},
+      {n:'바다하리호', sp:'갑'}, {n:'포세이돈호', sp:'문어/갑'}, {n:'아시아호', sp:'문어/갑'},
+      {n:'다온호', sp:'문어', star:true}, {n:'오드리호', sp:'갑'}, {n:'고수호', sp:'문어/갑'}, {n:'365호', sp:'문어'}
+    ]},
+    { name:'격포항', port:'격포항', boats:[
+      {n:'새천년호', sp:'외수질'}, {n:'럭키스타호', sp:'외수질'}, {n:'넘버원1호', sp:'갑'},
+      {n:'넘버원2호', sp:'문어/외수질'}, {n:'카이저2호', sp:'외수질'}
+    ]},
+    /* 오픈일정에만 있던 항구 */
+    { name:'방포항', port:'방포항', boats:[ {n:'헬로우피싱', sp:'쭈/갑', add:true} ]},
+    { name:'구매항', port:'구매항', boats:[
+      {n:'아라온피싱호', sp:'쭈/갑', add:true}, {n:'악바리호', sp:'쭈/갑', add:true}
+    ]},
+    { name:'장고항', port:'장고항', boats:[ {n:'해안선호', sp:'쭈/갑', add:true} ]},
+    { name:'마량항', port:'마량항', boats:[ {n:'파워피싱호', sp:'쭈/갑', add:true} ]}
+  ];
+
+  /* --- 출조계획 시드 2건 (예약·입금 완료) --- */
+  function seedTrips(){
+    return [
+      { id:'seed-2027-01-16', date:'2027-01-16', port:'남당항', boat:'워너비호', species:'먼바다 우럭 라이트지깅',
+        status:'booked', catchCount:'', memo:'예약·입금 완료 · 1명 110,000원 · 물때 무시 · 남당피싱 막내선장' },
+      { id:'seed-2027-01-30', date:'2027-01-30', port:'남당항', boat:'워너비호', species:'먼바다 우럭 라이트지깅',
+        status:'booked', catchCount:'', memo:'예약·입금 완료 · 1명 110,000원 · 물때 조금 · 남당피싱 막내선장' }
+    ];
+  }
+
+  var GEAR = [
+    { ico:'⚙️', n:'바낙스 카이젠 Z 100B', s:'소형 전동릴 · 330g · 기어비 5.0:1 · 최대 드랙 10.5kg · 11볼베어링 · 보조스풀 포함. 지금은 1호줄, 50호 봉돌 라이트지깅용 2.5호줄(120~150m)을 보조스풀에 감는 중.' },
+    { ico:'🎣', n:'카즈미 고스트 다운샷대', s:'워너비호 우럭 다운샷·어초침선 주력 조합. 바낙스 Z 100B와 함께 씁니다.' },
+    { ico:'🐙', n:'일검 H (문어대)', s:'문어·두족류용 하드로드. 선사에 따라 문어대·연질로드가 금지되니 우럭 출조엔 두고 갑니다.' },
+    { ico:'🌀', n:'알리 슬로우지깅대', s:'연질 성향이라 50호 봉돌 어초침선에는 불리. 예비·슬로우지깅용으로만.' },
+    { ico:'🔄', n:'문어용 수동릴', s:'4.8·5점대 수동릴. 전동릴 비상 예비로 챙깁니다.' }
+  ];
+
+  var CHECKS = [
+    { id:'c-duo', title:'🐙 두족류 (쭈꾸미·갑오징어·문어)', items:[
+      { id:'d1', t:'두족류 로드·릴 준비 (문어대 + 수동릴 예비)' },
+      { id:'d2', t:'합사 3호 100~150m 이상 감김 확인' },
+      { id:'d3', t:'쭈꾸미·갑오징어 채비 여유분 5세트 이상' },
+      { id:'d4', t:'미끼 — 염색 주꾸미·흰 주꾸미 소분 냉동' },
+      { id:'d5', t:'집게 · 피빼기 칼 · 장갑 · 아이스박스' },
+      { id:'d6', t:'우비 · 방수 장갑 · 멀미약' },
+      { id:'d7', t:'예약 선사 공지 확인 (출항 시각·집결지·금지 장비)', sub:'선사마다 금지 채비·로드 규정이 달라요' }
+    ]},
+    { id:'c-rock', title:'🐟 우럭 (먼바다 라이트지깅)', items:[
+      { id:'r1', t:'다운샷 경질 로드 + 소형 베이트릴/전동릴 (바낙스 Z 100B)' },
+      { id:'r2', t:'합사 3호 100~150m — 22명이 같이 내리는 어초에서 엉킴·밑걸림 대비' },
+      { id:'r3', t:'백경 어초침선 2단 채비 + 반짝이 바늘 24호' },
+      { id:'r4', t:'다운샷 봉돌 50호 여유분' },
+      { id:'r5', t:'미끼 — 작은 주꾸미 · 염색 오징어' },
+      { id:'r6', t:'피빼기 칼 · 집게 · 얼음' },
+      { id:'r7', t:'금지 장비 확인 — 연질로드·문어대·타이라바로드, 완성 기성채비·빙빙·편대채비', sub:'적발되면 추후 예약이 막힐 수 있어요' },
+      { id:'r8', t:'2.5호 합사 120~150m 들어가는지 확인 (부족하면 2.0호 8합사)' },
+      { id:'r9', t:'새벽 출발 준비 — 2시 기상 · 선사 연락처 저장' }
+    ]}
+  ];
+
+  /* ============================ 상태 ============================ */
+  var state = { fleetNotes:{}, trips:null, customFleets:{}, checks:{}, seededAt:0, checksAt:0 };
+  var ui = { tab:'open', openPort:'all', openMonth:'all', fleetPort:'all', fleetQ:'', fleetStar:false, fleetRecorded:false, openEditor:null, tripForm:null, addFleet:false };
+  var boatsCache = null;
+
+  /* ============================ 유틸 ============================ */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function hashId(s){
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return 'f' + h.toString(36);
+  }
+  function boats(){
+    if (boatsCache) return boatsCache;
+    var out = [];
+    REGIONS.forEach(function(r){
+      r.boats.forEach(function(b){
+        out.push({
+          id: hashId(r.port + '|' + b.n), n: b.n, sp: b.sp || '', star: !!b.star,
+          port: r.port, region: r.name, loc: b.loc || '', add: !!b.add, alias: b.alias || ''
+        });
+      });
+    });
+    Object.keys(state.customFleets).forEach(function(id){
+      var c = state.customFleets[id];
+      if (!c) return;
+      out.push({ id: id, n: c.n, sp: c.sp || '', star: !!c.star, port: c.port, region: c.port, loc:'', add:false, custom:true, alias:'' });
+    });
+    boatsCache = out;
+    return out;
+  }
+  function boatById(id){
+    var list = boats();
+    for (var j = 0; j < list.length; j++) if (list[j].id === id) return list[j];
+    return null;
+  }
+  function ports(){
+    var seen = {}, out = [];
+    REGIONS.forEach(function(r){ if (!seen[r.port]) { seen[r.port] = 1; out.push(r.port); } });
+    Object.keys(state.customFleets).forEach(function(id){
+      var p = state.customFleets[id] && state.customFleets[id].port;
+      if (p && !seen[p]) { seen[p] = 1; out.push(p); }
+    });
+    return out;
+  }
+  function dday(dtStr){
+    var t = new Date(dtStr), now = new Date();
+    if (isNaN(t.getTime())) return { l:'미정', c:'past', d:9999 };
+    var d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var t0 = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    var d = Math.round((t0 - d0) / 86400000);
+    if (t.getTime() <= now.getTime()) return { l:'오픈완료', c:'past', d:d };
+    if (d === 0) return { l:'오늘 오픈', c:'soon', d:0 };
+    return { l:'D-' + d, c: d <= 3 ? 'soon' : '', d:d };
+  }
+  function fmtDate(iso, withWd){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso || '';
+    var s = (d.getMonth()+1) + '.' + pad(d.getDate());
+    if (withWd) s += ' (' + WD[d.getDay()] + ')';
+    return s;
+  }
+  function fmtTime(iso){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function trips(){
+    if (!Array.isArray(state.trips)) state.trips = seedTrips();
+    return state.trips;
+  }
+  function note(id){
+    return state.fleetNotes[id] || { status:'none', rating:0, memo:'' };
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2100);
+  }
+
+  /* ============================ 저장 ============================ */
+  function saveLocal(){
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        fleetNotes: state.fleetNotes, trips: state.trips, customFleets: state.customFleets,
+        checks: state.checks, seededAt: state.seededAt, checksAt: state.checksAt
+      }));
+    } catch (e) {}
+  }
+  function loadLocal(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object') {
+        if (o.fleetNotes) state.fleetNotes = o.fleetNotes;
+        if (Array.isArray(o.trips)) state.trips = o.trips;
+        if (o.customFleets) state.customFleets = o.customFleets;
+        if (o.checks) state.checks = o.checks;
+        if (o.seededAt) state.seededAt = o.seededAt;
+        if (o.checksAt) state.checksAt = o.checksAt;
+      }
+    } catch (e) {}
+  }
+  function push(path, val){
+    if (!fb.ready || !fb.root) return;
+    try { fb.root.child(path).set(val); } catch (e) {}
+  }
+
+  function setSync(kind, text){
+    var chip = $('syncChip'), label = $('syncText');
+    chip.classList.remove('on','off');
+    if (kind === 'on') { chip.classList.add('on'); label.textContent = text || '실시간 동기화'; chip.title = 'Firebase rooms/' + FB_ROOM + '/state 와 실시간 동기화 중이에요'; }
+    else if (kind === 'off') { chip.classList.add('off'); label.textContent = text || '이 기기에만 저장'; chip.title = '서버에 연결하지 못해 이 기기에만 저장하고 있어요'; }
+    else { label.textContent = text || '연결 중'; chip.title = '실시간 동기화에 연결하는 중이에요'; }
+  }
+
+  function loadScript(src){
+    return new Promise(function(resolve, reject){
+      var s = document.createElement('script');
+      s.src = src; s.async = true;
+      s.onload = resolve;
+      s.onerror = function(){ reject(new Error('load fail')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function applyRemote(remote){
+    if (!remote || typeof remote !== 'object') remote = {};
+    var changed = false;
+
+    var fn = remote.fleetNotes;
+    if (fn && typeof fn === 'object') {
+      Object.keys(fn).forEach(function(id){
+        var r = fn[id], l = state.fleetNotes[id];
+        if (!r || typeof r !== 'object') return;
+        if (!l || (r.updatedAt || 0) > (l.updatedAt || 0)) { state.fleetNotes[id] = r; changed = true; }
+      });
+    }
+
+    if (Array.isArray(remote.trips)) {
+      if (JSON.stringify(remote.trips) !== JSON.stringify(state.trips || [])) { state.trips = remote.trips; changed = true; }
+    } else if (remote.trips == null) {
+      if (remote.seededAt) {
+        if (!Array.isArray(state.trips)) { state.trips = []; changed = true; }
+        if (!state.seededAt) state.seededAt = remote.seededAt;
+      } else {
+        /* 아직 한 번도 저장된 적 없는 방 → 예약·입금 완료 2건을 시드 */
+        state.trips = Array.isArray(state.trips) && state.trips.length ? state.trips : seedTrips();
+        if (!state.seededAt) state.seededAt = Date.now();
+        push('trips', state.trips);
+        push('seededAt', state.seededAt);
+        changed = true;
+      }
+    }
+
+    var cf = remote.customFleets;
+    if (cf && typeof cf === 'object') {
+      Object.keys(cf).forEach(function(id){
+        var r = cf[id], l = state.customFleets[id];
+        if (!r) return;
+        if (!l || (r.updatedAt || 0) > (l.updatedAt || 0)) { state.customFleets[id] = r; boatsCache = null; changed = true; }
+      });
+    }
+
+    if (remote.checks && typeof remote.checks === 'object' && (remote.checksAt || 0) > (state.checksAt || 0)) {
+      if (JSON.stringify(remote.checks) !== JSON.stringify(state.checks)) {
+        state.checks = remote.checks; state.checksAt = remote.checksAt; changed = true;
+      }
+    }
+
+    if (changed) { saveLocal(); renderAll(); }
+  }
+
+  function initFirebase(){
+    if (typeof firebase === 'undefined' || !window.firebase) { setSync('off'); return; }
+    try {
+      if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(FB_CFG);
+      var db = firebase.database();
+      fb.root = db.ref('rooms/' + FB_ROOM + '/state');
+      fb.ready = true;
+      db.ref('.info/connected').on('value', function(snap){
+        fb.connected = !!snap.val();
+        setSync(fb.connected ? 'on' : 'wait', fb.connected ? '실시간 동기화' : '연결 중');
+      });
+      fb.root.on('value', function(snap){ applyRemote(snap.val()); }, function(){
+        fb.ready = false; setSync('off', '이 기기에만 저장');
+      });
+    } catch (e) {
+      fb.ready = false; setSync('off', '이 기기에만 저장');
+    }
+  }
+  function bootFirebase(){
+    if (window.firebase) { initFirebase(); return; }
+    var base = 'https://www.gstatic.com/firebasejs/10.14.1/';
+    loadScript(base + 'firebase-app-compat.js')
+      .then(function(){ return loadScript(base + 'firebase-database-compat.js'); })
+      .then(initFirebase)
+      .catch(function(){ setSync('off', '이 기기에만 저장'); });
+  }
+
+  /* ============================ 오픈일정 ============================ */
+  function openFiltered(){
+    var list = OPEN.slice().sort(function(a,b){ return new Date(a.dt) - new Date(b.dt); });
+    return list.filter(function(x){
+      if (ui.openPort === 'mine' && INTEREST.indexOf(x.port) < 0) return false;
+      if (ui.openMonth !== 'all' && String(new Date(x.dt).getMonth() + 1) !== ui.openMonth) return false;
+      return true;
+    });
+  }
+  function renderOpen(){
+    var all = OPEN.slice().sort(function(a,b){ return new Date(a.dt) - new Date(b.dt); });
+    var now = Date.now();
+    var next = null;
+    for (var i = 0; i < all.length; i++) { if (new Date(all[i].dt).getTime() > now) { next = all[i]; break; } }
+    var mineCount = all.filter(function(x){ return INTEREST.indexOf(x.port) >= 0; }).length;
+    var soonCount = all.filter(function(x){ var d = dday(x.dt); return d.c === 'soon'; }).length;
+
+    $('statAll').textContent = all.length;
+    $('statMine').textContent = mineCount;
+    $('statSoon').textContent = soonCount;
+
+    if (next) {
+      var d = dday(next.dt);
+      $('openNextK').textContent = 'NEXT OPEN · ' + d.l;
+      $('openNextMain').innerHTML = fmtDate(next.dt, true) + ' ' + (next.time || fmtTime(next.dt)) +
+        ' · <b>' + esc(next.boat) + '</b>';
+      $('openNextSub').textContent = next.port + ' · ' + (next.plat ? next.plat + ' 예약' : '예약처 링크 확인 필요');
+    } else {
+      $('openNextK').textContent = 'NEXT OPEN';
+      $('openNextMain').textContent = '예정된 오픈 일정이 없어요';
+      $('openNextSub').textContent = '';
+    }
+
+    var list = openFiltered();
+    $('openCount').textContent = list.length + '건';
+    var host = $('openList');
+    if (!list.length) {
+      host.innerHTML = '<div class="empty"><em>🌊</em>조건에 맞는 오픈 일정이 없어요.<br>필터를 바꿔 보세요.</div>';
+      return;
+    }
+    host.innerHTML = list.map(openCard).join('');
+  }
+  function openCard(x){
+    var d = dday(x.dt);
+    var isMine = INTEREST.indexOf(x.port) >= 0;
+    var when = fmtDate(x.dt, true) + ' ' + (x.time || fmtTime(x.dt));
+    if (x.midnight) when += ' (' + x.midnight + ')';
+    var tags = '';
+    tags += '<span class="tag port">' + esc(x.port) + '</span>';
+    if (isMine) tags += '<span class="tag mine">관심 항구</span>';
+    if (x.plat) tags += '<span class="tag plat">' + esc(x.plat) + '</span>';
+    var foot = '';
+    if (x.url) {
+      foot = '<a class="btn solid sm" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">예약 페이지 ↗</a>' +
+             '<span class="muted-note">' + esc(x.plat || '') + '에서 오픈</span>';
+    } else {
+      foot = '<span class="muted-note">예약처 링크 확인 필요</span>';
+    }
+    return '' +
+      '<article class="card ' + d.c + '">' +
+        '<div class="card-top">' +
+          '<div class="grow">' +
+            '<div class="when">' + esc(when) + '</div>' +
+            '<div class="who">' + esc(x.boat) + (x.alias ? '<span class="alias">(' + esc(x.alias) + ')</span>' : '') + '</div>' +
+            '<div class="meta">' + tags + '</div>' +
+          '</div>' +
+          '<span class="dd ' + d.c + '">' + d.l + '</span>' +
+        '</div>' +
+        (x.note ? '<div class="note">' + esc(x.note) + '</div>' : '') +
+        '<div class="card-foot">' + foot + '</div>' +
+      '</article>';
+  }
+
+  /* ============================ 선사도감 ============================ */
+  function renderFleetControls(){
+    var sel = $('fleetPortSelect');
+    var ps = ports();
+    var html = '<option value="all">전체 항구 (' + ps.length + ')</option>';
+    ps.forEach(function(p){
+      html += '<option value="' + esc(p) + '"' + (ui.fleetPort === p ? ' selected' : '') + '>' + esc(p) + (INTEREST.indexOf(p) >= 0 ? ' ★' : '') + '</option>';
+    });
+    sel.innerHTML = html;
+    document.querySelectorAll('#fleetQuickChips .chip').forEach(function(b){
+      b.classList.toggle('on', ui.fleetPort === b.getAttribute('data-v'));
+    });
+    document.querySelector('[data-act="fleetStar"]').classList.toggle('on', ui.fleetStar);
+    document.querySelector('[data-act="fleetRecorded"]').classList.toggle('on', ui.fleetRecorded);
+  }
+  function fleetFiltered(){
+    var q = ui.fleetQ.trim().toLowerCase();
+    return boats().filter(function(b){
+      if (ui.fleetPort !== 'all' && b.port !== ui.fleetPort) return false;
+      if (ui.fleetStar && !b.star) return false;
+      if (ui.fleetRecorded) {
+        var nt = note(b.id);
+        if (!(nt.status && nt.status !== 'none') && !nt.memo && !nt.rating) return false;
+      }
+      if (q) {
+        var hay = (b.n + ' ' + (b.alias||'') + ' ' + b.port + ' ' + b.region + ' ' + b.sp + ' ' + (b.loc||'')).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+  function renderFleetList(){
+    var list = fleetFiltered();
+    $('fleetCount').textContent = list.length + '척';
+    var total = boats().length;
+    $('fleetHint').textContent = (ui.fleetStar || ui.fleetRecorded) ? '전체 ' + total + '척 중' : '';
+    var host = $('fleetList');
+
+    var groups = {}, order = [];
+    list.forEach(function(b){
+      if (!groups[b.port]) { groups[b.port] = []; order.push(b.port); }
+      groups[b.port].push(b);
+    });
+    var showEmpty = !ui.fleetQ && !ui.fleetRecorded && !ui.fleetStar;
+    if (showEmpty) {
+      REGIONS.forEach(function(r){
+        if (!r.boats.length && !groups[r.port] && (ui.fleetPort === 'all' || ui.fleetPort === r.port)) order.push(r.port);
+      });
+    }
+    if (!order.length) {
+      host.innerHTML = '<div class="empty"><em>🚢</em>조건에 맞는 선사가 없어요.<br>검색어나 필터를 바꿔 보세요.</div>';
+      return;
+    }
+    order.sort(function(a,b){
+      var ai = INTEREST.indexOf(a), bi = INTEREST.indexOf(b);
+      var av = ai >= 0 ? ai : 100 + ports().indexOf(a);
+      var bv = bi >= 0 ? bi : 100 + ports().indexOf(b);
+      return av - bv;
+    });
+    var html = '';
+    order.forEach(function(p){
+      var arr = groups[p] || [];
+      var mine = INTEREST.indexOf(p) >= 0;
+      var reg = null;
+      REGIONS.forEach(function(r){ if (r.port === p) reg = r; });
+      var sub = arr.length ? (arr[0].region !== p ? arr[0].region : (arr[0].loc || '')) : (reg && reg.sub || '');
+      html += '<div class="region-head' + (mine ? ' mine' : '') + '"><b>' + esc(p) + '</b>' +
+              (sub ? '<span>' + esc(sub) + '</span>' : '') + '<em>' + (arr.length ? arr.length + '척' : '선사 없음') + '</em></div>';
+      if (!arr.length) {
+        html += '<div class="card"><div class="note" style="margin:0">' + esc((reg && reg.note) || '등록된 선사가 없어요.') + '</div></div>';
+      }
+      arr.forEach(function(b){ html += fleetCard(b); });
+    });
+    host.innerHTML = html;
+  }
+  function renderFleet(){
+    renderFleetControls();
+    renderFleetList();
+    renderFleetAddPanel();
+  }
+  function starView(r){
+    r = r || 0;
+    if (!r) return '';
+    var s = '';
+    for (var i = 1; i <= 5; i++) s += (i <= r ? '★' : '<span class="off">★</span>');
+    return s;
+  }
+  function fleetCard(b){
+    var nt = note(b.id);
+    var st = STATUS[nt.status] || STATUS.none;
+    var recorded = (nt.status && nt.status !== 'none') || nt.rating || nt.memo;
+    var tags = '<span class="tag port">' + esc(b.port) + '</span>';
+    if (b.loc) tags += '<span class="tag">' + esc(b.loc) + '</span>';
+    tags += '<span class="tag">' + esc(b.sp || '어종 미확인') + '</span>';
+    if (b.star) tags += '<span class="tag warn">⭐ 주인장 추천</span>';
+    if (b.add) tags += '<span class="tag added">오픈일정</span>';
+    if (b.custom) tags += '<span class="tag added">내가 추가</span>';
+
+    var segs = '';
+    ['none','wish','booked','visited'].forEach(function(k){
+      segs += '<button type="button" data-act="fleetStatus" data-v="' + k + '"' + (nt.status === k ? ' class="on"' : '') + '>' + STATUS[k].l + '</button>';
+    });
+    var stars = '';
+    for (var i = 1; i <= 5; i++) {
+      stars += '<button type="button" data-act="fleetStarPick" data-v="' + i + '" class="' + (i <= (nt.rating||0) ? 'on' : '') + '" aria-label="별점 ' + i + '">★</button>';
+    }
+    stars += '<button type="button" class="clear" data-act="fleetStarPick" data-v="0">지우기</button>';
+
+    return '' +
+      '<div class="fleet-card' + (recorded ? ' recorded' : '') + '" data-id="' + esc(b.id) + '" data-draft-status="' + esc(nt.status||'none') + '" data-draft-rating="' + (nt.rating||0) + '">' +
+        '<div class="fleet-top" data-act="fleetToggle">' +
+          '<div class="fleet-main">' +
+            '<div class="fleet-name">' + esc(b.n) + (b.star ? '<span class="rc">⭐</span>' : '') + '</div>' +
+            '<div class="fleet-meta">' + esc(b.port) + ' · ' + esc(b.sp || '어종 미확인') + (b.alias ? ' · ' + esc(b.alias) : '') + '</div>' +
+            '<div class="meta">' + tags + '</div>' +
+          '</div>' +
+          '<div class="fleet-side">' +
+            '<span class="status-pill ' + st.c + '">' + st.l + '</span>' +
+            '<span class="stars-view">' + starView(nt.rating) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="fleet-memo' + (nt.memo ? '' : ' empty') + '">' + esc(nt.memo || '') + '</div>' +
+        '<div class="editor">' +
+          '<div class="ed-row"><div class="ed-label">상태</div><div class="seg">' + segs + '</div></div>' +
+          '<div class="ed-row"><div class="ed-label">별점</div><div class="star-input">' + stars + '</div></div>' +
+          '<div class="ed-row"><div class="ed-label">개인 메모</div><textarea rows="3" placeholder="선장님 특징, 예약 팁, 조과, 재방문 의사…">' + esc(nt.memo || '') + '</textarea></div>' +
+          '<div class="ed-actions">' +
+            '<button type="button" class="btn solid" data-act="fleetSave">저장</button>' +
+            '<button type="button" class="btn ghost" data-act="fleetToggle">닫기</button>' +
+            (b.custom ? '<button type="button" class="btn danger sm" data-act="fleetDelete">삭제</button>' : '') +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+  function renderFleetAddPanel(){
+    var host = $('fleetAddPanel');
+    var btn = $('fleetAddBtn');
+    if (!ui.addFleet) { host.innerHTML = ''; btn.style.display = 'block'; return; }
+    btn.style.display = 'none';
+    var dl = ports().map(function(p){ return '<option value="' + esc(p) + '">'; }).join('');
+    host.innerHTML = '' +
+      '<div class="form-panel" style="margin-top:12px">' +
+        '<div class="form-title">🚢 선사 직접 추가</div>' +
+        '<div class="form-grid">' +
+          '<div class="field"><label>항구</label><input class="inp" id="nfPort" list="portList" placeholder="예: 오천항"><datalist id="portList">' + dl + '</datalist></div>' +
+          '<div class="field"><label>선사명</label><input class="inp" id="nfName" placeholder="예: 새배호"></div>' +
+          '<div class="field"><label>어종</label><input class="inp" id="nfSp" placeholder="예: 쭈/갑"></div>' +
+          '<div class="field"><label>주인장 추천</label><select id="nfStar"><option value="0">아니요</option><option value="1">⭐ 추천</option></select></div>' +
+        '</div>' +
+        '<div class="form-actions">' +
+          '<button class="btn solid" data-act="fleetAddSave">추가</button>' +
+          '<button class="btn ghost" data-act="fleetAddToggle">취소</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ============================ 출조계획 ============================ */
+  function renderTrips(){
+    var list = trips().slice().sort(function(a,b){ return String(a.date||'').localeCompare(String(b.date||'')); });
+    var today = new Date(); today.setHours(0,0,0,0);
+    var up = [], past = [];
+    list.forEach(function(t){
+      var d = new Date(t.date || '');
+      if (isNaN(d.getTime()) || d >= today) up.push(t); else past.push(t);
+    });
+    past.reverse();
+    var booked = list.filter(function(t){ return t.status === 'booked'; }).length;
+    var planned = list.filter(function(t){ return t.status === 'planned'; }).length;
+    var done = list.filter(function(t){ return t.status === 'done'; }).length;
+    var catchSum = list.reduce(function(s,t){ return s + (parseInt(t.catchCount,10) || 0); }, 0);
+    $('tripStatPlanned').textContent = planned;
+    $('tripStatBooked').textContent = booked;
+    $('tripStatDone').textContent = done;
+    $('tripStatCatch').textContent = catchSum;
+    $('tripSummary').textContent = '총 ' + list.length + '건의 출조 기록';
+    var nextBooked = up.filter(function(t){ return (t.status||'') !== 'done'; })[0];
+    if (nextBooked) {
+      var dd = dday(nextBooked.date + 'T06:00');
+      $('tripNext').innerHTML = '다음 출조 · <b>' + esc(fmtDate(nextBooked.date, true)) + ' ' + esc(nextBooked.port || '') + ' ' + esc(nextBooked.boat || '') + '</b> · ' + dd.l;
+    } else {
+      $('tripNext').textContent = '예정된 출조가 없어요. 새 계획을 추가해 보세요.';
+    }
+    $('tripUpCount').textContent = up.length + '건';
+    $('tripPastCount').textContent = past.length + '건';
+    $('tripUpList').innerHTML = up.length ? up.map(tripCard).join('') : '<div class="empty"><em>🗓️</em>다가오는 출조가 없어요.</div>';
+    $('tripPastList').innerHTML = past.length ? past.map(tripCard).join('') : '<div class="empty"><em>📖</em>지난 조행 기록이 아직 없어요.</div>';
+    renderTripForm();
+    $('tripAddBtn').style.display = ui.tripForm ? 'none' : 'flex';
+  }
+  function tripCard(t){
+    var st = TSTATUS[t.status] || TSTATUS.planned;
+    var dd = t.status === 'done' ? null : dday((t.date||'') + 'T06:00');
+    return '' +
+      '<article class="trip-card ' + (t.status === 'done' ? 'done' : '') + '">' +
+        '<div class="trip-head">' +
+          '<span class="trip-date">' + esc(fmtDate(t.date, true)) + '</span>' +
+          '<span class="status-pill ' + st.c + '">' + st.l + '</span>' +
+          (dd ? '<span class="dd ' + dd.c + '" style="margin-left:auto">' + dd.l + '</span>' : '') +
+        '</div>' +
+        '<div class="trip-body"><b>' + esc(t.port || '항구 미정') + '</b> · ' + esc(t.boat || '선사 미정') + '</div>' +
+        '<div class="trip-line">' +
+          '<span>' + esc(t.species || '어종 미정') + '</span>' +
+          (t.catchCount !== '' && t.catchCount != null ? '<span>🐟 ' + esc(t.catchCount) + '마리</span>' : '') +
+        '</div>' +
+        (t.memo ? '<div class="trip-memo">' + esc(t.memo) + '</div>' : '') +
+        '<div class="trip-actions">' +
+          '<button class="btn sm ghost" data-act="tripEdit" data-id="' + esc(t.id) + '">수정</button>' +
+          '<button class="btn sm danger" data-act="tripDelete" data-id="' + esc(t.id) + '">삭제</button>' +
+        '</div>' +
+      '</article>';
+  }
+  function renderTripForm(){
+    var host = $('tripFormPanel');
+    if (!ui.tripForm) { host.innerHTML = ''; return; }
+    var editing = ui.tripForm === 'new' ? null : trips().filter(function(t){ return t.id === ui.tripForm; })[0];
+    var t = editing || { date:'', port:'', boat:'', species:'', status:'planned', catchCount:'', memo:'' };
+    if (!t.date) {
+      var now = new Date();
+      t.date = now.getFullYear() + '-' + pad(now.getMonth()+1) + '-' + pad(now.getDate());
+    }
+    var pOpts = ports().map(function(p){ return '<option value="' + esc(p) + '">'; }).join('');
+    var bOpts = boats().map(function(b){ return '<option value="' + esc(b.n) + '">'; }).join('');
+    var statusOpts = ['planned','booked','done'].map(function(k){
+      return '<option value="' + k + '"' + ((t.status||'planned') === k ? ' selected' : '') + '>' + TSTATUS[k].l + '</option>';
+    }).join('');
+    host.innerHTML = '' +
+      '<div class="form-panel">' +
+        '<div class="form-title">' + (editing ? '✏️ 출조 수정' : '＋ 새 출조 계획') + '</div>' +
+        '<div class="form-grid">' +
+          '<div class="field"><label>날짜</label><input class="inp" type="date" id="tfDate" value="' + esc(t.date) + '"></div>' +
+          '<div class="field"><label>상태</label><select id="tfStatus">' + statusOpts + '</select></div>' +
+          '<div class="field"><label>항구</label><input class="inp" id="tfPort" list="tripPorts" value="' + esc(t.port) + '" placeholder="남당항"><datalist id="tripPorts">' + pOpts + '</datalist></div>' +
+          '<div class="field"><label>선사</label><input class="inp" id="tfBoat" list="tripBoats" value="' + esc(t.boat) + '" placeholder="워너비호"><datalist id="tripBoats">' + bOpts + '</datalist></div>' +
+          '<div class="field"><label>어종</label><input class="inp" id="tfSpecies" value="' + esc(t.species) + '" placeholder="먼바다 우럭 라이트지깅"></div>' +
+          '<div class="field"><label>마릿수</label><input class="inp" id="tfCatch" type="number" inputmode="numeric" min="0" value="' + esc(t.catchCount) + '" placeholder="0"></div>' +
+          '<div class="field full"><label>메모</label><textarea id="tfMemo" rows="2" placeholder="예약금·집결 시간·채비 메모">' + esc(t.memo) + '</textarea></div>' +
+        '</div>' +
+        '<div class="form-actions">' +
+          '<button class="btn solid" data-act="tripSave">' + (editing ? '저장' : '추가') + '</button>' +
+          '<button class="btn ghost" data-act="tripCancel">취소</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ============================ 채비·체크 ============================ */
+  function renderGear(){
+    $('gearCount').textContent = GEAR.length + '점';
+    $('gearList').innerHTML = GEAR.map(function(g){
+      var s = esc(g.s).replace(/금지|불리|주의/g, function(m){ return '<span class="caution">' + m + '</span>'; });
+      return '<div class="gear-card"><div class="gear-ico">' + g.ico + '</div><div class="gear-body"><b>' + esc(g.n) + '</b><span>' + s + '</span></div></div>';
+    }).join('');
+
+    $('checkList').innerHTML = CHECKS.map(function(g){
+      var done = g.items.filter(function(it){ return state.checks[it.id]; }).length;
+      var pct = Math.round(done / g.items.length * 100);
+      var items = g.items.map(function(it){
+        var on = !!state.checks[it.id];
+        return '<label class="check-item' + (on ? ' checked' : '') + '">' +
+          '<input type="checkbox" data-act="check" data-id="' + it.id + '"' + (on ? ' checked' : '') + '>' +
+          '<span class="box">✓</span>' +
+          '<span class="txt">' + esc(it.t) + (it.sub ? '<span class="sub">' + esc(it.sub) + '</span>' : '') + '</span>' +
+        '</label>';
+      }).join('');
+      return '<div class="check-group">' +
+        '<div class="check-head"><b>' + esc(g.title) + '</b><span class="prog">' + done + '/' + g.items.length + '</span></div>' +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div>' + items + '</div>';
+    }).join('');
+  }
+
+  /* ============================ 렌더/탭 ============================ */
+  function renderAll(){
+    if (ui.tab === 'open') renderOpen();
+    else if (ui.tab === 'fleet') renderFleet();
+    else if (ui.tab === 'trips') renderTrips();
+    else renderGear();
+  }
+  function setTab(name, skipScroll){
+    ui.tab = name;
+    ['open','fleet','trips','gear'].forEach(function(k){
+      var v = $('view-' + k);
+      if (v) v.classList.toggle('active', k === name);
+    });
+    document.querySelectorAll('.tab').forEach(function(b){
+      b.setAttribute('aria-selected', b.getAttribute('data-tab') === name ? 'true' : 'false');
+    });
+    renderAll();
+    try { localStorage.setItem(STORE_KEY + '-tab', name); } catch (e) {}
+    if (!skipScroll) window.scrollTo(0, 0);
+  }
+
+  /* ============================ 이벤트 ============================ */
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+
+    if (act === 'tab') { setTab(el.getAttribute('data-tab')); return; }
+
+    if (act === 'openPort') {
+      ui.openPort = el.getAttribute('data-v');
+      document.querySelectorAll('#openPortChips .chip').forEach(function(b){ b.classList.toggle('on', b === el); });
+      renderOpen(); return;
+    }
+    if (act === 'openMonth') {
+      ui.openMonth = el.getAttribute('data-v');
+      document.querySelectorAll('#openMonthChips .chip').forEach(function(b){ b.classList.toggle('on', b === el); });
+      renderOpen(); return;
+    }
+
+    if (act === 'fleetPort') {
+      ui.fleetPort = el.getAttribute('data-v');
+      renderFleet(); return;
+    }
+    if (act === 'fleetStar') {
+      ui.fleetStar = !ui.fleetStar;
+      renderFleet(); return;
+    }
+    if (act === 'fleetRecorded') {
+      ui.fleetRecorded = !ui.fleetRecorded;
+      renderFleet(); return;
+    }
+    if (act === 'fleetToggle') {
+      var card = el.closest('.fleet-card');
+      if (!card) return;
+      var id = card.getAttribute('data-id');
+      if (card.classList.contains('open')) { card.classList.remove('open'); ui.openEditor = null; return; }
+      if (ui.openEditor && ui.openEditor !== id) {
+        var prev = document.querySelector('.fleet-card[data-id="' + ui.openEditor + '"]');
+        if (prev) prev.classList.remove('open');
+      }
+      card.classList.add('open');
+      ui.openEditor = id;
+      var nt = note(id);
+      card.setAttribute('data-draft-status', nt.status || 'none');
+      card.setAttribute('data-draft-rating', String(nt.rating || 0));
+      var ta = card.querySelector('textarea');
+      if (ta) ta.value = nt.memo || '';
+      syncEditor(card, nt.status || 'none', nt.rating || 0);
+      return;
+    }
+    if (act === 'fleetStatus') {
+      var c1 = el.closest('.fleet-card');
+      if (!c1) return;
+      var v = el.getAttribute('data-v');
+      c1.setAttribute('data-draft-status', v);
+      syncEditor(c1, v, parseInt(c1.getAttribute('data-draft-rating'), 10) || 0);
+      return;
+    }
+    if (act === 'fleetStarPick') {
+      var c2 = el.closest('.fleet-card');
+      if (!c2) return;
+      var r = parseInt(el.getAttribute('data-v'), 10) || 0;
+      c2.setAttribute('data-draft-rating', String(r));
+      syncEditor(c2, c2.getAttribute('data-draft-status') || 'none', r);
+      return;
+    }
+    if (act === 'fleetSave') {
+      var c3 = el.closest('.fleet-card');
+      if (!c3) return;
+      var id3 = c3.getAttribute('data-id');
+      var st3 = c3.getAttribute('data-draft-status') || 'none';
+      var rt3 = parseInt(c3.getAttribute('data-draft-rating'), 10) || 0;
+      var ta3 = c3.querySelector('textarea');
+      var memo3 = ta3 ? ta3.value.trim() : '';
+      state.fleetNotes[id3] = { status: st3, rating: rt3, memo: memo3, updatedAt: Date.now() };
+      saveLocal();
+      push('fleetNotes/' + id3, state.fleetNotes[id3]);
+      c3.classList.remove('open');
+      ui.openEditor = null;
+      renderFleetList();
+      toast('저장했어요 · ' + (fb.connected ? '실시간 동기화' : '이 기기에 저장'));
+      return;
+    }
+    if (act === 'fleetDelete') {
+      var c4 = el.closest('.fleet-card');
+      if (!c4) return;
+      var id4 = c4.getAttribute('data-id');
+      if (!confirm('이 선사를 도감에서 삭제할까요?')) return;
+      delete state.customFleets[id4];
+      delete state.fleetNotes[id4];
+      boatsCache = null;
+      saveLocal();
+      push('customFleets/' + id4, null);
+      push('fleetNotes/' + id4, null);
+      renderFleet();
+      toast('삭제했어요');
+      return;
+    }
+    if (act === 'fleetAddToggle') {
+      ui.addFleet = !ui.addFleet;
+      renderFleetAddPanel();
+      return;
+    }
+    if (act === 'fleetAddSave') {
+      var p = ($('nfPort').value || '').trim();
+      var n = ($('nfName').value || '').trim();
+      var sp = ($('nfSp').value || '').trim();
+      var star = $('nfStar').value === '1';
+      if (!p || !n) { toast('항구와 선사명을 입력해 주세요'); return; }
+      var nid = 'c' + Date.now();
+      state.customFleets[nid] = { n:n, sp:sp, port:p, star:star, updatedAt: Date.now() };
+      boatsCache = null;
+      saveLocal();
+      push('customFleets/' + nid, state.customFleets[nid]);
+      ui.addFleet = false;
+      ui.fleetPort = p;
+      renderFleet();
+      toast('선사를 추가했어요');
+      return;
+    }
+
+    if (act === 'tripAddToggle') {
+      ui.tripForm = ui.tripForm ? null : 'new';
+      renderTrips();
+      var f = $('tfDate'); if (f && ui.tripForm) f.focus();
+      return;
+    }
+    if (act === 'tripEdit') {
+      ui.tripForm = el.getAttribute('data-id');
+      renderTrips();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (act === 'tripCancel') {
+      ui.tripForm = null;
+      renderTrips();
+      return;
+    }
+    if (act === 'tripSave') {
+      var date = $('tfDate').value;
+      if (!date) { toast('날짜를 선택해 주세요'); return; }
+      var rec = {
+        id: (ui.tripForm && ui.tripForm !== 'new') ? ui.tripForm : 't' + Date.now(),
+        date: date,
+        port: ($('tfPort').value || '').trim(),
+        boat: ($('tfBoat').value || '').trim(),
+        species: ($('tfSpecies').value || '').trim(),
+        status: $('tfStatus').value,
+        catchCount: ($('tfCatch').value || '') === '' ? '' : String(parseInt($('tfCatch').value, 10) || 0),
+        memo: ($('tfMemo').value || '').trim()
+      };
+      var arr = trips().slice();
+      var found = false;
+      for (var i = 0; i < arr.length; i++) if (arr[i].id === rec.id) { arr[i] = rec; found = true; break; }
+      if (!found) arr.push(rec);
+      state.trips = arr;
+      saveLocal();
+      push('trips', state.trips);
+      ui.tripForm = null;
+      renderTrips();
+      toast(found ? '출조를 수정했어요' : '출조를 추가했어요');
+      return;
+    }
+    if (act === 'tripDelete') {
+      var tid = el.getAttribute('data-id');
+      if (!confirm('이 출조 기록을 삭제할까요?')) return;
+      state.trips = trips().filter(function(t){ return t.id !== tid; });
+      saveLocal();
+      push('trips', state.trips);
+      if (ui.tripForm === tid) ui.tripForm = null;
+      renderTrips();
+      toast('삭제했어요');
+      return;
+    }
+
+    if (act === 'checkReset') {
+      if (!confirm('체크한 항목을 모두 지울까요?')) return;
+      state.checks = {};
+      state.checksAt = Date.now();
+      saveLocal();
+      push('checks', {});
+      push('checksAt', state.checksAt);
+      renderGear();
+      toast('체크를 모두 지웠어요');
+      return;
+    }
+  });
+
+  function syncEditor(card, status, rating){
+    card.querySelectorAll('[data-act="fleetStatus"]').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-v') === status);
+    });
+    card.querySelectorAll('[data-act="fleetStarPick"]').forEach(function(b){
+      var v = parseInt(b.getAttribute('data-v'), 10) || 0;
+      if (v === 0) return;
+      b.classList.toggle('on', v <= rating);
+    });
+  }
+
+  document.addEventListener('change', function(e){
+    var el = e.target.closest('[data-act="check"]');
+    if (el) {
+      var id = el.getAttribute('data-id');
+      if (el.checked) state.checks[id] = 1; else delete state.checks[id];
+      state.checksAt = Date.now();
+      saveLocal();
+      push('checks', state.checks);
+      push('checksAt', state.checksAt);
+      renderGear();
+      return;
+    }
+    if (e.target.id === 'fleetPortSelect') {
+      ui.fleetPort = e.target.value;
+      renderFleet();
+    }
+  });
+
+  document.addEventListener('input', function(e){
+    if (e.target.id === 'fleetSearch') {
+      ui.fleetQ = e.target.value;
+      renderFleetList();
+    }
+  });
+
+  /* ============================ 시작 ============================ */
+  loadLocal();
+  if (!Array.isArray(state.trips)) state.trips = seedTrips();
+  if (!state.seededAt) state.seededAt = Date.now();
+  saveLocal();
+
+  var savedTab = null;
+  try { savedTab = localStorage.getItem(STORE_KEY + '-tab'); } catch (err) {}
+  if (savedTab && ['open','fleet','trips','gear'].indexOf(savedTab) >= 0) ui.tab = savedTab;
+
+  setTab(ui.tab, true);
+  setSync('wait', '연결 중');
+  bootFirebase();
+})();
+</script>
+</body>
+</html>
