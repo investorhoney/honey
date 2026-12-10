@@ -350,6 +350,68 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
+  .tag.done{background:rgba(45,212,191,.18);color:#8ef4e3;border-color:rgba(45,212,191,.4)}
+  .chev{margin-left:auto;font-size:11px;font-weight:800;color:#7fb7d0;white-space:nowrap;align-self:center}
+  .fleet-foot{display:flex;align-items:center;gap:8px;padding:0 13px 10px}
+  .sh-tip{font-size:11px;color:var(--muted-2);text-align:center;line-height:1.6;padding:2px 4px 0}
+
+  /* ---------- 선사 상세 시트(풀스크린 모달) ---------- */
+  .sheet{position:fixed;inset:0;z-index:80;display:none}
+  .sheet.open{display:block}
+  .sheet-bd{position:absolute;inset:0;background:rgba(2,9,16,.76);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+  .sheet-panel{
+    position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+    width:100%;max-width:600px;height:calc(100% - 12px);
+    display:flex;flex-direction:column;overflow:hidden;
+    background:linear-gradient(180deg,#08222f 0,#04101c 48%);
+    border:1px solid var(--line-2);border-bottom:0;border-radius:24px 24px 0 0;
+    box-shadow:0 -26px 64px -22px rgba(0,0,0,.96);
+    animation:sheetUp .24s cubic-bezier(.2,.9,.3,1);
+  }
+  @keyframes sheetUp{from{transform:translate(-50%,32px);opacity:.35}to{transform:translate(-50%,0);opacity:1}}
+  .sheet-head{flex:0 0 auto;padding:9px 15px 12px;border-bottom:1px solid rgba(125,211,252,.14);
+    background:linear-gradient(180deg,rgba(56,189,248,.17),rgba(4,16,28,.45))}
+  .sheet-grab{width:40px;height:4px;border-radius:99px;background:rgba(255,255,255,.24);margin:0 auto 9px}
+  .sheet-head-row{display:flex;align-items:flex-start;gap:10px}
+  .sheet-h-main{flex:1;min-width:0}
+  .sheet-title{margin:0;font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.2;word-break:break-word}
+  .sheet-sub{margin-top:5px;font-size:12.5px;color:#a6c9de;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+  .sheet-x{
+    flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(255,255,255,.07);color:#d6ecf9;font-size:14px;font-family:inherit;cursor:pointer;
+  }
+  .sheet-x:active{transform:scale(.93)}
+  .sheet-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 15px calc(30px + env(safe-area-inset-bottom))}
+  .sh-sec{border-radius:16px;border:1px solid var(--line);padding:13px;margin-bottom:12px;
+    background:linear-gradient(155deg,rgba(56,189,248,.085),rgba(255,255,255,.026))}
+  .sh-sec-h{display:flex;align-items:center;gap:7px;margin-bottom:9px;flex-wrap:wrap}
+  .sh-sec-h b{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .sh-sec-h .cnt{font-size:12px;font-weight:800;color:#8ef4e3;background:rgba(45,212,191,.14);
+    border:1px solid rgba(45,212,191,.3);padding:2px 8px;border-radius:8px;font-variant-numeric:tabular-nums}
+  .sh-sec-h .hint{font-size:10.5px;color:var(--muted-2)}
+  .sh-sec-h .btn{margin-left:auto}
+  .sh-field{margin-top:11px}
+  .sh-field > label{display:block;font-size:10.5px;font-weight:800;color:var(--muted-2);letter-spacing:.06em;margin-bottom:6px}
+  .sh-empty{border:1px dashed rgba(125,211,252,.22);border-radius:12px;padding:18px 12px;text-align:center;
+    font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:9px}
+  .hcard{border-radius:14px;border:1px solid rgba(125,211,252,.17);padding:12px 13px;margin-bottom:9px;
+    background:linear-gradient(155deg,rgba(45,212,191,.10),rgba(255,255,255,.03))}
+  .hcard-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .hcard-d{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.025em;color:#f0fbff}
+  .hcard-sp{font-size:12.5px;font-weight:700;color:#9ed7f2}
+  .hcard-catch{margin-left:auto;font-size:12.5px;font-weight:800;color:#8ef4e3;background:rgba(45,212,191,.13);
+    border:1px solid rgba(45,212,191,.3);padding:2px 8px;border-radius:8px;white-space:nowrap}
+  .hcard-memo{margin-top:9px;font-size:13.5px;line-height:1.62;color:#d6e8f4;white-space:pre-wrap;word-break:break-word}
+  .hcard-memo.empty{color:var(--muted-2);font-size:12.5px}
+  .hcard-act{display:flex;gap:7px;margin-top:10px}
+  .sh-soon{margin-bottom:10px}
+  .sh-soon-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid rgba(125,211,252,.08);font-size:12px;color:#bcd8e8}
+  .sh-soon-row:last-child{border-bottom:0}
+  .sh-soon-row b{font-size:12.5px;font-variant-numeric:tabular-nums;color:#eafcff}
+  .sh-soon-k{font-size:11px;font-weight:800;color:var(--muted);margin:2px 0 4px;letter-spacing:.04em}
+  .hist-form{margin:2px 0 11px}
+  .hist-form .form-title{font-size:13px;margin-bottom:9px}
+
   @media (min-width:560px){
     .gear-grid{grid-template-columns:1fr 1fr}
     .hero-main{font-size:21px}
@@ -467,6 +529,23 @@
     예약 링크는 확인된 주소만 연결했어요 · 기록은 <b>rooms/kgh-fishing-log-2026</b>에 실시간 저장<br>
     오픈 일시는 선사 사정으로 바뀔 수 있으니 예약 전 공지를 한 번 더 확인하세요.
   </footer>
+</div>
+<!-- ================= 선사 상세 시트 ================= -->
+<div class="sheet" id="fleetSheet" aria-hidden="true">
+  <div class="sheet-bd" data-act="sheetClose"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="sheet-head-row">
+        <div class="sheet-h-main">
+          <h2 class="sheet-title" id="sheetTitle">선사</h2>
+          <div class="sheet-sub" id="sheetSub"></div>
+        </div>
+        <button type="button" class="sheet-x" data-act="sheetClose" aria-label="상세 닫기">✕</button>
+      </div>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -669,7 +748,8 @@
 
   /* ============================ 상태 ============================ */
   var state = { fleetNotes:{}, trips:null, customFleets:{}, checks:{}, seededAt:0, checksAt:0 };
-  var ui = { tab:'open', openPort:'all', openMonth:'all', fleetPort:'all', fleetQ:'', fleetStar:false, fleetRecorded:false, openEditor:null, tripForm:null, addFleet:false };
+  var ui = { tab:'open', openPort:'all', openMonth:'all', fleetPort:'all', fleetQ:'', fleetStar:false, fleetRecorded:false, tripForm:null, addFleet:false,
+    sheet:{ id:null, draftStatus:'none', draftRating:0, memo:'', memoDirty:false, histForm:null, histDate:'', histSp:'', histCatch:'', histMemo:'' } };
   var boatsCache = null;
 
   /* ============================ 유틸 ============================ */
@@ -746,6 +826,49 @@
   }
   function note(id){
     return state.fleetNotes[id] || { status:'none', rating:0, memo:'' };
+  }
+  function fmtDateY(iso, withWd){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso || '';
+    var s = d.getFullYear() + '.' + pad(d.getMonth()+1) + '.' + pad(d.getDate());
+    if (withWd) s += ' (' + WD[d.getDay()] + ')';
+    return s;
+  }
+  function todayStr(){
+    var n = new Date();
+    return n.getFullYear() + '-' + pad(n.getMonth()+1) + '-' + pad(n.getDate());
+  }
+  /* 같은 이름의 배가 여러 항구에 있어도(예: 오천 샤크호 vs 비응 샤크호) fleetId로 정확히 묶는다 */
+  function tripMatchesFleet(t, b){
+    if (!t || !b) return false;
+    if (t.fleetId) return t.fleetId === b.id;
+    if (hashId((t.port||'') + '|' + (t.boat||'')) === b.id) return true;
+    if (b.alias && t.port === b.port && (t.boat||'') === b.alias) return true;
+    return false;
+  }
+  function fleetTripsOf(b){
+    var arr = trips().filter(function(t){ return tripMatchesFleet(t, b); });
+    arr.sort(function(a, c){ return String(c.date||'').localeCompare(String(a.date||'')); });
+    return arr;
+  }
+  function fleetHistoryOf(b){
+    return fleetTripsOf(b).filter(function(t){ return t.status === 'done'; });
+  }
+  function fleetSoonOf(b){
+    var arr = fleetTripsOf(b).filter(function(t){ return t.status !== 'done'; });
+    arr.sort(function(a, c){ return String(a.date||'').localeCompare(String(c.date||'')); });
+    return arr;
+  }
+  function defaultSpecies(b){
+    var map = { '갑':'갑오징어', '쭈':'쭈꾸미', '쭈/갑':'쭈꾸미·갑오징어', '문어':'문어', '문어/갑':'문어·갑오징어',
+                '외수질':'외수질(농어·광어)', '문어/외수질':'문어·외수질' };
+    return map[b && b.sp] || (b && b.sp) || '';
+  }
+  function spLabel(sp){
+    if (!sp) return '어종 미확인';
+    var map = { '쭈':'쭈꾸미', '갑':'갑오징어', '갑/쭈':'갑오징어·쭈꾸미', '쭈/갑':'쭈꾸미·갑오징어',
+                '문어/갑':'문어·갑오징어', '문어/외수질':'문어·외수질' };
+    return map[sp] || sp;
   }
   var toastTimer = null;
   function toast(msg){
@@ -847,7 +970,15 @@
       }
     }
 
-    if (changed) { saveLocal(); renderAll(); }
+    if (changed) {
+      saveLocal();
+      sheetSnapshot();
+      if (ui.sheet && ui.sheet.id && !ui.sheet.memoDirty) {
+        ui.sheet.memo = note(ui.sheet.id).memo || '';
+      }
+      renderAll();
+      if (ui.sheet && ui.sheet.id) renderSheet();
+    }
   }
 
   function initFirebase(){
@@ -972,7 +1103,8 @@
       if (ui.fleetStar && !b.star) return false;
       if (ui.fleetRecorded) {
         var nt = note(b.id);
-        if (!(nt.status && nt.status !== 'none') && !nt.memo && !nt.rating) return false;
+        var hasHist = fleetTripsOf(b).length > 0;
+        if (!hasHist && !(nt.status && nt.status !== 'none') && !nt.memo && !nt.rating) return false;
       }
       if (q) {
         var hay = (b.n + ' ' + (b.alias||'') + ' ' + b.port + ' ' + b.region + ' ' + b.sp + ' ' + (b.loc||'')).toLowerCase();
@@ -1040,30 +1172,24 @@
   function fleetCard(b){
     var nt = note(b.id);
     var st = STATUS[nt.status] || STATUS.none;
-    var recorded = (nt.status && nt.status !== 'none') || nt.rating || nt.memo;
+    var hist = fleetHistoryOf(b);
+    var all = hist.length ? hist : fleetTripsOf(b);
+    var recorded = (nt.status && nt.status !== 'none') || nt.rating || nt.memo || all.length;
     var tags = '<span class="tag port">' + esc(b.port) + '</span>';
     if (b.loc) tags += '<span class="tag">' + esc(b.loc) + '</span>';
-    tags += '<span class="tag">' + esc(b.sp || '어종 미확인') + '</span>';
+    tags += '<span class="tag">' + esc(spLabel(b.sp)) + '</span>';
     if (b.star) tags += '<span class="tag warn">⭐ 주인장 추천</span>';
+    if (hist.length) tags += '<span class="tag done">🚢 승선 ' + hist.length + '회</span>';
+    if (all.length) tags += '<span class="tag">최근 ' + esc(fmtDateY(all[0].date)) + '</span>';
     if (b.add) tags += '<span class="tag added">오픈일정</span>';
     if (b.custom) tags += '<span class="tag added">내가 추가</span>';
 
-    var segs = '';
-    ['none','wish','booked','visited'].forEach(function(k){
-      segs += '<button type="button" data-act="fleetStatus" data-v="' + k + '"' + (nt.status === k ? ' class="on"' : '') + '>' + STATUS[k].l + '</button>';
-    });
-    var stars = '';
-    for (var i = 1; i <= 5; i++) {
-      stars += '<button type="button" data-act="fleetStarPick" data-v="' + i + '" class="' + (i <= (nt.rating||0) ? 'on' : '') + '" aria-label="별점 ' + i + '">★</button>';
-    }
-    stars += '<button type="button" class="clear" data-act="fleetStarPick" data-v="0">지우기</button>';
-
     return '' +
-      '<div class="fleet-card' + (recorded ? ' recorded' : '') + '" data-id="' + esc(b.id) + '" data-draft-status="' + esc(nt.status||'none') + '" data-draft-rating="' + (nt.rating||0) + '">' +
-        '<div class="fleet-top" data-act="fleetToggle">' +
+      '<div class="fleet-card' + (recorded ? ' recorded' : '') + '" data-id="' + esc(b.id) + '">' +
+        '<div class="fleet-top" data-act="fleetOpen" role="button" tabindex="0" aria-label="' + esc(b.n) + ' 상세 보기">' +
           '<div class="fleet-main">' +
             '<div class="fleet-name">' + esc(b.n) + (b.star ? '<span class="rc">⭐</span>' : '') + '</div>' +
-            '<div class="fleet-meta">' + esc(b.port) + ' · ' + esc(b.sp || '어종 미확인') + (b.alias ? ' · ' + esc(b.alias) : '') + '</div>' +
+            '<div class="fleet-meta">' + esc(b.port) + ' · ' + esc(spLabel(b.sp)) + (b.alias ? ' · ' + esc(b.alias) : '') + '</div>' +
             '<div class="meta">' + tags + '</div>' +
           '</div>' +
           '<div class="fleet-side">' +
@@ -1072,18 +1198,187 @@
           '</div>' +
         '</div>' +
         '<div class="fleet-memo' + (nt.memo ? '' : ' empty') + '">' + esc(nt.memo || '') + '</div>' +
-        '<div class="editor">' +
-          '<div class="ed-row"><div class="ed-label">상태</div><div class="seg">' + segs + '</div></div>' +
-          '<div class="ed-row"><div class="ed-label">별점</div><div class="star-input">' + stars + '</div></div>' +
-          '<div class="ed-row"><div class="ed-label">개인 메모</div><textarea rows="3" placeholder="선장님 특징, 예약 팁, 조과, 재방문 의사…">' + esc(nt.memo || '') + '</textarea></div>' +
-          '<div class="ed-actions">' +
-            '<button type="button" class="btn solid" data-act="fleetSave">저장</button>' +
-            '<button type="button" class="btn ghost" data-act="fleetToggle">닫기</button>' +
-            (b.custom ? '<button type="button" class="btn danger sm" data-act="fleetDelete">삭제</button>' : '') +
-          '</div>' +
+        '<div class="fleet-foot"><span class="chev" data-act="fleetOpen">상세 · 다녀온 이력 ›</span></div>' +
+      '</div>';
+  }
+
+  /* ============================ 선사 상세 시트 ============================ */
+  var SP_PRESET = ['우럭', '쭈꾸미', '갑오징어', '문어', '참돔', '대구', '볼락', '외수질(농어·광어)'];
+
+  function sheetSnapshot(){
+    var s = ui.sheet;
+    if (!s || !s.id) return;
+    var m = document.getElementById('shMemo');
+    if (m && s.memoDirty) s.memo = m.value;
+    var hd = document.getElementById('shHistDate');
+    if (hd) s.histDate = hd.value;
+    var hs = document.getElementById('shHistSp');
+    if (hs) s.histSp = hs.value;
+    var hc = document.getElementById('shHistCatch');
+    if (hc) s.histCatch = hc.value;
+    var hm = document.getElementById('shHistMemo');
+    if (hm) s.histMemo = hm.value;
+  }
+
+  function openSheet(id){
+    var b = boatById(id);
+    if (!b) return;
+    var nt = note(id);
+    ui.sheet = {
+      id: id, draftStatus: nt.status || 'none', draftRating: nt.rating || 0,
+      memo: nt.memo || '', memoDirty: false,
+      histForm: null, histDate: todayStr(), histSp: defaultSpecies(b), histCatch: '', histMemo: ''
+    };
+    $('fleetSheet').classList.add('open');
+    $('fleetSheet').setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    renderSheet();
+    $('sheetBody').scrollTop = 0;
+  }
+
+  function closeSheet(){
+    sheetSnapshot();
+    $('fleetSheet').classList.remove('open');
+    $('fleetSheet').setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    ui.sheet = { id:null, draftStatus:'none', draftRating:0, memo:'', memoDirty:false,
+                 histForm:null, histDate:'', histSp:'', histCatch:'', histMemo:'' };
+  }
+
+  function histCard(t){
+    var catchTxt = (t.catchCount !== '' && t.catchCount != null) ? String(t.catchCount) : '';
+    return '<article class="hcard">' +
+      '<div class="hcard-h">' +
+        '<span class="hcard-d">' + esc(fmtDateY(t.date, true)) + '</span>' +
+        (t.species ? '<span class="hcard-sp">' + esc(t.species) + '</span>' : '') +
+        (catchTxt ? '<span class="hcard-catch">🐟 ' + esc(catchTxt) + '마리</span>' : '') +
+      '</div>' +
+      (t.memo ? '<div class="hcard-memo">' + esc(t.memo) + '</div>' : '<div class="hcard-memo empty">후기를 아직 안 적었어요</div>') +
+      '<div class="hcard-act">' +
+        '<button type="button" class="btn sm ghost" data-act="histEdit" data-id="' + esc(t.id) + '">✏️ 수정</button>' +
+        '<button type="button" class="btn sm danger" data-act="histDelete" data-id="' + esc(t.id) + '">삭제</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function histFormHtml(b){
+    var s = ui.sheet;
+    var editing = s.histForm && s.histForm !== 'new';
+    var opts = SP_PRESET.map(function(x){ return '<option value="' + esc(x) + '">'; }).join('');
+    var dateV = s.histDate || todayStr();
+    var spV = s.histSp == null ? defaultSpecies(b) : s.histSp;
+    var catchV = s.histCatch == null ? '' : s.histCatch;
+    var memoV = s.histMemo == null ? '' : s.histMemo;
+    return '<div class="form-panel hist-form" id="shHistForm">' +
+        '<div class="form-title">' + (editing ? '✏️ 다녀온 이력 수정' : '＋ 다녀온 이력 추가') + '</div>' +
+        '<div class="form-grid">' +
+          '<div class="field"><label>날짜</label><input class="inp" type="date" id="shHistDate" value="' + esc(dateV) + '"></div>' +
+          '<div class="field"><label>마릿수 (선택)</label><input class="inp" id="shHistCatch" type="number" inputmode="numeric" min="0" value="' + esc(catchV) + '" placeholder="0"></div>' +
+          '<div class="field full"><label>어종</label><input class="inp" id="shHistSp" list="shSpList" value="' + esc(spV) + '" placeholder="예: 갑오징어"><datalist id="shSpList">' + opts + '</datalist></div>' +
+          '<div class="field full"><label>후기</label><textarea id="shHistMemo" rows="4" placeholder="조황·날씨·선장님 스타일·채비·다시 탈 의향까지 편하게">' + esc(memoV) + '</textarea></div>' +
+        '</div>' +
+        '<div class="form-actions">' +
+          '<button type="button" class="btn solid" data-act="histSave">' + (editing ? '저장' : '이력 추가') + '</button>' +
+          '<button type="button" class="btn ghost" data-act="histCancel">취소</button>' +
         '</div>' +
       '</div>';
   }
+
+  function renderSheet(){
+    var s = ui.sheet;
+    if (!s || !s.id) return;
+    var b = boatById(s.id);
+    if (!b) { closeSheet(); return; }
+    var nt = note(b.id);
+    var hist = fleetHistoryOf(b);
+    var soon = fleetSoonOf(b);
+
+    $('sheetTitle').textContent = b.n;
+    var sub = '<span class="tag port">' + esc(b.port) + '</span>' +
+              '<span class="tag">' + esc(spLabel(b.sp)) + '</span>';
+    if (b.loc) sub += '<span class="tag">' + esc(b.loc) + '</span>';
+    if (b.alias) sub += '<span class="tag">' + esc(b.alias) + '</span>';
+    if (b.star) sub += '<span class="tag warn">⭐ 주인장 추천</span>';
+    if (hist.length) sub += '<span class="tag done">🚢 승선 ' + hist.length + '회</span>';
+    $('sheetSub').innerHTML = sub;
+
+    var segs = '';
+    ['none','wish','booked','visited'].forEach(function(k){
+      segs += '<button type="button" data-act="sheetStatus" data-v="' + k + '"' + (s.draftStatus === k ? ' class="on"' : '') + '>' + STATUS[k].l + '</button>';
+    });
+    var stars = '';
+    for (var i = 1; i <= 5; i++) {
+      stars += '<button type="button" data-act="sheetStar" data-v="' + i + '" class="' + (i <= (s.draftRating||0) ? 'on' : '') + '" aria-label="별점 ' + i + '">★</button>';
+    }
+    stars += '<button type="button" class="clear" data-act="sheetStar" data-v="0">지우기</button>';
+
+    var soonHtml = '';
+    if (soon.length) {
+      soonHtml = '<div class="sh-soon">' +
+        soon.map(function(t){
+          var st = TSTATUS[t.status] || TSTATUS.planned;
+          return '<div class="sh-soon-row">' +
+            '<span class="status-pill ' + st.c + '">' + st.l + '</span>' +
+            '<b>' + esc(fmtDateY(t.date, true)) + '</b>' +
+            '<span>' + esc(t.species || '어종 미정') + '</span>' +
+          '</div>';
+        }).join('') + '</div>';
+    }
+
+    var listHtml = hist.length
+      ? hist.map(histCard).join('')
+      : '<div class="sh-empty"><em style="display:block;font-style:normal;font-size:22px;margin-bottom:6px">📜</em>아직 다녀온 기록이 없어요.<br>위 <b>＋ 추가</b>로 첫 후기를 남겨 보세요.</div>';
+
+    var body = '' +
+      '<div class="sh-sec">' +
+        '<div class="sh-sec-h"><b>내 기록</b><span class="hint">상태 · 별점 · 총평</span></div>' +
+        '<div class="sh-field" style="margin-top:0"><label>상태</label><div class="seg">' + segs + '</div></div>' +
+        '<div class="sh-field"><label>별점</label><div class="star-input">' + stars + '</div></div>' +
+        '<div class="sh-field"><label>개인 총평</label><textarea id="shMemo" rows="3" placeholder="선장님 스타일, 배 편의, 예약 팁, 재방문 의사…">' + esc(s.memo || '') + '</textarea></div>' +
+        '<div class="form-actions">' +
+          '<button type="button" class="btn solid" data-act="sheetSave">저장</button>' +
+          (b.custom ? '<button type="button" class="btn danger sm" data-act="fleetDelete">선사 삭제</button>' : '') +
+        '</div>' +
+      '</div>' +
+      (soon.length ? '<div class="sh-sec">' +
+        '<div class="sh-sec-h"><b>📅 예정된 출조</b><span class="cnt">' + soon.length + '건</span></div>' +
+        soonHtml +
+      '</div>' : '') +
+      '<div class="sh-sec">' +
+        '<div class="sh-sec-h">' +
+          '<b>📜 다녀온 이력</b><span class="cnt">' + hist.length + '회</span>' +
+          (hist.length ? '<span class="hint">최신 날짜순</span>' : '') +
+          '<button type="button" class="btn sm solid" data-act="histAdd">＋ 추가</button>' +
+        '</div>' +
+        (s.histForm ? histFormHtml(b) : '') +
+        listHtml +
+      '</div>' +
+      '<div class="sh-tip">이 선사에 남긴 다녀온 이력은 <b>🗓️ 출조계획</b> 탭의 지난 조행에도 함께 보여요.</div>';
+
+    var bodyEl = $('sheetBody');
+    var keep = bodyEl.scrollTop;
+    bodyEl.innerHTML = body;
+    bodyEl.scrollTop = keep;
+  }
+
+  function scrollSheetToForm(){
+    var f = document.getElementById('shHistForm');
+    if (f && f.scrollIntoView) f.scrollIntoView({ block:'start', behavior:'smooth' });
+  }
+
+  function sheetSync(){
+    var s = ui.sheet;
+    document.querySelectorAll('#sheetBody [data-act="sheetStatus"]').forEach(function(x){
+      x.classList.toggle('on', x.getAttribute('data-v') === (s.draftStatus || 'none'));
+    });
+    document.querySelectorAll('#sheetBody [data-act="sheetStar"]').forEach(function(x){
+      var v = parseInt(x.getAttribute('data-v'), 10) || 0;
+      if (v === 0) return;
+      x.classList.toggle('on', v <= (s.draftRating || 0));
+    });
+  }
+
+
   function renderFleetAddPanel(){
     var host = $('fleetAddPanel');
     var btn = $('fleetAddBtn');
@@ -1271,69 +1566,130 @@
       ui.fleetRecorded = !ui.fleetRecorded;
       renderFleet(); return;
     }
-    if (act === 'fleetToggle') {
+    if (act === 'fleetOpen') {
       var card = el.closest('.fleet-card');
-      if (!card) return;
-      var id = card.getAttribute('data-id');
-      if (card.classList.contains('open')) { card.classList.remove('open'); ui.openEditor = null; return; }
-      if (ui.openEditor && ui.openEditor !== id) {
-        var prev = document.querySelector('.fleet-card[data-id="' + ui.openEditor + '"]');
-        if (prev) prev.classList.remove('open');
-      }
-      card.classList.add('open');
-      ui.openEditor = id;
-      var nt = note(id);
-      card.setAttribute('data-draft-status', nt.status || 'none');
-      card.setAttribute('data-draft-rating', String(nt.rating || 0));
-      var ta = card.querySelector('textarea');
-      if (ta) ta.value = nt.memo || '';
-      syncEditor(card, nt.status || 'none', nt.rating || 0);
+      if (card) openSheet(card.getAttribute('data-id'));
       return;
     }
-    if (act === 'fleetStatus') {
-      var c1 = el.closest('.fleet-card');
-      if (!c1) return;
-      var v = el.getAttribute('data-v');
-      c1.setAttribute('data-draft-status', v);
-      syncEditor(c1, v, parseInt(c1.getAttribute('data-draft-rating'), 10) || 0);
+    if (act === 'sheetClose') { closeSheet(); return; }
+    if (act === 'sheetStatus') {
+      ui.sheet.draftStatus = el.getAttribute('data-v');
+      sheetSync();
       return;
     }
-    if (act === 'fleetStarPick') {
-      var c2 = el.closest('.fleet-card');
-      if (!c2) return;
-      var r = parseInt(el.getAttribute('data-v'), 10) || 0;
-      c2.setAttribute('data-draft-rating', String(r));
-      syncEditor(c2, c2.getAttribute('data-draft-status') || 'none', r);
+    if (act === 'sheetStar') {
+      ui.sheet.draftRating = parseInt(el.getAttribute('data-v'), 10) || 0;
+      sheetSync();
       return;
     }
-    if (act === 'fleetSave') {
-      var c3 = el.closest('.fleet-card');
-      if (!c3) return;
-      var id3 = c3.getAttribute('data-id');
-      var st3 = c3.getAttribute('data-draft-status') || 'none';
-      var rt3 = parseInt(c3.getAttribute('data-draft-rating'), 10) || 0;
-      var ta3 = c3.querySelector('textarea');
-      var memo3 = ta3 ? ta3.value.trim() : '';
-      state.fleetNotes[id3] = { status: st3, rating: rt3, memo: memo3, updatedAt: Date.now() };
+    if (act === 'sheetSave') {
+      if (!ui.sheet.id) return;
+      sheetSnapshot();
+      var idS = ui.sheet.id;
+      state.fleetNotes[idS] = {
+        status: ui.sheet.draftStatus || 'none',
+        rating: ui.sheet.draftRating || 0,
+        memo: (ui.sheet.memo || '').trim(),
+        updatedAt: Date.now()
+      };
+      ui.sheet.memoDirty = false;
       saveLocal();
-      push('fleetNotes/' + id3, state.fleetNotes[id3]);
-      c3.classList.remove('open');
-      ui.openEditor = null;
-      renderFleetList();
+      push('fleetNotes/' + idS, state.fleetNotes[idS]);
+      if (ui.tab === 'fleet') renderFleetList();
+      renderSheet();
       toast('저장했어요 · ' + (fb.connected ? '실시간 동기화' : '이 기기에 저장'));
+      return;
+    }
+    if (act === 'histAdd') {
+      var bAdd = boatById(ui.sheet.id);
+      if (!bAdd) return;
+      sheetSnapshot();
+      ui.sheet.histForm = 'new';
+      ui.sheet.histDate = todayStr();
+      ui.sheet.histSp = defaultSpecies(bAdd);
+      ui.sheet.histCatch = '';
+      ui.sheet.histMemo = '';
+      renderSheet();
+      scrollSheetToForm();
+      return;
+    }
+    if (act === 'histEdit') {
+      var tidE = el.getAttribute('data-id');
+      var tripE = trips().filter(function(t){ return t.id === tidE; })[0];
+      if (!tripE) return;
+      sheetSnapshot();
+      ui.sheet.histForm = tidE;
+      ui.sheet.histDate = tripE.date || todayStr();
+      ui.sheet.histSp = tripE.species || '';
+      ui.sheet.histCatch = (tripE.catchCount === '' || tripE.catchCount == null) ? '' : String(tripE.catchCount);
+      ui.sheet.histMemo = tripE.memo || '';
+      renderSheet();
+      scrollSheetToForm();
+      return;
+    }
+    if (act === 'histCancel') {
+      ui.sheet.histForm = null;
+      renderSheet();
+      return;
+    }
+    if (act === 'histSave') {
+      var bSave = boatById(ui.sheet.id);
+      if (!bSave) return;
+      var dateV = ($('shHistDate').value || '').trim();
+      if (!dateV) { toast('날짜를 선택해 주세요'); return; }
+      var editingHist = ui.sheet.histForm && ui.sheet.histForm !== 'new';
+      var rec = {
+        id: editingHist ? ui.sheet.histForm : 't' + Date.now(),
+        date: dateV,
+        port: bSave.port,
+        boat: bSave.n,
+        fleetId: bSave.id,
+        species: ($('shHistSp').value || '').trim() || defaultSpecies(bSave),
+        status: 'done',
+        catchCount: ($('shHistCatch').value || '') === '' ? '' : String(parseInt($('shHistCatch').value, 10) || 0),
+        memo: ($('shHistMemo').value || '').trim()
+      };
+      var arrS = trips().slice();
+      var foundS = false;
+      for (var k = 0; k < arrS.length; k++) if (arrS[k].id === rec.id) { arrS[k] = rec; foundS = true; break; }
+      if (!foundS) arrS.push(rec);
+      state.trips = arrS;
+      ui.sheet.histForm = null;
+      ui.sheet.histDate = todayStr();
+      ui.sheet.histSp = defaultSpecies(bSave);
+      ui.sheet.histCatch = '';
+      ui.sheet.histMemo = '';
+      saveLocal();
+      push('trips', state.trips);
+      if (ui.tab === 'fleet') renderFleetList();
+      renderSheet();
+      toast(foundS ? '이력을 수정했어요' : '다녀온 이력을 저장했어요');
+      return;
+    }
+    if (act === 'histDelete') {
+      var tidD = el.getAttribute('data-id');
+      if (!confirm('이 다녀온 이력을 삭제할까요? 지난 조행에서도 같이 지워져요.')) return;
+      state.trips = trips().filter(function(t){ return t.id !== tidD; });
+      if (ui.sheet.histForm === tidD) ui.sheet.histForm = null;
+      saveLocal();
+      push('trips', state.trips);
+      if (ui.tab === 'fleet') renderFleetList();
+      renderSheet();
+      toast('이력을 삭제했어요');
       return;
     }
     if (act === 'fleetDelete') {
       var c4 = el.closest('.fleet-card');
-      if (!c4) return;
-      var id4 = c4.getAttribute('data-id');
-      if (!confirm('이 선사를 도감에서 삭제할까요?')) return;
+      var id4 = c4 ? c4.getAttribute('data-id') : (ui.sheet && ui.sheet.id);
+      if (!id4) return;
+      if (!confirm('이 선사를 도감에서 삭제할까요? 다녀온 이력은 출조계획에 그대로 남아요.')) return;
       delete state.customFleets[id4];
       delete state.fleetNotes[id4];
       boatsCache = null;
       saveLocal();
       push('customFleets/' + id4, null);
       push('fleetNotes/' + id4, null);
+      if (ui.sheet && ui.sheet.id === id4) closeSheet();
       renderFleet();
       toast('삭제했어요');
       return;
@@ -1395,6 +1751,11 @@
       var found = false;
       for (var i = 0; i < arr.length; i++) if (arr[i].id === rec.id) { arr[i] = rec; found = true; break; }
       if (!found) arr.push(rec);
+      var matchBoat = null;
+      boats().forEach(function(bb){
+        if (!matchBoat && bb.port === rec.port && (bb.n === rec.boat || (bb.alias && bb.alias === rec.boat))) matchBoat = bb;
+      });
+      if (matchBoat) rec.fleetId = matchBoat.id; else delete rec.fleetId;
       state.trips = arr;
       saveLocal();
       push('trips', state.trips);
@@ -1428,17 +1789,6 @@
     }
   });
 
-  function syncEditor(card, status, rating){
-    card.querySelectorAll('[data-act="fleetStatus"]').forEach(function(b){
-      b.classList.toggle('on', b.getAttribute('data-v') === status);
-    });
-    card.querySelectorAll('[data-act="fleetStarPick"]').forEach(function(b){
-      var v = parseInt(b.getAttribute('data-v'), 10) || 0;
-      if (v === 0) return;
-      b.classList.toggle('on', v <= rating);
-    });
-  }
-
   document.addEventListener('change', function(e){
     var el = e.target.closest('[data-act="check"]');
     if (el) {
@@ -1461,6 +1811,19 @@
     if (e.target.id === 'fleetSearch') {
       ui.fleetQ = e.target.value;
       renderFleetList();
+    }
+    if (e.target.id === 'shMemo' && ui.sheet) {
+      ui.sheet.memoDirty = true;
+    }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && ui.sheet && ui.sheet.id) { closeSheet(); return; }
+    var ae = document.activeElement;
+    if (ae && (e.key === 'Enter' || e.key === ' ') && ae.getAttribute && ae.getAttribute('data-act') === 'fleetOpen') {
+      e.preventDefault();
+      var ck = ae.closest('.fleet-card');
+      if (ck) openSheet(ck.getAttribute('data-id'));
     }
   });
 
