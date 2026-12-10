@@ -387,6 +387,22 @@
   .tide-inline.lv4{border-color:rgba(251,191,36,.34);color:#ffd77a}
   .tide-inline.lv5{border-color:rgba(239,68,68,.4);color:#ffb8a8}
 
+  /* ---------- tips ---------- */
+  .tip-card{
+    border-radius:16px;border:1px solid var(--line);padding:12px 13px;margin-bottom:9px;
+    background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  }
+  .tip-card.pin{border-color:rgba(251,191,36,.38);background:linear-gradient(160deg,rgba(251,191,36,.12),rgba(13,148,136,.05) 60%,rgba(255,255,255,.02))}
+  .tip-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+  .tip-cat{font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:2px 8px;border-radius:999px;
+    color:#a5e3ff;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.34)}
+  .tip-pin{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;color:#ffd77a;
+    background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.34)}
+  .tip-src{margin-left:auto;font-size:10.5px;color:var(--muted-2)}
+  .tip-title{font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .tip-body{margin-top:6px;font-size:12.5px;line-height:1.6;color:#cfe4f2;white-space:pre-wrap}
+  .tip-foot{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+
   /* ---------- gear ---------- */
   .gear-grid{display:grid;grid-template-columns:1fr;gap:8px}
   .gear-card{display:flex;gap:11px;align-items:flex-start;border-radius:14px;padding:11px 12px;
@@ -634,6 +650,7 @@
       <button class="tab" data-act="tab" data-tab="fleet" aria-selected="false"><em>🚢</em><span>선사도감</span></button>
       <button class="tab" data-act="tab" data-tab="trips" aria-selected="false"><em>🗓️</em><span>출조계획</span></button>
       <button class="tab" data-act="tab" data-tab="gear" aria-selected="false"><em>🎒</em><span>채비·체크</span></button>
+      <button class="tab" data-act="tab" data-tab="tips" aria-selected="false"><em>💡</em><span>팁·메모</span></button>
     </div>
   </nav>
 
@@ -730,6 +747,20 @@
       <div class="sec-head"><h2>🎒 시즌 체크리스트</h2><span class="right">체크는 자동 저장</span></div>
       <div id="checkList"></div>
       <button class="btn ghost wide" data-act="checkReset" style="margin-top:4px">체크 모두 지우기</button>
+    </section>
+
+    <!-- ================= 팁·메모 ================= -->
+    <section class="view" id="view-tips">
+      <div class="hero slim">
+        <div class="hero-k">MY TIPS</div>
+        <div class="hero-main" id="tipsSummary">팁을 불러오는 중…</div>
+        <div class="hero-sub">출조 뒤 남는 노하우를 여기에 모아두면 다음 출조가 편해져요.</div>
+      </div>
+      <div class="chips" id="tipCatChips"></div>
+      <button class="btn solid wide" data-act="tipAddToggle" id="tipAddBtn">＋ 팁·메모 추가</button>
+      <div id="tipFormPanel"></div>
+      <div class="sec-head"><h2>💡 실전 팁</h2><span class="count" id="tipCount"></span></div>
+      <div id="tipList"></div>
     </section>
   </main>
 
@@ -923,6 +954,32 @@
     ];
   }
 
+  /* ---------------- 팁·메모 ---------------- */
+  var TIPCATS = ['물때·타이밍','쭈꾸미','갑오징어','광어·다운샷','문어','선사','준비·장비','기타'];
+  function seedTips(){
+    var now = Date.now();
+    var base = [
+      { cat:'물때·타이밍', pin:true, title:'고수형 — 조금·무시 물때, 고저차 400cm 이하',
+        body:'조금·무시 물때가 좋고, 고저차(조위차) 400cm 이하인 날 위주로 출조. 매달·항구마다 조차가 다르므로 물때 이름만 보지 말고 해당 항구 물때표에서 실제 고저차 400cm 이하인지 확인.', src:'고수형 조언' },
+      { cat:'물때·타이밍', title:'물때표는 그 항구 것으로', body:'같은 날이라도 항구마다 조차가 다르다. 출조 항구 기준으로 물때·고저차를 보고, 물이 세면 봉돌을 한 단계 무겁게(20→25호) 준비.', src:'킹피싱 후기·준비 시트' },
+      { cat:'물때·타이밍', title:'오전 조황에서 끝내라', body:'수심·조류가 살아있는 오전에 승부. 늦게까지 끌면 조과가 떨어진다. 전날 술은 금지, 2시 기상 루틴 유지.', src:'킹피싱 쭈꾸미 후기' },
+      { cat:'쭈꾸미', title:'콩콩 액션 — 무게로 연속 히트', body:'가짓줄이 콩콩 올라올 만큼의 무게로 액션을 주면 연속 히트가 난다(연속 40수 사례). 처음부터 콩콩 액션으로 지속하는 게 유리.', src:'킹피싱 쭈꾸미 후기' },
+      { cat:'쭈꾸미', title:'쇼크리더는 터진다 — 채비 5세트 이상', body:'쇼크리더가 두 낚시대 모두 걸려 바로 터지는 날이 많다. 가짓줄 채비 최소 5세트, 해당 봉돌은 1개만 쓰고 여유분(20·25호 각 10개) 준비.', src:'킹피싱 쭈꾸미 후기' },
+      { cat:'쭈꾸미', title:'자리는 선수·선미', body:'쭈꾸미·갑오징어 모두 선수·선미가 유리하고 중간은 최악. 배 옆으로 넘어다니며 공략.', src:'킹피싱 후기' },
+      { cat:'쭈꾸미', title:'에기 운용 — 반짝이·고추장 계열', body:'물색 어두우면 고추장(반짝이) 계열, 밝으면 수박·레인보우. 요즈리 틴셀·야마시타 슷테 위주로 로테이션.', src:'킹피싱 영상·후기' },
+      { cat:'갑오징어', title:'시메는 필수', body:'갑오징어는 시메(내장 제거로 먹물 빼기) 필수. 완전 냉동할 것만 빼고 현장에서 반은 시메, 반은 내장 제거.', src:'킹피싱 후기' },
+      { cat:'갑오징어', title:'삼봉에기·보라계열 편차', body:'같은 배에서도 삼봉에기·보라계열에서만 나오는 날이 있다. 옆사람 조과를 보고 에기를 바로 바꿔라. 밑걸림 잦은 어장에서는 여분 봉돌 필수.', src:'킹피싱 갑오징어 후기' },
+      { cat:'광어·다운샷', title:'웜 색상은 계절로', body:'5월 삼길포는 핑크→레드펄, 6월은 워터멜론·어두운 계열. 물색이 어두우면 모터오일 계열. 버클리 HD 4색 정도면 충분.', src:'킹피싱 광따 후기' },
+      { cat:'광어·다운샷', title:'바닥을 긁어라', body:'광어다운샷은 봉돌을 바닥에 부딫히며 유지(통통통통). 밑걸림이 있어도 일단 챔질, 깊숙이 물게 천천히 끌어올린다.', src:'킹피싱 광따 후기' },
+      { cat:'선사', title:'사무장 있는 배가 좋다', body:'사무장 유무가 밥·뜰채질·자리 조언에서 차이를 만든다. 예약 전에 사무장 탑승 여부와 급식 수준을 확인.', src:'킹피싱 후기' },
+      { cat:'준비·장비', title:'아이스박스는 작게', body:'쭈꾸미 40마리면 한 봉지, 200마리도 작은 아이스박스에 들어간다. 짐은 최대한 간단히.', src:'킹피싱 후기' }
+    ];
+    return base.map(function(t, i){
+      return { id:'tip-seed-' + (i+1), cat:t.cat, title:t.title, body:t.body, src:t.src || '', pin:!!t.pin, updatedAt: now - (base.length - i) };
+    });
+  }
+  function tips(){ return Array.isArray(state.tips) ? state.tips : []; }
+
   var GEAR = [
     { ico:'⚙️', n:'바낙스 카이젠 Z 100B', s:'소형 전동릴 · 330g · 기어비 5.0:1 · 최대 드랙 10.5kg · 11볼베어링 · 보조스풀 포함. 지금은 1호줄, 50호 봉돌 라이트지깅용 2.5호줄(120~150m)을 보조스풀에 감는 중.' },
     { ico:'🎣', n:'카즈미 고스트 다운샷대', s:'워너비호 우럭 다운샷·어초침선 주력 조합. 바낙스 Z 100B와 함께 씁니다.' },
@@ -955,8 +1012,8 @@
   ];
 
   /* ============================ 상태 ============================ */
-  var state = { fleetNotes:{}, trips:null, customFleets:{}, checks:{}, seededAt:0, checksAt:0 };
-  var ui = { tab:'open', openPort:'all', openMonth:'all', fleetPort:'all', fleetQ:'', fleetStar:false, fleetRecorded:false, tripForm:null, addFleet:false, tideDate:'',
+  var state = { fleetNotes:{}, trips:null, customFleets:{}, checks:{}, tips:[], tipsAt:0, seededAt:0, checksAt:0 };
+  var ui = { tab:'open', tipCat:'all', tipForm:null, openPort:'all', openMonth:'all', fleetPort:'all', fleetQ:'', fleetStar:false, fleetRecorded:false, tripForm:null, addFleet:false, tideDate:'',
     sheet:{ id:null, draftStatus:'none', draftRating:0, memo:'', memoDirty:false, histForm:null, histDate:'', histSp:'', histCatch:'', histMemo:'' } };
   var boatsCache = null;
 
@@ -1092,7 +1149,8 @@
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
         fleetNotes: state.fleetNotes, trips: state.trips, customFleets: state.customFleets,
-        checks: state.checks, seededAt: state.seededAt, checksAt: state.checksAt
+        checks: state.checks, tips: state.tips, tipsAt: state.tipsAt,
+        seededAt: state.seededAt, checksAt: state.checksAt
       }));
     } catch (e) {}
   }
@@ -1106,6 +1164,8 @@
         if (Array.isArray(o.trips)) state.trips = o.trips;
         if (o.customFleets) state.customFleets = o.customFleets;
         if (o.checks) state.checks = o.checks;
+        if (Array.isArray(o.tips)) state.tips = o.tips;
+        if (o.tipsAt) state.tipsAt = o.tipsAt;
         if (o.seededAt) state.seededAt = o.seededAt;
         if (o.checksAt) state.checksAt = o.checksAt;
       }
@@ -1170,6 +1230,18 @@
         if (!r) return;
         if (!l || (r.updatedAt || 0) > (l.updatedAt || 0)) { state.customFleets[id] = r; boatsCache = null; changed = true; }
       });
+    }
+
+    if (Array.isArray(remote.tips)) {
+      if ((remote.tipsAt || 0) >= (state.tipsAt || 0) && JSON.stringify(remote.tips) !== JSON.stringify(state.tips || [])) {
+        state.tips = remote.tips; state.tipsAt = remote.tipsAt || state.tipsAt; changed = true;
+      }
+    } else if (!state.tipsAt) {
+      state.tips = Array.isArray(state.tips) && state.tips.length ? state.tips : seedTips();
+      state.tipsAt = Date.now();
+      push('tips', state.tips);
+      push('tipsAt', state.tipsAt);
+      changed = true;
     }
 
     if (remote.checks && typeof remote.checks === 'object' && (remote.checksAt || 0) > (state.checksAt || 0)) {
@@ -1856,6 +1928,79 @@
   }
 
   /* ============================ 채비·체크 ============================ */
+  /* ---------------- 팁·메모 ---------------- */
+  function renderTipChips(){
+    var host = $('tipCatChips');
+    if (!host) return;
+    var cats = ['all'].concat(TIPCATS);
+    host.innerHTML = cats.map(function(c){
+      var on = (ui.tipCat || 'all') === c ? ' on' : '';
+      return '<button class="chip sm' + on + '" data-act="tipCat" data-v="' + esc(c) + '">' +
+        (c === 'all' ? '전체' : esc(c)) + '</button>';
+    }).join('');
+  }
+  function renderTipForm(){
+    var host = $('tipFormPanel');
+    if (!host) return;
+    if (!ui.tipForm) { host.innerHTML = ''; return; }
+    var editing = ui.tipForm === 'new' ? null : tips().filter(function(t){ return t.id === ui.tipForm; })[0];
+    var t = editing || { cat: TIPCATS[0], title:'', body:'' };
+    var catOpts = TIPCATS.map(function(c){
+      return '<option value="' + esc(c) + '"' + (t.cat === c ? ' selected' : '') + '>' + esc(c) + '</option>';
+    }).join('');
+    host.innerHTML = '' +
+      '<div class="form-panel">' +
+        '<div class="form-title">' + (editing ? '✏️ 팁 수정' : '＋ 새 팁·메모') + '</div>' +
+        '<div class="form-grid">' +
+          '<div class="field"><label>분류</label><select id="tipCatSel">' + catOpts + '</select></div>' +
+          '<div class="field full"><label>제목</label><input class="inp" id="tipTitle" value="' + esc(t.title) + '" placeholder="예: 물이 세면 봉돌 한 단계 무겁게"></div>' +
+          '<div class="field full"><label>내용</label><textarea id="tipBody" rows="4" placeholder="상황·채비·포인트를 적어두세요">' + esc(t.body) + '</textarea></div>' +
+        '</div>' +
+        '<div class="form-actions">' +
+          '<button class="btn solid" data-act="tipSave">' + (editing ? '저장' : '추가') + '</button>' +
+          '<button class="btn ghost" data-act="tipCancel">취소</button>' +
+        '</div>' +
+      '</div>';
+  }
+  function renderTips(){
+    renderTipChips();
+    renderTipForm();
+    var addBtn = $('tipAddBtn');
+    if (addBtn) addBtn.textContent = ui.tipForm === 'new' ? '✕ 닫기' : '＋ 팁·메모 추가';
+    var cat = ui.tipCat || 'all';
+    var list = tips().filter(function(t){ return cat === 'all' || t.cat === cat; });
+    list = list.slice().sort(function(a, b){
+      if (!!b.pin !== !!a.pin) return (b.pin ? 1 : 0) - (a.pin ? 1 : 0);
+      return (b.updatedAt || 0) - (a.updatedAt || 0);
+    });
+    var sum = $('tipsSummary');
+    if (sum) sum.textContent = tips().length ? ('총 ' + tips().length + '개 팁 · ' + TIPCATS.length + '개 분류') : '아직 저장된 팁이 없어요';
+    var cnt = $('tipCount');
+    if (cnt) cnt.textContent = list.length + '개';
+    var host = $('tipList');
+    if (!host) return;
+    if (!list.length) {
+      host.innerHTML = '<div class="tide-empty">이 분류에 저장된 팁이 없어요. 위 버튼으로 추가해 보세요.</div>';
+      return;
+    }
+    host.innerHTML = list.map(function(t){
+      return '<article class="tip-card' + (t.pin ? ' pin' : '') + '">' +
+        '<div class="tip-top">' +
+          '<span class="tip-cat">' + esc(t.cat) + '</span>' +
+          (t.pin ? '<span class="tip-pin">고정</span>' : '') +
+          (t.src ? '<span class="tip-src">' + esc(t.src) + '</span>' : '') +
+        '</div>' +
+        '<div class="tip-title">' + esc(t.title) + '</div>' +
+        '<div class="tip-body">' + esc(t.body) + '</div>' +
+        '<div class="tip-foot">' +
+          '<button class="btn sm ghost" data-act="tipEdit" data-id="' + esc(t.id) + '">수정</button>' +
+          '<button class="btn sm ghost" data-act="tipPin" data-id="' + esc(t.id) + '">' + (t.pin ? '고정 해제' : '고정') + '</button>' +
+          '<button class="btn sm danger" data-act="tipDel" data-id="' + esc(t.id) + '">삭제</button>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
   function renderGear(){
     $('gearCount').textContent = GEAR.length + '점';
     $('gearList').innerHTML = GEAR.map(function(g){
@@ -1885,11 +2030,12 @@
     if (ui.tab === 'open') renderOpen();
     else if (ui.tab === 'fleet') renderFleet();
     else if (ui.tab === 'trips') renderTrips();
+    else if (ui.tab === 'tips') renderTips();
     else renderGear();
   }
   function setTab(name, skipScroll){
     ui.tab = name;
-    ['open','fleet','trips','gear'].forEach(function(k){
+    ['open','fleet','trips','gear','tips'].forEach(function(k){
       var v = $('view-' + k);
       if (v) v.classList.toggle('active', k === name);
     });
@@ -2151,6 +2297,62 @@
       return;
     }
 
+    /* ---------------- 팁·메모 ---------------- */
+    if (act === 'tipCat') {
+      ui.tipCat = el.getAttribute('data-v');
+      renderTips(); return;
+    }
+    if (act === 'tipAddToggle') {
+      ui.tipForm = ui.tipForm ? null : 'new';
+      renderTips(); return;
+    }
+    if (act === 'tipCancel') { ui.tipForm = null; renderTips(); return; }
+    if (act === 'tipEdit') {
+      ui.tipForm = el.getAttribute('data-id');
+      renderTips(); return;
+    }
+    if (act === 'tipSave') {
+      var tt = ($('tipTitle') && $('tipTitle').value || '').trim();
+      var tb = ($('tipBody') && $('tipBody').value || '').trim();
+      var tc = ($('tipCatSel') && $('tipCatSel').value) || TIPCATS[0];
+      if (!tt) { toast('제목을 적어 주세요'); return; }
+      var arr = tips().slice();
+      var id = (ui.tipForm && ui.tipForm !== 'new') ? ui.tipForm : 'tip' + Date.now();
+      var rec = { id: id, cat: tc, title: tt, body: tb, pin: false, updatedAt: Date.now(), src: '내가 적음' };
+      var found = false;
+      for (var ti = 0; ti < arr.length; ti++) {
+        if (arr[ti].id === id) { rec.pin = !!arr[ti].pin; rec.src = arr[ti].src || '내가 적음'; arr[ti] = rec; found = true; break; }
+      }
+      if (!found) arr.push(rec);
+      state.tips = arr;
+      state.tipsAt = Date.now();
+      saveLocal();
+      push('tips', state.tips);
+      push('tipsAt', state.tipsAt);
+      ui.tipForm = null;
+      renderTips();
+      toast(found ? '팁을 수정했어요' : '팁을 추가했어요');
+      return;
+    }
+    if (act === 'tipPin') {
+      var pid = el.getAttribute('data-id');
+      state.tips = tips().map(function(t){ if (t.id === pid) { t.pin = !t.pin; t.updatedAt = Date.now(); } return t; });
+      state.tipsAt = Date.now();
+      saveLocal(); push('tips', state.tips); push('tipsAt', state.tipsAt);
+      renderTips(); return;
+    }
+    if (act === 'tipDel') {
+      var did = el.getAttribute('data-id');
+      if (!confirm('이 팁을 삭제할까요?')) return;
+      state.tips = tips().filter(function(t){ return t.id !== did; });
+      state.tipsAt = Date.now();
+      saveLocal(); push('tips', state.tips); push('tipsAt', state.tipsAt);
+      if (ui.tipForm === did) ui.tipForm = null;
+      renderTips();
+      toast('삭제했어요');
+      return;
+    }
+
     if (act === 'checkReset') {
       if (!confirm('체크한 항목을 모두 지울까요?')) return;
       state.checks = {};
@@ -2217,7 +2419,7 @@
 
   var savedTab = null;
   try { savedTab = localStorage.getItem(STORE_KEY + '-tab'); } catch (err) {}
-  if (savedTab && ['open','fleet','trips','gear'].indexOf(savedTab) >= 0) ui.tab = savedTab;
+  if (savedTab && ['open','fleet','trips','gear','tips'].indexOf(savedTab) >= 0) ui.tab = savedTab;
 
   setTab(ui.tab, true);
   setSync('wait', '연결 중');

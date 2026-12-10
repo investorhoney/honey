@@ -1,0 +1,2228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04101c">
+<meta name="description" content="2027 쭈꾸미·갑오징어 예약 오픈 일정, 항구별 선사 도감, 나의 출조 계획과 조행 일지, 채비 체크리스트를 한 화면에서">
+<title>나만의 낚시 계획 · 선사 도감</title>
+<style>
+  :root{
+    --bg:#04101c;
+    --bg2:#061a2b;
+    --panel:rgba(255,255,255,.045);
+    --panel-2:rgba(255,255,255,.028);
+    --line:rgba(125,211,252,.14);
+    --line-2:rgba(125,211,252,.30);
+    --text:#e9f5ff;
+    --muted:#8fa9bf;
+    --muted-2:#6d879d;
+    --teal:#2dd4bf;
+    --teal-d:#0d9488;
+    --sky:#38bdf8;
+    --sky-d:#0c4a6e;
+    --amber:#fbbf24;
+    --pink:#f0abfc;
+    --cream:#F7FCFE;
+    --cream-line:#D3E8F2;
+    --cream-ink:#5A7C90;
+    --radius:18px;
+    --shadow:0 18px 44px -24px rgba(0,0,0,.9);
+    --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","맑은 고딕",system-ui,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    line-height:1.45;
+    letter-spacing:-.012em;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before,body::after{
+    content:"";position:fixed;z-index:0;pointer-events:none;filter:blur(70px);opacity:.55;
+  }
+  body::before{
+    width:520px;height:520px;left:-170px;top:-210px;border-radius:50%;
+    background:radial-gradient(circle,rgba(56,189,248,.42),transparent 68%);
+  }
+  body::after{
+    width:560px;height:560px;right:-220px;top:80px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,212,191,.30),transparent 70%);
+  }
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 16px 64px}
+
+  /* ---------- header ---------- */
+  .topbar{position:relative;z-index:2;padding:18px 0 10px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .logo{
+    width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;font-size:22px;
+    background:linear-gradient(145deg,#0ea5e9,#0d9488);
+    box-shadow:0 10px 24px -10px rgba(45,212,191,.85), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .brand h1{margin:0;font-size:17.5px;font-weight:800;letter-spacing:-.035em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand p{margin:2px 0 0;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .head-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .sync{
+    display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
+    font-size:11px;font-weight:700;border:1px solid var(--line);color:var(--muted);
+    background:rgba(255,255,255,.04);white-space:nowrap;
+  }
+  .sync i{width:7px;height:7px;border-radius:50%;background:var(--muted-2);display:inline-block}
+  .sync.on{color:#8ef4e3;border-color:rgba(45,212,191,.35);background:rgba(45,212,191,.10)}
+  .sync.on i{background:var(--teal);box-shadow:0 0 8px var(--teal)}
+  .sync.off{color:#ffd28a;border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.08)}
+  .sync.off i{background:var(--amber)}
+  .head-note{margin-left:auto;font-size:11px;color:var(--muted-2);text-align:right;line-height:1.35}
+
+  /* ---------- capsule tabbar (honey style) ---------- */
+  .tabbar{
+    position:sticky;top:0;z-index:46;
+    margin:0 -16px;padding:10px 16px 11px;
+    background:linear-gradient(180deg,rgba(4,16,28,.97) 56%,rgba(4,16,28,.86));
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid rgba(125,211,252,.08);
+  }
+  .tabbar-in{
+    display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    background:var(--cream);border:1px solid var(--cream-line);border-radius:999px;padding:6px;
+    box-shadow:0 14px 30px -20px rgba(56,189,248,.9), inset 0 1px 0 #fff;
+  }
+  .tabbar-in::-webkit-scrollbar{display:none}
+  .tab{
+    flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:7px 10px;border:0;border-radius:999px;background:transparent;cursor:pointer;
+    color:var(--cream-ink);font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.03em;
+    line-height:1.15;min-width:74px;transition:background .18s,color .18s,box-shadow .18s;
+  }
+  .tab em{font-style:normal;font-size:15px;line-height:1.05}
+  .tab span{white-space:nowrap}
+  .tab[aria-selected="true"]{
+    background:linear-gradient(145deg,#0c4a6e,#0f766e);color:#f0fdff;
+    box-shadow:0 6px 16px -8px rgba(13,148,136,.95), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+
+  /* ---------- views ---------- */
+  .view{display:none;padding-top:14px}
+  .view.active{display:block}
+  .hero{
+    position:relative;overflow:hidden;border-radius:20px;padding:16px 16px 14px;margin-bottom:14px;
+    background:linear-gradient(150deg,rgba(56,189,248,.16),rgba(13,148,136,.10) 55%,rgba(255,255,255,.03));
+    border:1px solid var(--line-2);box-shadow:var(--shadow);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-40px;bottom:-60px;width:170px;height:170px;border-radius:46%;
+    background:radial-gradient(circle,rgba(45,212,191,.28),transparent 70%);pointer-events:none;
+  }
+  .hero-k{font-size:11px;font-weight:800;letter-spacing:.08em;color:#8ef4e3;text-transform:uppercase}
+  .hero-main{margin-top:5px;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+  .hero-main b{color:#a5f3fc}
+  .hero-sub{margin-top:4px;font-size:12.5px;color:#b8d4e6}
+  .hero-stats{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+  .hstat{
+    flex:1 1 0;min-width:76px;border-radius:12px;padding:8px 10px;background:rgba(4,16,28,.45);
+    border:1px solid rgba(125,211,252,.12);text-align:center;
+  }
+  .hstat b{display:block;font-size:16px;font-weight:800;color:#eafcff;font-variant-numeric:tabular-nums}
+  .hstat span{font-size:10.5px;color:var(--muted)}
+  .hstat.warn b{color:#ffd77a}
+
+  .sec-head{display:flex;align-items:center;gap:8px;margin:18px 2px 9px}
+  .sec-head h2{margin:0;font-size:14px;font-weight:800;letter-spacing:-.02em}
+  .sec-head .count{font-size:11.5px;color:var(--muted);font-weight:700}
+  .sec-head .right{margin-left:auto;font-size:11px;color:var(--muted-2)}
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .chip{
+    border:1px solid var(--line);background:rgba(255,255,255,.045);color:#b9d3e6;
+    border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;font-family:inherit;
+    cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:background .16s,border-color .16s,color .16s;
+  }
+  .chip:active{transform:scale(.97)}
+  .chip.on{
+    background:linear-gradient(145deg,#0e7490,#0d9488);color:#f2fffe;border-color:transparent;
+    box-shadow:0 6px 16px -10px rgba(45,212,191,.9);
+  }
+  .chip.star.on{background:linear-gradient(145deg,#b45309,#d97706);color:#fff8e6}
+  .chip.sm{padding:6px 11px;font-size:12px}
+
+  .filter-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .select{
+    appearance:none;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#b9d3e6;
+    border-radius:999px;padding:7px 30px 7px 13px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,#7fb7d0 50%),linear-gradient(135deg,#7fb7d0 50%,transparent 50%);
+    background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;
+    background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+  }
+  .select:focus{outline:none;border-color:var(--line-2)}
+  .search-wrap{position:relative;flex:1;min-width:0}
+  .search-wrap::before{content:"🔍";position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:12px;opacity:.7}
+  .search{
+    width:100%;padding:9px 12px 9px 32px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(255,255,255,.05);color:var(--text);font-family:inherit;font-size:13px;
+  }
+  .search::placeholder{color:var(--muted-2)}
+  .search:focus{outline:none;border-color:var(--line-2);background:rgba(56,189,248,.08)}
+
+  /* ---------- cards ---------- */
+  .card{
+    position:relative;border-radius:var(--radius);padding:13px 14px;margin-bottom:9px;
+    background:linear-gradient(155deg,rgba(56,189,248,.085),rgba(13,148,136,.05) 55%,rgba(255,255,255,.028));
+    border:1px solid var(--line);box-shadow:0 12px 28px -26px rgba(0,0,0,.95);
+  }
+  .card.past{opacity:.6}
+  .card.soon{border-color:rgba(251,191,36,.34);background:linear-gradient(155deg,rgba(251,191,36,.10),rgba(13,148,136,.05) 60%,rgba(255,255,255,.028))}
+  .card-top{display:flex;align-items:flex-start;gap:8px}
+  .card-top .grow{flex:1;min-width:0}
+  .dd{
+    flex:0 0 auto;font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:9px;font-variant-numeric:tabular-nums;
+    background:rgba(45,212,191,.14);color:#8ef4e3;border:1px solid rgba(45,212,191,.32);white-space:nowrap;
+  }
+  .dd.soon{background:rgba(251,191,36,.16);color:#ffd77a;border-color:rgba(251,191,36,.4)}
+  .dd.past{background:rgba(255,255,255,.06);color:var(--muted);border-color:rgba(255,255,255,.08)}
+  .when{font-size:12px;color:#bcd8e8;font-weight:700;font-variant-numeric:tabular-nums}
+  .who{font-size:15.5px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+  .who .alias{font-size:11px;font-weight:600;color:var(--muted);margin-left:4px}
+  .meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;align-items:center}
+  .tag{
+    display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;
+    padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.06);color:#a9c6d9;border:1px solid rgba(255,255,255,.075);
+  }
+  .tag.port{background:rgba(56,189,248,.13);color:#9cdcff;border-color:rgba(56,189,248,.28)}
+  .tag.mine{background:rgba(45,212,191,.15);color:#8ef4e3;border-color:rgba(45,212,191,.32)}
+  .tag.plat{background:rgba(240,171,252,.13);color:#f4c9ff;border-color:rgba(240,171,252,.26)}
+  .tag.warn{background:rgba(251,191,36,.14);color:#ffd77a;border-color:rgba(251,191,36,.3)}
+  .tag.added{background:rgba(255,255,255,.05);color:var(--muted)}
+  .note{font-size:11.5px;color:var(--muted);margin-top:7px}
+  .card-foot{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .muted-note{font-size:11px;color:var(--muted-2)}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    padding:8px 13px;border-radius:10px;border:1px solid var(--line-2);background:rgba(255,255,255,.05);
+    color:#cfe9f8;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none;
+    transition:background .16s,transform .12s,border-color .16s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn.solid{background:linear-gradient(145deg,#0ea5e9,#0d9488);border-color:transparent;color:#f2fffe;box-shadow:0 8px 18px -12px rgba(45,212,191,.95)}
+  .btn.ghost{background:transparent}
+  .btn.wide{width:100%}
+  .btn.danger{color:#ffb3bf;border-color:rgba(255,107,129,.35);background:rgba(255,107,129,.08)}
+  .btn.sm{padding:6px 10px;font-size:11.5px;border-radius:9px}
+  .btn[disabled]{opacity:.5;cursor:default}
+
+  /* ---------- fleet dictionary ---------- */
+  .region-head{
+    display:flex;align-items:baseline;gap:7px;margin:16px 2px 8px;
+    padding-bottom:6px;border-bottom:1px dashed rgba(125,211,252,.16);
+  }
+  .region-head b{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  .region-head span{font-size:11px;color:var(--muted)}
+  .region-head em{margin-left:auto;font-style:normal;font-size:11px;color:var(--muted-2)}
+  .region-head.mine b::before{content:"●";color:var(--teal);font-size:9px;margin-right:5px;vertical-align:1px}
+  .fleet-card{
+    border-radius:16px;margin-bottom:8px;border:1px solid var(--line);
+    background:linear-gradient(155deg,rgba(56,189,248,.07),rgba(255,255,255,.028));
+    overflow:hidden;
+  }
+  .fleet-card.recorded{border-color:rgba(45,212,191,.3)}
+  .fleet-top{display:flex;gap:9px;align-items:flex-start;padding:12px 13px;cursor:pointer}
+  .fleet-top:active{background:rgba(255,255,255,.03)}
+  .fleet-main{flex:1;min-width:0}
+  .fleet-name{font-size:14.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .fleet-name .rc{font-size:11px;color:var(--amber);font-weight:800}
+  .fleet-meta{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .fleet-side{text-align:right;flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+  .status-pill{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:7px;border:1px solid transparent;white-space:nowrap}
+  .s-none{background:rgba(255,255,255,.06);color:var(--muted);border-color:rgba(255,255,255,.08)}
+  .s-wish{background:rgba(240,171,252,.14);color:#f4c9ff;border-color:rgba(240,171,252,.3)}
+  .s-booked{background:rgba(45,212,191,.16);color:#8ef4e3;border-color:rgba(45,212,191,.36)}
+  .s-visited{background:rgba(56,189,248,.16);color:#a5e3ff;border-color:rgba(56,189,248,.34)}
+  .stars-view{font-size:11px;color:var(--amber);letter-spacing:.5px;white-space:nowrap}
+  .stars-view .off{color:rgba(255,255,255,.16)}
+  .fleet-memo{padding:0 13px 11px;font-size:11.5px;color:#a9c6d9;white-space:pre-wrap;word-break:break-word}
+  .fleet-memo.empty{display:none}
+  .editor{display:none;padding:0 13px 13px;border-top:1px solid rgba(125,211,252,.1);margin-top:0}
+  .fleet-card.open .editor{display:block}
+  .fleet-card.open .fleet-top{background:rgba(56,189,248,.06)}
+  .ed-row{margin-top:11px}
+  .ed-label{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--muted-2);text-transform:uppercase;margin-bottom:6px}
+  .seg{display:flex;gap:5px;flex-wrap:wrap}
+  .seg button{
+    flex:1 1 0;min-width:62px;padding:7px 6px;border-radius:9px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--muted);font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
+  }
+  .seg button.on{color:#f2fffe;border-color:transparent;background:linear-gradient(145deg,#0e7490,#0d9488)}
+  .seg button[data-v="wish"].on{background:linear-gradient(145deg,#7e22ce,#a21caf)}
+  .seg button[data-v="visited"].on{background:linear-gradient(145deg,#0369a1,#0284c7)}
+  .star-input{display:flex;gap:3px;align-items:center}
+  .star-input button{
+    background:none;border:0;font-size:23px;line-height:1;padding:1px 2px;cursor:pointer;
+    color:rgba(255,255,255,.18);font-family:inherit;
+  }
+  .star-input button.on{color:var(--amber)}
+  .star-input .clear{margin-left:6px;font-size:10.5px;color:var(--muted-2);border:1px solid var(--line);border-radius:7px;padding:3px 7px}
+  textarea,.inp{
+    width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(4,16,28,.55);color:var(--text);font-family:inherit;font-size:13px;line-height:1.45;
+    resize:vertical;
+  }
+  textarea::placeholder,.inp::placeholder{color:var(--muted-2)}
+  textarea:focus,.inp:focus{outline:none;border-color:var(--line-2);background:rgba(56,189,248,.08)}
+  .ed-actions{display:flex;gap:7px;margin-top:12px}
+  .ed-actions .btn{flex:1}
+
+  /* ---------- trip planner ---------- */
+  .form-panel{
+    border-radius:16px;border:1px solid var(--line-2);padding:13px;
+    background:linear-gradient(155deg,rgba(56,189,248,.12),rgba(13,148,136,.07));margin-bottom:12px;
+  }
+  .form-title{font-size:13px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .form-grid .full{grid-column:1 / -1}
+  .field label{display:block;font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:4px;letter-spacing:.03em}
+  .field .inp,.field select,.field textarea{font-size:12.5px;padding:8px 9px;border-radius:9px}
+  .field select{
+    width:100%;appearance:none;background:rgba(4,16,28,.55);border:1px solid var(--line);color:var(--text);
+    font-family:inherit;
+  }
+  .form-actions{display:flex;gap:7px;margin-top:10px}
+  .form-actions .btn{flex:1}
+
+  .trip-card{border-radius:16px;border:1px solid var(--line);padding:12px 13px;margin-bottom:9px;
+    background:linear-gradient(155deg,rgba(56,189,248,.08),rgba(255,255,255,.028));}
+  .trip-card.done{opacity:.72}
+  .trip-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .trip-date{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+  .trip-body{margin-top:6px;font-size:12.5px;color:#c3dcea}
+  .trip-body b{color:#eafcff;font-weight:800}
+  .trip-line{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:11.5px;color:var(--muted)}
+  .trip-memo{margin-top:7px;font-size:11.5px;color:#a9c6d9;white-space:pre-wrap}
+  .trip-actions{display:flex;gap:6px;margin-top:9px}
+
+  /* ---------- 물때 · 물빠르기 ---------- */
+  .tide-widget{
+    border-radius:16px;border:1px solid var(--line);padding:12px 13px;margin-bottom:12px;
+    background:linear-gradient(155deg,rgba(56,189,248,.10),rgba(13,148,136,.06) 60%,rgba(255,255,255,.028));
+  }
+  .tide-w-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+  .tide-w-head b{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  .tide-w-head .hint{font-size:10.5px;color:var(--muted-2)}
+  .tide-pick{display:flex;gap:7px;align-items:center}
+  .tide-pick .inp{flex:1;min-width:0;padding:9px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+  .tide-quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .tide-q{
+    border:1px solid var(--line);background:rgba(255,255,255,.05);color:#cfe6f4;border-radius:999px;
+    padding:5px 10px;font-size:11px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap;
+  }
+  .tide-q em{font-style:normal;margin-left:4px;font-size:10.5px;font-weight:800;color:#8ef4e3}
+  .tide-q.on{background:linear-gradient(145deg,#0e7490,#0d9488);border-color:transparent;color:#f2fffe}
+  .tide-q.on em{color:#d6fff8}
+
+  .tide-card{display:flex;gap:11px;align-items:flex-start;border-radius:14px;padding:11px 12px;border:1px solid var(--line-2)}
+  .tide-badge{
+    flex:0 0 62px;width:62px;min-height:64px;border-radius:15px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:2px;border:1px solid rgba(255,255,255,.18);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 22px -16px rgba(0,0,0,.9);
+  }
+  .tide-badge b{font-size:19px;font-weight:900;letter-spacing:-.04em;line-height:1.05;color:#f7feff}
+  .tide-badge em{font-style:normal;font-size:9.5px;letter-spacing:1px;color:rgba(255,255,255,.92)
+  }
+  .tide-info{flex:1;min-width:0}
+  .tide-l1{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .tide-rel{font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.1);color:#cfe6f4}
+  .tide-l2{margin-top:4px;font-size:11.5px;color:#bcd8e8;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .tide-l2 s{text-decoration:none;font-weight:800;color:#eafcff}
+  .tide-l2 .tide-phase{font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;border:1px solid rgba(251,191,36,.34);color:#ffd77a;background:rgba(251,191,36,.12)}
+  .tide-meter{display:flex;gap:3px;margin-top:8px}
+  .tide-meter i{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.1);transition:background .2s}
+  .tide-tip{margin:8px 0 0;font-size:11.5px;line-height:1.5;color:#c3dcea}
+  .tide-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:10.5px;color:var(--muted-2)}
+  .tide-links a{color:#8ed8ff;font-weight:800;text-decoration:none;border-bottom:1px dashed rgba(142,216,255,.45);padding-bottom:1px}
+  .tide-empty{border:1px dashed rgba(125,211,252,.2);border-radius:12px;padding:16px 12px;text-align:center;font-size:12px;color:var(--muted)}
+
+  .tide-card.lv1{border-color:rgba(56,189,248,.26);background:linear-gradient(150deg,rgba(56,189,248,.10),rgba(255,255,255,.02))}
+  .tide-card.lv1 .tide-badge{background:linear-gradient(145deg,#155e75,#0e7490)}
+  .tide-card.lv1 .tide-meter i.on{background:#38bdf8}
+  .tide-card.lv2{border-color:rgba(2,132,199,.4);background:linear-gradient(150deg,rgba(2,132,199,.14),rgba(255,255,255,.02))}
+  .tide-card.lv2 .tide-badge{background:linear-gradient(145deg,#0369a1,#0284c7)}
+  .tide-card.lv2 .tide-meter i.on{background:#0ea5e9}
+  .tide-card.lv3{border-color:rgba(45,212,191,.34);background:linear-gradient(150deg,rgba(13,148,136,.16),rgba(255,255,255,.02))}
+  .tide-card.lv3 .tide-badge{background:linear-gradient(145deg,#0f766e,#0d9488)}
+  .tide-card.lv3 .tide-meter i.on{background:#2dd4bf}
+  .tide-card.lv4{border-color:rgba(251,191,36,.36);background:linear-gradient(150deg,rgba(251,191,36,.14),rgba(255,255,255,.02))}
+  .tide-card.lv4 .tide-badge{background:linear-gradient(145deg,#b45309,#d97706)}
+  .tide-card.lv4 .tide-meter i.on{background:#fbbf24}
+  .tide-card.lv5{border-color:rgba(239,68,68,.42);background:linear-gradient(150deg,rgba(239,68,68,.16),rgba(255,255,255,.02))}
+  .tide-card.lv5 .tide-badge{background:linear-gradient(145deg,#b91c1c,#ea580c)}
+  .tide-card.lv5 .tide-meter i.on{background:#f87171}
+
+  .tide-chip{
+    display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:2px 7px;
+    border-radius:7px;border:1px solid;white-space:nowrap;
+  }
+  .tide-chip em{font-style:normal;letter-spacing:.5px;font-size:9.5px;opacity:.92}
+  .tide-chip.lv1{color:#9fe0f5;background:rgba(56,189,248,.10);border-color:rgba(56,189,248,.26)}
+  .tide-chip.lv2{color:#a9dcff;background:rgba(2,132,199,.18);border-color:rgba(2,132,199,.42)}
+  .tide-chip.lv3{color:#8ef4e3;background:rgba(45,212,191,.15);border-color:rgba(45,212,191,.34)}
+  .tide-chip.lv4{color:#ffd77a;background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.34)}
+  .tide-chip.lv5{color:#ffb8a8;background:rgba(239,68,68,.17);border-color:rgba(239,68,68,.42)}
+
+  .tide-inline-wrap{margin-top:2px}
+  .tide-inline{
+    display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px;font-weight:700;
+    color:#bcd8e8;background:rgba(255,255,255,.05);border:1px dashed rgba(125,211,252,.26);
+    border-radius:9px;padding:4px 8px;line-height:1.35;
+  }
+  .tide-inline b{color:#eafcff}
+  .tide-inline em{font-style:normal;letter-spacing:.5px;font-size:10px}
+  .tide-inline.lv1{border-color:rgba(56,189,248,.3);color:#a9d9ef}
+  .tide-inline.lv2{border-color:rgba(2,132,199,.4);color:#a9dcff}
+  .tide-inline.lv3{border-color:rgba(45,212,191,.34);color:#8ef4e3}
+  .tide-inline.lv4{border-color:rgba(251,191,36,.34);color:#ffd77a}
+  .tide-inline.lv5{border-color:rgba(239,68,68,.4);color:#ffb8a8}
+
+  /* ---------- gear ---------- */
+  .gear-grid{display:grid;grid-template-columns:1fr;gap:8px}
+  .gear-card{display:flex;gap:11px;align-items:flex-start;border-radius:14px;padding:11px 12px;
+    border:1px solid var(--line);background:linear-gradient(155deg,rgba(56,189,248,.07),rgba(255,255,255,.026));}
+  .gear-ico{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.22)}
+  .gear-body b{display:block;font-size:13px;font-weight:800;letter-spacing:-.01em}
+  .gear-body span{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45}
+  .gear-body .caution{display:inline;color:#ffd28a}
+
+  .check-group{border-radius:16px;border:1px solid var(--line);padding:12px 13px;margin-bottom:10px;
+    background:linear-gradient(155deg,rgba(13,148,136,.10),rgba(255,255,255,.026));}
+  .check-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .check-head b{font-size:13.5px;font-weight:800}
+  .check-head .prog{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:10px}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#2dd4bf);transition:width .25s}
+  .check-item{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(125,211,252,.07);cursor:pointer}
+  .check-item:last-child{border-bottom:0}
+  .check-item input{position:absolute;opacity:0;pointer-events:none}
+  .box{
+    flex:0 0 19px;width:19px;height:19px;border-radius:6px;border:1.5px solid rgba(125,211,252,.35);
+    display:grid;place-items:center;font-size:12px;color:transparent;margin-top:1px;transition:background .15s,border-color .15s;
+  }
+  .check-item input:checked + .box{background:linear-gradient(145deg,#0ea5e9,#0d9488);border-color:transparent;color:#fff}
+  .check-item .txt{font-size:12.5px;color:#cfe6f4;line-height:1.4}
+  .check-item.checked .txt{color:var(--muted-2);text-decoration:line-through}
+  .check-item .sub{display:block;font-size:10.5px;color:var(--muted-2);margin-top:2px;text-decoration:none}
+
+  .empty{
+    text-align:center;padding:34px 16px;border:1px dashed rgba(125,211,252,.2);border-radius:16px;
+    color:var(--muted);font-size:12.5px;
+  }
+  .empty em{display:block;font-size:26px;font-style:normal;margin-bottom:8px;opacity:.8}
+
+  footer{margin-top:26px;padding-top:14px;border-top:1px solid rgba(125,211,252,.08);font-size:10.5px;color:var(--muted-2);line-height:1.6;text-align:center}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+    background:rgba(8,30,44,.96);border:1px solid rgba(45,212,191,.4);color:#dffaf6;
+    padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:700;z-index:90;
+    opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:88vw;text-align:center;
+    box-shadow:0 16px 40px -18px rgba(0,0,0,.9);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .tag.done{background:rgba(45,212,191,.18);color:#8ef4e3;border-color:rgba(45,212,191,.4)}
+  .chev{margin-left:auto;font-size:11px;font-weight:800;color:#7fb7d0;white-space:nowrap;align-self:center}
+  .fleet-foot{display:flex;align-items:center;gap:8px;padding:0 13px 10px}
+  .sh-tip{font-size:11px;color:var(--muted-2);text-align:center;line-height:1.6;padding:2px 4px 0}
+
+  /* ---------- 선사 상세 시트(풀스크린 모달) ---------- */
+  .sheet{position:fixed;inset:0;z-index:80;display:none}
+  .sheet.open{display:block}
+  .sheet-bd{position:absolute;inset:0;background:rgba(2,9,16,.76);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+  .sheet-panel{
+    position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+    width:100%;max-width:600px;height:calc(100% - 12px);
+    display:flex;flex-direction:column;overflow:hidden;
+    background:linear-gradient(180deg,#08222f 0,#04101c 48%);
+    border:1px solid var(--line-2);border-bottom:0;border-radius:24px 24px 0 0;
+    box-shadow:0 -26px 64px -22px rgba(0,0,0,.96);
+    animation:sheetUp .24s cubic-bezier(.2,.9,.3,1);
+  }
+  @keyframes sheetUp{from{transform:translate(-50%,32px);opacity:.35}to{transform:translate(-50%,0);opacity:1}}
+  .sheet-head{flex:0 0 auto;padding:9px 15px 12px;border-bottom:1px solid rgba(125,211,252,.14);
+    background:linear-gradient(180deg,rgba(56,189,248,.17),rgba(4,16,28,.45))}
+  .sheet-grab{width:40px;height:4px;border-radius:99px;background:rgba(255,255,255,.24);margin:0 auto 9px}
+  .sheet-head-row{display:flex;align-items:flex-start;gap:10px}
+  .sheet-h-main{flex:1;min-width:0}
+  .sheet-title{margin:0;font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.2;word-break:break-word}
+  .sheet-sub{margin-top:5px;font-size:12.5px;color:#a6c9de;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+  .sheet-x{
+    flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(255,255,255,.07);color:#d6ecf9;font-size:14px;font-family:inherit;cursor:pointer;
+  }
+  .sheet-x:active{transform:scale(.93)}
+  .sheet-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 15px calc(30px + env(safe-area-inset-bottom))}
+  .sh-sec{border-radius:16px;border:1px solid var(--line);padding:13px;margin-bottom:12px;
+    background:linear-gradient(155deg,rgba(56,189,248,.085),rgba(255,255,255,.026))}
+  .sh-sec-h{display:flex;align-items:center;gap:7px;margin-bottom:9px;flex-wrap:wrap}
+  .sh-sec-h b{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .sh-sec-h .cnt{font-size:12px;font-weight:800;color:#8ef4e3;background:rgba(45,212,191,.14);
+    border:1px solid rgba(45,212,191,.3);padding:2px 8px;border-radius:8px;font-variant-numeric:tabular-nums}
+  .sh-sec-h .hint{font-size:10.5px;color:var(--muted-2)}
+  .sh-sec-h .btn{margin-left:auto}
+  .sh-field{margin-top:11px}
+  .sh-field > label{display:block;font-size:10.5px;font-weight:800;color:var(--muted-2);letter-spacing:.06em;margin-bottom:6px}
+  .sh-empty{border:1px dashed rgba(125,211,252,.22);border-radius:12px;padding:18px 12px;text-align:center;
+    font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:9px}
+  .hcard{border-radius:14px;border:1px solid rgba(125,211,252,.17);padding:12px 13px;margin-bottom:9px;
+    background:linear-gradient(155deg,rgba(45,212,191,.10),rgba(255,255,255,.03))}
+  .hcard-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .hcard-d{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.025em;color:#f0fbff}
+  .hcard-sp{font-size:12.5px;font-weight:700;color:#9ed7f2}
+  .hcard-catch{margin-left:auto;font-size:12.5px;font-weight:800;color:#8ef4e3;background:rgba(45,212,191,.13);
+    border:1px solid rgba(45,212,191,.3);padding:2px 8px;border-radius:8px;white-space:nowrap}
+  .hcard-memo{margin-top:9px;font-size:13.5px;line-height:1.62;color:#d6e8f4;white-space:pre-wrap;word-break:break-word}
+  .hcard-memo.empty{color:var(--muted-2);font-size:12.5px}
+  .hcard-act{display:flex;gap:7px;margin-top:10px}
+  .sh-soon{margin-bottom:10px}
+  .sh-soon-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid rgba(125,211,252,.08);font-size:12px;color:#bcd8e8}
+  .sh-soon-row:last-child{border-bottom:0}
+  .sh-soon-row b{font-size:12.5px;font-variant-numeric:tabular-nums;color:#eafcff}
+  .sh-soon-k{font-size:11px;font-weight:800;color:var(--muted);margin:2px 0 4px;letter-spacing:.04em}
+  .hist-form{margin:2px 0 11px}
+  .hist-form .form-title{font-size:13px;margin-bottom:9px}
+
+  .hero.slim{padding:13px 14px}
+  .hero.slim .hero-main{font-size:16px}
+
+  /* 선사도감 검색·필터 묶음 */
+  .fleet-bar{margin-bottom:2px}
+  #fleetQuickChips{margin-top:10px}
+
+  @media (min-width:560px){
+    .gear-grid{grid-template-columns:1fr 1fr}
+    .hero-main{font-size:21px}
+  }
+
+  /* ================= 태블릿·PC 와이드 레이아웃 ================= */
+  @media (min-width:768px){
+    .wrap{max-width:960px;padding:0 24px 72px}
+
+    /* header: 브랜드 좌측, 상태·메모 우측 */
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0 12px}
+    .head-row{margin-top:0;gap:12px}
+
+    /* capsule tab bar: 중앙 정렬 · 최대 680px */
+    .tabbar{margin:0 -24px;padding:10px 24px 12px}
+    .tabbar-in{max-width:680px;margin:0 auto;justify-content:center;gap:5px}
+    .tab{flex:0 1 auto;flex-direction:row;min-width:0;padding:8px 18px;gap:7px;font-size:12.5px}
+    .tab em{font-size:16px}
+
+    .view{padding-top:18px}
+    .sec-head{margin:22px 2px 10px}
+    .sec-head h2{font-size:15.5px}
+
+    /* 히어로 요약: 텍스트 좌측 · 스탯 우측 */
+    .hero{
+      display:grid;grid-template-columns:minmax(0,1fr) auto;
+      grid-template-areas:"k stats" "main stats" "sub stats";
+      column-gap:28px;align-items:center;padding:22px 24px;margin-bottom:16px;
+    }
+    .hero-k{grid-area:k}
+    .hero-main{grid-area:main;font-size:22px;margin-top:6px}
+    .hero-sub{grid-area:sub;font-size:13px;margin-top:6px}
+    .hero-stats{grid-area:stats;margin-top:0;flex-wrap:nowrap;gap:8px;min-width:330px}
+    .hstat{padding:12px 14px;min-width:88px}
+    .hstat b{font-size:22px}
+    .hstat span{font-size:11.5px}
+    .hero.slim{padding:20px 22px}
+    .hero.slim .hero-main{font-size:19px}
+
+    /* 오픈일정 카드 그리드 */
+    #openList{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+    #openList .card{display:flex;flex-direction:column;margin-bottom:0}
+    #openList .card-foot{margin-top:auto}
+    #openList .empty{grid-column:1 / -1}
+
+    /* 선사도감: 검색·필터 바 한 줄 정돈 + 항구별 카드 그리드 */
+    .fleet-bar{display:grid;grid-template-columns:minmax(240px,1fr) auto;column-gap:14px;row-gap:10px;align-items:center;margin-bottom:2px}
+    .fleet-bar .search-wrap{grid-column:1;grid-row:1}
+    .fleet-bar .search{padding:10px 12px 10px 34px;font-size:13.5px}
+    .fleet-bar .filter-row{grid-column:2;grid-row:1;margin-bottom:0}
+    #fleetQuickChips{grid-column:1 / -1;grid-row:2;margin:0}
+    #fleetList{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;align-items:start}
+    #fleetList .region-head{grid-column:1 / -1;margin:14px 2px 2px}
+    #fleetList .fleet-card{margin-bottom:0;height:100%}
+    #fleetList .empty{grid-column:1 / -1}
+
+    /* 출조계획 · 채비/체크 2열 */
+    #tripUpList,#tripPastList{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;align-items:start}
+    #tripUpList .trip-card,#tripPastList .trip-card{margin-bottom:0;height:100%}
+    #tripUpList .empty,#tripPastList .empty{grid-column:1 / -1}
+
+    /* 출조계획 물때 위젯: 날짜 고르기 좌측 · 결과 카드 우측 */
+    .tide-widget{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:12px 18px;align-items:start;padding:14px 16px}
+    .tide-w-head{grid-column:1 / -1;margin-bottom:0}
+    .tide-ctl,.tide-out{min-width:0}
+    .tide-pick .inp{padding:10px 12px;font-size:13.5px}
+    .tide-badge{flex:0 0 68px;width:68px;min-height:70px}
+    .tide-badge b{font-size:21px}
+    .gear-grid{gap:10px}
+    #checkList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+    #checkList .check-group{margin-bottom:0}
+
+    /* 넓은 폭에서 어색한 full-width 버튼은 가운데 적당한 폭으로 */
+    #tripAddBtn,#fleetAddBtn,#view-gear .btn.wide{width:auto;max-width:360px;margin:12px auto 6px;display:flex}
+
+    /* 선사 상세: 바텀시트 → 화면 중앙 모달 */
+    .sheet{display:none;align-items:center;justify-content:center;padding:24px}
+    .sheet.open{display:flex}
+    .sheet-bd{background:rgba(2,9,16,.72)}
+    .sheet-panel{
+      position:relative;left:auto;bottom:auto;transform:none;
+      width:100%;max-width:780px;height:auto;max-height:min(88vh,880px);
+      border-radius:20px;border:1px solid var(--line-2);
+      box-shadow:0 50px 110px -40px rgba(0,0,0,.98),0 0 0 1px rgba(125,211,252,.06);
+      animation:modalIn .2s cubic-bezier(.2,.9,.3,1);
+    }
+    @keyframes modalIn{from{transform:translateY(16px) scale(.985);opacity:.4}to{transform:none;opacity:1}}
+    .sheet-grab{display:none}
+    .sheet-head{padding:15px 20px 14px}
+    .sheet-title{font-size:23px}
+    .sheet-body{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:12px;align-items:start;padding:16px 18px 20px}
+    .sh-cols{display:contents}
+    .sh-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+    .sh-col > .sh-sec{margin-bottom:0;height:auto}
+    .sh-col:first-child{grid-column:1;grid-row:1}
+    .sh-col:last-child{grid-column:2;grid-row:1}
+    .sheet-body > .sh-tip{grid-column:1 / -1;padding-top:2px}
+    .sh-empty{margin-bottom:0}
+  }
+  @media (min-width:1024px){
+    .wrap{max-width:1180px}
+    #openList{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #fleetList{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #tripUpList,#tripPastList{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .hero-main{font-size:25px}
+  }
+  @media (min-width:1400px){
+    .wrap{max-width:1240px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🎣</div>
+      <div style="min-width:0">
+        <h1>나만의 낚시 계획 · 선사 도감</h1>
+        <p>2027 쭈꾸미·갑오징어 오픈일정 · 항구별 선사 · 출조 일지</p>
+      </div>
+    </div>
+    <div class="head-row">
+      <span class="sync" id="syncChip" title="기록은 Firebase rooms/kgh-fishing-log-2026/state 에 저장돼요"><i></i><span id="syncText">연결 중</span></span>
+      <div class="head-note">오천 · 삼길포 · 회변 · 대천<br>내 관심 항구 기준</div>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="화면 선택">
+    <div class="tabbar-in" id="tabbar">
+      <button class="tab" data-act="tab" data-tab="open" aria-selected="true"><em>📅</em><span>오픈일정</span></button>
+      <button class="tab" data-act="tab" data-tab="fleet" aria-selected="false"><em>🚢</em><span>선사도감</span></button>
+      <button class="tab" data-act="tab" data-tab="trips" aria-selected="false"><em>🗓️</em><span>출조계획</span></button>
+      <button class="tab" data-act="tab" data-tab="gear" aria-selected="false"><em>🎒</em><span>채비·체크</span></button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ================= 오픈일정 ================= -->
+    <section class="view active" id="view-open">
+      <div class="hero">
+        <div class="hero-k" id="openNextK">NEXT OPEN</div>
+        <div class="hero-main" id="openNextMain">오픈 일정을 불러오는 중…</div>
+        <div class="hero-sub" id="openNextSub"></div>
+        <div class="hero-stats">
+          <div class="hstat"><b id="statAll">0</b><span>전체 일정</span></div>
+          <div class="hstat"><b id="statMine">0</b><span>관심 항구</span></div>
+          <div class="hstat warn"><b id="statSoon">0</b><span>3일 내 오픈</span></div>
+        </div>
+      </div>
+
+      <div class="chips" id="openPortChips">
+        <button class="chip on" data-act="openPort" data-v="all">전체</button>
+        <button class="chip" data-act="openPort" data-v="mine">내 관심 항구만 (오천·삼길포·회변·대천)</button>
+      </div>
+      <div class="chips" id="openMonthChips">
+        <button class="chip on" data-act="openMonth" data-v="all">전체</button>
+        <button class="chip" data-act="openMonth" data-v="12">12월</button>
+        <button class="chip" data-act="openMonth" data-v="1">1월</button>
+        <button class="chip" data-act="openMonth" data-v="2">2월</button>
+        <button class="chip" data-act="openMonth" data-v="3">3월</button>
+      </div>
+
+      <div class="sec-head"><h2>2027 쭈꾸미·갑오징어 예약 오픈</h2><span class="count" id="openCount"></span></div>
+      <div id="openList"></div>
+    </section>
+
+    <!-- ================= 선사도감 ================= -->
+    <section class="view" id="view-fleet">
+      <div class="fleet-bar">
+      <div class="search-wrap"><input class="search" id="fleetSearch" type="search" placeholder="선사명 · 항구 · 어종 검색 (예: 워너비, 오천, 갑오징어)" autocomplete="off"></div>
+      <div class="chips" id="fleetQuickChips">
+        <button class="chip on" data-act="fleetPort" data-v="all">전체</button>
+        <button class="chip" data-act="fleetPort" data-v="오천항">오천항</button>
+        <button class="chip" data-act="fleetPort" data-v="삼길포항">삼길포항</button>
+        <button class="chip" data-act="fleetPort" data-v="회변항">회변항</button>
+        <button class="chip" data-act="fleetPort" data-v="대천항">대천항</button>
+      </div>
+      <div class="filter-row">
+        <select class="select" id="fleetPortSelect" aria-label="항구 선택"></select>
+        <button class="chip on sm" data-act="fleetStar" data-v="star">⭐ 주인장 추천</button>
+        <button class="chip sm" data-act="fleetRecorded" data-v="rec">내 기록 있는 배</button>
+      </div>
+      </div>
+      <div class="sec-head"><h2>선사 도감</h2><span class="count" id="fleetCount"></span><span class="right" id="fleetHint"></span></div>
+      <div id="fleetList"></div>
+      <button class="btn wide ghost" data-act="fleetAddToggle" id="fleetAddBtn" style="margin-top:12px;border-style:dashed">＋ 선사 직접 추가</button>
+      <div id="fleetAddPanel"></div>
+    </section>
+
+    <!-- ================= 출조계획 ================= -->
+    <section class="view" id="view-trips">
+      <div class="hero slim">
+        <div class="hero-k">MY TRIPS</div>
+        <div class="hero-main" id="tripSummary">출조 기록을 불러오는 중…</div>
+        <div class="hero-sub" id="tripNext"></div>
+        <div class="hero-stats">
+          <div class="hstat"><b id="tripStatPlanned">0</b><span>계획</span></div>
+          <div class="hstat"><b id="tripStatBooked">0</b><span>예약완료</span></div>
+          <div class="hstat"><b id="tripStatDone">0</b><span>출조완료</span></div>
+          <div class="hstat"><b id="tripStatCatch">0</b><span>누적 마릿수</span></div>
+        </div>
+      </div>
+      <!-- 물때 · 물빠르기 빠른 조회 -->
+      <div class="tide-widget" id="tideWidget">
+        <div class="tide-w-head">
+          <b>🌊 물때 · 물빠르기</b>
+          <span class="hint">날짜만 고르면 음력·물때·채비 팁까지 바로</span>
+        </div>
+        <div class="tide-ctl">
+          <div class="tide-pick"><input class="inp" type="date" id="tideDate" aria-label="물때를 볼 날짜"></div>
+          <div class="tide-quick" id="tideQuick"></div>
+        </div>
+        <div class="tide-out" id="tideOut"></div>
+      </div>
+      <button class="btn solid wide" data-act="tripAddToggle" id="tripAddBtn">＋ 출조 계획 추가</button>
+      <div id="tripFormPanel"></div>
+      <div class="sec-head"><h2>다가오는 출조</h2><span class="count" id="tripUpCount"></span></div>
+      <div id="tripUpList"></div>
+      <div class="sec-head"><h2>지난 조행</h2><span class="count" id="tripPastCount"></span></div>
+      <div id="tripPastList"></div>
+    </section>
+
+    <!-- ================= 채비·체크 ================= -->
+    <section class="view" id="view-gear">
+      <div class="sec-head"><h2>🎣 내 장비</h2><span class="count" id="gearCount"></span></div>
+      <div class="gear-grid" id="gearList"></div>
+      <div class="sec-head"><h2>🎒 시즌 체크리스트</h2><span class="right">체크는 자동 저장</span></div>
+      <div id="checkList"></div>
+      <button class="btn ghost wide" data-act="checkReset" style="margin-top:4px">체크 모두 지우기</button>
+    </section>
+  </main>
+
+  <footer>
+    예약 링크는 확인된 주소만 연결했어요 · 기록은 <b>rooms/kgh-fishing-log-2026</b>에 실시간 저장<br>
+    오픈 일시는 선사 사정으로 바뀔 수 있으니 예약 전 공지를 한 번 더 확인하세요.
+  </footer>
+</div>
+<!-- ================= 선사 상세 시트 ================= -->
+<div class="sheet" id="fleetSheet" aria-hidden="true">
+  <div class="sheet-bd" data-act="sheetClose"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="sheet-head-row">
+        <div class="sheet-h-main">
+          <h2 class="sheet-title" id="sheetTitle">선사</h2>
+          <div class="sheet-sub" id="sheetSub"></div>
+        </div>
+        <button type="button" class="sheet-x" data-act="sheetClose" aria-label="상세 닫기">✕</button>
+      </div>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================ Firebase ============================ */
+  var FB_CFG = {
+    apiKey: 'AIzaSyAFwaymq3tN5uvaVDyWSXHsX2AoMh15erY',
+    authDomain: 'family-log-56c73.firebaseapp.com',
+    databaseURL: 'https://family-log-56c73-default-rtdb.firebaseio.com',
+    projectId: 'family-log-56c73',
+    storageBucket: 'family-log-56c73.firebasestorage.app',
+    messagingSenderId: '432591790583',
+    appId: '1:432591790583:web:6f3f532628cb4e86c54ef2'
+  };
+  var FB_ROOM = 'kgh-fishing-log-2026';
+  var STORE_KEY = 'kgh-fishing-plan-v1';
+  var fb = { ready:false, root:null, connected:false };
+
+  /* ============================ 기본 데이터 ============================ */
+  var WD = ['일','월','화','수','목','금','토'];
+  var INTEREST = ['오천항','삼길포항','회변항','대천항'];
+  var STATUS = {
+    none:    { l:'미정',     c:'s-none' },
+    wish:    { l:'가고싶음', c:'s-wish' },
+    booked:  { l:'예약완료', c:'s-booked' },
+    visited: { l:'승선완료', c:'s-visited' }
+  };
+  var TSTATUS = {
+    planned: { l:'계획',     c:'s-none' },
+    booked:  { l:'예약완료', c:'s-booked' },
+    done:    { l:'출조완료', c:'s-visited' }
+  };
+
+  /* --- 2027 쭈꾸미·갑오징어 예약 오픈 일정 24건 --- */
+  var OPEN = [
+    { dt:'2026-12-12T12:00', port:'영흥도', boat:'은하1호' },
+    { dt:'2026-12-13T20:00', port:'오천항', boat:'도지호', plat:'선상24', url:'https://doji.sunsang24.com' },
+    { dt:'2026-12-15T19:00', port:'영흥도', boat:'영석호' },
+    { dt:'2026-12-30T12:00', port:'영흥도', boat:'명성호' },
+    { dt:'2026-12-31T12:00', port:'오천항', boat:'야무진피싱', plat:'더피싱', url:'http://www.yamujinfishing.com', alias:'야무진호' },
+    { dt:'2027-01-01T00:00', port:'오천항', boat:'나폴리호', plat:'더피싱', url:'http://napoliho.thefishing.kr', midnight:'12/31 자정' },
+    { dt:'2027-01-01T12:00', port:'영흥도', boat:'짱구피싱', alias:'짱구피싱호' },
+    { dt:'2027-01-01T14:00', port:'홍원항', boat:'피싱매니아호' },
+    { dt:'2027-01-03T09:00', port:'홍원항', boat:'레드펄호' },
+    { dt:'2027-01-04T12:00', port:'마검포항', boat:'뉴패밀리호' },
+    { dt:'2027-01-04T19:00', port:'삼길포항', boat:'천마호', plat:'선상24', url:'https://metafishingclub.sunsang24.com' },
+    { dt:'2027-01-04T19:00', port:'방포항', boat:'헬로우피싱' },
+    { dt:'2027-01-05T20:00', port:'오천항', boat:'금땡이호', plat:'더피싱', url:'http://xn--jj0bj3lvmq92n.kr' },
+    { dt:'2027-01-10T12:00', port:'구매항', boat:'아라온피싱호', note:'※ 대상 시즌 재확인 필요' },
+    { dt:'2027-01-31T21:00', port:'구매항', boat:'악바리호' },
+    { dt:'2027-02-01T09:00', port:'남당항', boat:'거북선호' },
+    { dt:'2027-02-01T10:00', port:'홍원항', boat:'뉴해양호' },
+    { dt:'2027-02-01T10:00', port:'장고항', boat:'해안선호', note:'※ 오픈 예정' },
+    { dt:'2027-02-01T21:00', port:'영목항', boat:'맥가이버호' },
+    { dt:'2027-02-01T00:00', port:'마량항', boat:'파워피싱호', time:'미정' },
+    { dt:'2027-02-05T17:00', port:'영종도', boat:'뉴바다로호' },
+    { dt:'2027-03-01T09:00', port:'오천항', boat:'해모수호', plat:'선상24', url:'https://haemosoo.sunsang24.com' },
+    { dt:'2027-03-01T09:00', port:'오천항', boat:'동문낚시', plat:'선상24', url:'https://dongmun.sunsang24.com' },
+    { dt:'2027-03-01T14:00', port:'남당항', boat:'유니콘호' }
+  ];
+
+  /* --- 선사 도감: 네이버 블로그 20개 권역 + 오픈일정 선사 --- */
+  var REGIONS = [
+    { name:'인천권', port:'인천 남항·연안부두', sub:'남항·연안부두' , boats:[
+      {n:'보스호', sp:'쭈/갑'}, {n:'루키나2호', sp:'갑'}, {n:'시크릿호', sp:'갑'},
+      {n:'슈퍼노바호', sp:'갑', star:true}, {n:'모비딕호', sp:'갑'}, {n:'테슬란호', sp:'갑'},
+      {n:'스모키호', sp:'갑'}, {n:'청마호', sp:'쭈/갑', loc:'영종도'},
+      {n:'뉴바다로호', sp:'쭈/갑', loc:'영종도', add:true}
+    ]},
+    { name:'안산권', port:'오이도', sub:'오이도', boats:[
+      {n:'안산호', sp:'쭈'}, {n:'재벌호', sp:'쭈'}
+    ]},
+    { name:'영흥도', port:'영흥도', sub:'진두', boats:[
+      {n:'만수1호', sp:'갑'}, {n:'명성호', sp:'갑', star:true}, {n:'금강7호', sp:'갑'},
+      {n:'짱구피싱호', sp:'갑', alias:'짱구피싱'}, {n:'페라리호', sp:'갑'},
+      {n:'은하1호', sp:'쭈/갑', add:true}, {n:'영석호', sp:'쭈/갑', add:true}
+    ]},
+    { name:'전곡항', port:'전곡항', boats:[
+      {n:'왕선장호', sp:'갑'}, {n:'예지퀸호', sp:'쭈/갑'}, {n:'엠퍼러호', sp:'갑'}
+    ]},
+    { name:'삼길포항', port:'삼길포항', boats:[
+      {n:'만석호', sp:'쭈/갑'}, {n:'헤르메스호', sp:'쭈/갑'}, {n:'동성호', sp:'쭈/갑'},
+      {n:'뉴항구호', sp:'쭈/갑'}, {n:'천마호', sp:'쭈/갑', add:true}
+    ]},
+    { name:'천리포항', port:'천리포항', boats:[
+      {n:'팀스카이 선단', sp:'갑'}
+    ]},
+    { name:'신진도항', port:'신진도항', note:'다운샷·외수질 위주라 두족류 선사는 따로 없어요.', boats:[] },
+    { name:'당암포구', port:'당암포구', boats:[
+      {n:'하와이호', sp:'갑'}
+    ]},
+    { name:'마검포항', port:'마검포항', boats:[
+      {n:'뉴미르호', sp:'갑'}, {n:'뉴패밀리호', sp:'갑', add:true}
+    ]},
+    { name:'백사장항', port:'백사장항', boats:[
+      {n:'천일호', sp:'갑'}, {n:'해신1호', sp:'쭈'}
+    ]},
+    { name:'남당항', port:'남당항', boats:[
+      {n:'라마르호', sp:'쭈', star:true}, {n:'워너비호', sp:'쭈', star:true}, {n:'장현호', sp:'쭈'},
+      {n:'뉴대성호', sp:'쭈'}, {n:'대성호', sp:'쭈'}, {n:'해성호', sp:'쭈/갑'}, {n:'동백호', sp:'갑'},
+      {n:'거북선호', sp:'쭈/갑', add:true}, {n:'유니콘호', sp:'쭈/갑', add:true}
+    ]},
+    { name:'대야도항', port:'대야도항', boats:[
+      {n:'아일랜드호', sp:'갑', star:true}, {n:'복성호', sp:'갑', star:true}
+    ]},
+    { name:'회변항', port:'회변항', boats:[
+      {n:'오성스타호', sp:'갑'}, {n:'몽스타호', sp:'쭈/갑'}
+    ]},
+    { name:'영목항', port:'영목항', boats:[
+      {n:'청광호', sp:'갑', star:true}, {n:'청남호', sp:'갑'}, {n:'구라미끼호', sp:'갑'},
+      {n:'해성2호', sp:'갑'}, {n:'해복호', sp:'갑'}, {n:'맥가이버호', sp:'쭈/갑', add:true}
+    ]},
+    { name:'오천항', port:'오천항', boats:[
+      {n:'나폴리호', sp:'갑', star:true}, {n:'뉴나폴리호', sp:'갑'}, {n:'샤크호', sp:'갑', star:true},
+      {n:'범블비호', sp:'갑', star:true}, {n:'한프로호', sp:'갑'}, {n:'씨빙이호', sp:'갑'},
+      {n:'바이트호', sp:'쭈/갑'}, {n:'똥까호', sp:'갑'}, {n:'야무진호', sp:'갑', alias:'야무진피싱'},
+      {n:'유진호', sp:'쭈/갑'}, {n:'물돌이호', sp:'쭈'}, {n:'자이언트호', sp:'쭈/갑'},
+      {n:'성령5호', sp:'쭈'}, {n:'프랜드호', sp:'갑'}, {n:'발키리호', sp:'쭈/갑'},
+      {n:'꽃돼지호', sp:'쭈', star:true}, {n:'호랭이호', sp:'쭈'},
+      {n:'도지호', sp:'쭈/갑', add:true}, {n:'금땡이호', sp:'쭈/갑', add:true},
+      {n:'해모수호', sp:'쭈/갑', add:true}, {n:'동문낚시', sp:'쭈/갑', add:true}
+    ]},
+    { name:'대천항', port:'대천항', boats:[
+      {n:'뉴아인스호', sp:'갑'}, {n:'아인스호', sp:'갑'}, {n:'제우스호', sp:'쭈'},
+      {n:'아크호', sp:'갑'}, {n:'스페이스호', sp:'쭈'}, {n:'금까마귀호', sp:'쭈/갑'}
+    ]},
+    { name:'무창포항', port:'무창포항', boats:[
+      {n:'글로리호', sp:'갑', star:true}, {n:'지니피싱호', sp:'갑'}, {n:'배짱호', sp:'갑', star:true},
+      {n:'청춘호', sp:'갑'}, {n:'뉴체이스호', sp:'갑'}, {n:'히트호', sp:'갑'},
+      {n:'킹피쉬호', sp:'갑'}, {n:'피싱마린호', sp:'갑'}
+    ]},
+    { name:'홍원항', port:'홍원항', boats:[
+      {n:'비너스마린호', sp:'문어', star:true}, {n:'뉴카니발호', sp:'쭈', star:true},
+      {n:'도깨비호', sp:'쭈/갑'}, {n:'타이탄호', sp:'쭈/갑'}, {n:'제이티호', sp:'쭈'},
+      {n:'피싱매니아호', sp:'쭈/갑', add:true}, {n:'레드펄호', sp:'쭈/갑', add:true}, {n:'뉴해양호', sp:'쭈/갑', add:true}
+    ]},
+    { name:'비응항', port:'비응항', boats:[
+      {n:'이글스호', sp:'갑', star:true}, {n:'블랙이글스호', sp:'문어', star:true}, {n:'갈매기호', sp:'문어', star:true},
+      {n:'샤크호', sp:'쭈/갑'}, {n:'슈퍼마린호', sp:'갑', star:true}, {n:'닥스호', sp:'갑', star:true},
+      {n:'뚱스호', sp:'갑', star:true}, {n:'먹깨비호', sp:'갑'}, {n:'임마누엘호', sp:'문어/갑', star:true},
+      {n:'바다하리호', sp:'갑'}, {n:'포세이돈호', sp:'문어/갑'}, {n:'아시아호', sp:'문어/갑'},
+      {n:'다온호', sp:'문어', star:true}, {n:'오드리호', sp:'갑'}, {n:'고수호', sp:'문어/갑'}, {n:'365호', sp:'문어'}
+    ]},
+    { name:'격포항', port:'격포항', boats:[
+      {n:'새천년호', sp:'외수질'}, {n:'럭키스타호', sp:'외수질'}, {n:'넘버원1호', sp:'갑'},
+      {n:'넘버원2호', sp:'문어/외수질'}, {n:'카이저2호', sp:'외수질'}
+    ]},
+    /* 오픈일정에만 있던 항구 */
+    { name:'방포항', port:'방포항', boats:[ {n:'헬로우피싱', sp:'쭈/갑', add:true} ]},
+    { name:'구매항', port:'구매항', boats:[
+      {n:'아라온피싱호', sp:'쭈/갑', add:true}, {n:'악바리호', sp:'쭈/갑', add:true}
+    ]},
+    { name:'장고항', port:'장고항', boats:[ {n:'해안선호', sp:'쭈/갑', add:true} ]},
+    { name:'마량항', port:'마량항', boats:[ {n:'파워피싱호', sp:'쭈/갑', add:true} ]}
+  ];
+
+  /* --- 출조계획 시드 2건 (예약·입금 완료) --- */
+  function seedTrips(){
+    return [
+      { id:'seed-2027-01-16', date:'2027-01-16', port:'남당항', boat:'워너비호', species:'먼바다 우럭 라이트지깅',
+        status:'booked', catchCount:'', memo:'예약·입금 완료 · 1명 110,000원 · 물때 무시 · 남당피싱 막내선장' },
+      { id:'seed-2027-01-30', date:'2027-01-30', port:'남당항', boat:'워너비호', species:'먼바다 우럭 라이트지깅',
+        status:'booked', catchCount:'', memo:'예약·입금 완료 · 1명 110,000원 · 물때 조금 · 남당피싱 막내선장' }
+    ];
+  }
+
+  var GEAR = [
+    { ico:'⚙️', n:'바낙스 카이젠 Z 100B', s:'소형 전동릴 · 330g · 기어비 5.0:1 · 최대 드랙 10.5kg · 11볼베어링 · 보조스풀 포함. 지금은 1호줄, 50호 봉돌 라이트지깅용 2.5호줄(120~150m)을 보조스풀에 감는 중.' },
+    { ico:'🎣', n:'카즈미 고스트 다운샷대', s:'워너비호 우럭 다운샷·어초침선 주력 조합. 바낙스 Z 100B와 함께 씁니다.' },
+    { ico:'🐙', n:'일검 H (문어대)', s:'문어·두족류용 하드로드. 선사에 따라 문어대·연질로드가 금지되니 우럭 출조엔 두고 갑니다.' },
+    { ico:'🌀', n:'알리 슬로우지깅대', s:'연질 성향이라 50호 봉돌 어초침선에는 불리. 예비·슬로우지깅용으로만.' },
+    { ico:'🔄', n:'문어용 수동릴', s:'4.8·5점대 수동릴. 전동릴 비상 예비로 챙깁니다.' }
+  ];
+
+  var CHECKS = [
+    { id:'c-duo', title:'🐙 두족류 (쭈꾸미·갑오징어·문어)', items:[
+      { id:'d1', t:'두족류 로드·릴 준비 (문어대 + 수동릴 예비)' },
+      { id:'d2', t:'합사 3호 100~150m 이상 감김 확인' },
+      { id:'d3', t:'쭈꾸미·갑오징어 채비 여유분 5세트 이상' },
+      { id:'d4', t:'미끼 — 염색 주꾸미·흰 주꾸미 소분 냉동' },
+      { id:'d5', t:'집게 · 피빼기 칼 · 장갑 · 아이스박스' },
+      { id:'d6', t:'우비 · 방수 장갑 · 멀미약' },
+      { id:'d7', t:'예약 선사 공지 확인 (출항 시각·집결지·금지 장비)', sub:'선사마다 금지 채비·로드 규정이 달라요' }
+    ]},
+    { id:'c-rock', title:'🐟 우럭 (먼바다 라이트지깅)', items:[
+      { id:'r1', t:'다운샷 경질 로드 + 소형 베이트릴/전동릴 (바낙스 Z 100B)' },
+      { id:'r2', t:'합사 3호 100~150m — 22명이 같이 내리는 어초에서 엉킴·밑걸림 대비' },
+      { id:'r3', t:'백경 어초침선 2단 채비 + 반짝이 바늘 24호' },
+      { id:'r4', t:'다운샷 봉돌 50호 여유분' },
+      { id:'r5', t:'미끼 — 작은 주꾸미 · 염색 오징어' },
+      { id:'r6', t:'피빼기 칼 · 집게 · 얼음' },
+      { id:'r7', t:'금지 장비 확인 — 연질로드·문어대·타이라바로드, 완성 기성채비·빙빙·편대채비', sub:'적발되면 추후 예약이 막힐 수 있어요' },
+      { id:'r8', t:'2.5호 합사 120~150m 들어가는지 확인 (부족하면 2.0호 8합사)' },
+      { id:'r9', t:'새벽 출발 준비 — 2시 기상 · 선사 연락처 저장' }
+    ]}
+  ];
+
+  /* ============================ 상태 ============================ */
+  var state = { fleetNotes:{}, trips:null, customFleets:{}, checks:{}, seededAt:0, checksAt:0 };
+  var ui = { tab:'open', openPort:'all', openMonth:'all', fleetPort:'all', fleetQ:'', fleetStar:false, fleetRecorded:false, tripForm:null, addFleet:false, tideDate:'',
+    sheet:{ id:null, draftStatus:'none', draftRating:0, memo:'', memoDirty:false, histForm:null, histDate:'', histSp:'', histCatch:'', histMemo:'' } };
+  var boatsCache = null;
+
+  /* ============================ 유틸 ============================ */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function hashId(s){
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return 'f' + h.toString(36);
+  }
+  function boats(){
+    if (boatsCache) return boatsCache;
+    var out = [];
+    REGIONS.forEach(function(r){
+      r.boats.forEach(function(b){
+        out.push({
+          id: hashId(r.port + '|' + b.n), n: b.n, sp: b.sp || '', star: !!b.star,
+          port: r.port, region: r.name, loc: b.loc || '', add: !!b.add, alias: b.alias || ''
+        });
+      });
+    });
+    Object.keys(state.customFleets).forEach(function(id){
+      var c = state.customFleets[id];
+      if (!c) return;
+      out.push({ id: id, n: c.n, sp: c.sp || '', star: !!c.star, port: c.port, region: c.port, loc:'', add:false, custom:true, alias:'' });
+    });
+    boatsCache = out;
+    return out;
+  }
+  function boatById(id){
+    var list = boats();
+    for (var j = 0; j < list.length; j++) if (list[j].id === id) return list[j];
+    return null;
+  }
+  function ports(){
+    var seen = {}, out = [];
+    REGIONS.forEach(function(r){ if (!seen[r.port]) { seen[r.port] = 1; out.push(r.port); } });
+    Object.keys(state.customFleets).forEach(function(id){
+      var p = state.customFleets[id] && state.customFleets[id].port;
+      if (p && !seen[p]) { seen[p] = 1; out.push(p); }
+    });
+    return out;
+  }
+  function dday(dtStr){
+    var t = new Date(dtStr), now = new Date();
+    if (isNaN(t.getTime())) return { l:'미정', c:'past', d:9999 };
+    var d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var t0 = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    var d = Math.round((t0 - d0) / 86400000);
+    if (t.getTime() <= now.getTime()) return { l:'오픈완료', c:'past', d:d };
+    if (d === 0) return { l:'오늘 오픈', c:'soon', d:0 };
+    return { l:'D-' + d, c: d <= 3 ? 'soon' : '', d:d };
+  }
+  function fmtDate(iso, withWd){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso || '';
+    var s = (d.getMonth()+1) + '.' + pad(d.getDate());
+    if (withWd) s += ' (' + WD[d.getDay()] + ')';
+    return s;
+  }
+  function fmtTime(iso){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function trips(){
+    if (!Array.isArray(state.trips)) state.trips = seedTrips();
+    return state.trips;
+  }
+  function note(id){
+    return state.fleetNotes[id] || { status:'none', rating:0, memo:'' };
+  }
+  function fmtDateY(iso, withWd){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso || '';
+    var s = d.getFullYear() + '.' + pad(d.getMonth()+1) + '.' + pad(d.getDate());
+    if (withWd) s += ' (' + WD[d.getDay()] + ')';
+    return s;
+  }
+  function todayStr(){
+    var n = new Date();
+    return n.getFullYear() + '-' + pad(n.getMonth()+1) + '-' + pad(n.getDate());
+  }
+  /* 같은 이름의 배가 여러 항구에 있어도(예: 오천 샤크호 vs 비응 샤크호) fleetId로 정확히 묶는다 */
+  function tripMatchesFleet(t, b){
+    if (!t || !b) return false;
+    if (t.fleetId) return t.fleetId === b.id;
+    if (hashId((t.port||'') + '|' + (t.boat||'')) === b.id) return true;
+    if (b.alias && t.port === b.port && (t.boat||'') === b.alias) return true;
+    return false;
+  }
+  function fleetTripsOf(b){
+    var arr = trips().filter(function(t){ return tripMatchesFleet(t, b); });
+    arr.sort(function(a, c){ return String(c.date||'').localeCompare(String(a.date||'')); });
+    return arr;
+  }
+  function fleetHistoryOf(b){
+    return fleetTripsOf(b).filter(function(t){ return t.status === 'done'; });
+  }
+  function fleetSoonOf(b){
+    var arr = fleetTripsOf(b).filter(function(t){ return t.status !== 'done'; });
+    arr.sort(function(a, c){ return String(a.date||'').localeCompare(String(c.date||'')); });
+    return arr;
+  }
+  function defaultSpecies(b){
+    var map = { '갑':'갑오징어', '쭈':'쭈꾸미', '쭈/갑':'쭈꾸미·갑오징어', '문어':'문어', '문어/갑':'문어·갑오징어',
+                '외수질':'외수질(농어·광어)', '문어/외수질':'문어·외수질' };
+    return map[b && b.sp] || (b && b.sp) || '';
+  }
+  function spLabel(sp){
+    if (!sp) return '어종 미확인';
+    var map = { '쭈':'쭈꾸미', '갑':'갑오징어', '갑/쭈':'갑오징어·쭈꾸미', '쭈/갑':'쭈꾸미·갑오징어',
+                '문어/갑':'문어·갑오징어', '문어/외수질':'문어·외수질' };
+    return map[sp] || sp;
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2100);
+  }
+
+  /* ============================ 저장 ============================ */
+  function saveLocal(){
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        fleetNotes: state.fleetNotes, trips: state.trips, customFleets: state.customFleets,
+        checks: state.checks, seededAt: state.seededAt, checksAt: state.checksAt
+      }));
+    } catch (e) {}
+  }
+  function loadLocal(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object') {
+        if (o.fleetNotes) state.fleetNotes = o.fleetNotes;
+        if (Array.isArray(o.trips)) state.trips = o.trips;
+        if (o.customFleets) state.customFleets = o.customFleets;
+        if (o.checks) state.checks = o.checks;
+        if (o.seededAt) state.seededAt = o.seededAt;
+        if (o.checksAt) state.checksAt = o.checksAt;
+      }
+    } catch (e) {}
+  }
+  function push(path, val){
+    if (!fb.ready || !fb.root) return;
+    try { fb.root.child(path).set(val); } catch (e) {}
+  }
+
+  function setSync(kind, text){
+    var chip = $('syncChip'), label = $('syncText');
+    chip.classList.remove('on','off');
+    if (kind === 'on') { chip.classList.add('on'); label.textContent = text || '실시간 동기화'; chip.title = 'Firebase rooms/' + FB_ROOM + '/state 와 실시간 동기화 중이에요'; }
+    else if (kind === 'off') { chip.classList.add('off'); label.textContent = text || '이 기기에만 저장'; chip.title = '서버에 연결하지 못해 이 기기에만 저장하고 있어요'; }
+    else { label.textContent = text || '연결 중'; chip.title = '실시간 동기화에 연결하는 중이에요'; }
+  }
+
+  function loadScript(src){
+    return new Promise(function(resolve, reject){
+      var s = document.createElement('script');
+      s.src = src; s.async = true;
+      s.onload = resolve;
+      s.onerror = function(){ reject(new Error('load fail')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function applyRemote(remote){
+    if (!remote || typeof remote !== 'object') remote = {};
+    var changed = false;
+
+    var fn = remote.fleetNotes;
+    if (fn && typeof fn === 'object') {
+      Object.keys(fn).forEach(function(id){
+        var r = fn[id], l = state.fleetNotes[id];
+        if (!r || typeof r !== 'object') return;
+        if (!l || (r.updatedAt || 0) > (l.updatedAt || 0)) { state.fleetNotes[id] = r; changed = true; }
+      });
+    }
+
+    if (Array.isArray(remote.trips)) {
+      if (JSON.stringify(remote.trips) !== JSON.stringify(state.trips || [])) { state.trips = remote.trips; changed = true; }
+    } else if (remote.trips == null) {
+      if (remote.seededAt) {
+        if (!Array.isArray(state.trips)) { state.trips = []; changed = true; }
+        if (!state.seededAt) state.seededAt = remote.seededAt;
+      } else {
+        /* 아직 한 번도 저장된 적 없는 방 → 예약·입금 완료 2건을 시드 */
+        state.trips = Array.isArray(state.trips) && state.trips.length ? state.trips : seedTrips();
+        if (!state.seededAt) state.seededAt = Date.now();
+        push('trips', state.trips);
+        push('seededAt', state.seededAt);
+        changed = true;
+      }
+    }
+
+    var cf = remote.customFleets;
+    if (cf && typeof cf === 'object') {
+      Object.keys(cf).forEach(function(id){
+        var r = cf[id], l = state.customFleets[id];
+        if (!r) return;
+        if (!l || (r.updatedAt || 0) > (l.updatedAt || 0)) { state.customFleets[id] = r; boatsCache = null; changed = true; }
+      });
+    }
+
+    if (remote.checks && typeof remote.checks === 'object' && (remote.checksAt || 0) > (state.checksAt || 0)) {
+      if (JSON.stringify(remote.checks) !== JSON.stringify(state.checks)) {
+        state.checks = remote.checks; state.checksAt = remote.checksAt; changed = true;
+      }
+    }
+
+    if (changed) {
+      saveLocal();
+      sheetSnapshot();
+      if (ui.sheet && ui.sheet.id && !ui.sheet.memoDirty) {
+        ui.sheet.memo = note(ui.sheet.id).memo || '';
+      }
+      renderAll();
+      if (ui.sheet && ui.sheet.id) renderSheet();
+    }
+  }
+
+  function initFirebase(){
+    if (typeof firebase === 'undefined' || !window.firebase) { setSync('off'); return; }
+    try {
+      if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(FB_CFG);
+      var db = firebase.database();
+      fb.root = db.ref('rooms/' + FB_ROOM + '/state');
+      fb.ready = true;
+      db.ref('.info/connected').on('value', function(snap){
+        fb.connected = !!snap.val();
+        setSync(fb.connected ? 'on' : 'wait', fb.connected ? '실시간 동기화' : '연결 중');
+      });
+      fb.root.on('value', function(snap){ applyRemote(snap.val()); }, function(){
+        fb.ready = false; setSync('off', '이 기기에만 저장');
+      });
+    } catch (e) {
+      fb.ready = false; setSync('off', '이 기기에만 저장');
+    }
+  }
+  function bootFirebase(){
+    if (window.firebase) { initFirebase(); return; }
+    var base = 'https://www.gstatic.com/firebasejs/10.14.1/';
+    loadScript(base + 'firebase-app-compat.js')
+      .then(function(){ return loadScript(base + 'firebase-database-compat.js'); })
+      .then(initFirebase)
+      .catch(function(){ setSync('off', '이 기기에만 저장'); });
+  }
+
+  /* ============================ 오픈일정 ============================ */
+  function openFiltered(){
+    var list = OPEN.slice().sort(function(a,b){ return new Date(a.dt) - new Date(b.dt); });
+    return list.filter(function(x){
+      if (ui.openPort === 'mine' && INTEREST.indexOf(x.port) < 0) return false;
+      if (ui.openMonth !== 'all' && String(new Date(x.dt).getMonth() + 1) !== ui.openMonth) return false;
+      return true;
+    });
+  }
+  function renderOpen(){
+    var all = OPEN.slice().sort(function(a,b){ return new Date(a.dt) - new Date(b.dt); });
+    var now = Date.now();
+    var next = null;
+    for (var i = 0; i < all.length; i++) { if (new Date(all[i].dt).getTime() > now) { next = all[i]; break; } }
+    var mineCount = all.filter(function(x){ return INTEREST.indexOf(x.port) >= 0; }).length;
+    var soonCount = all.filter(function(x){ var d = dday(x.dt); return d.c === 'soon'; }).length;
+
+    $('statAll').textContent = all.length;
+    $('statMine').textContent = mineCount;
+    $('statSoon').textContent = soonCount;
+
+    if (next) {
+      var d = dday(next.dt);
+      $('openNextK').textContent = 'NEXT OPEN · ' + d.l;
+      $('openNextMain').innerHTML = fmtDate(next.dt, true) + ' ' + (next.time || fmtTime(next.dt)) +
+        ' · <b>' + esc(next.boat) + '</b>';
+      $('openNextSub').textContent = next.port + ' · ' + (next.plat ? next.plat + ' 예약' : '예약처 링크 확인 필요');
+    } else {
+      $('openNextK').textContent = 'NEXT OPEN';
+      $('openNextMain').textContent = '예정된 오픈 일정이 없어요';
+      $('openNextSub').textContent = '';
+    }
+
+    var list = openFiltered();
+    $('openCount').textContent = list.length + '건';
+    var host = $('openList');
+    if (!list.length) {
+      host.innerHTML = '<div class="empty"><em>🌊</em>조건에 맞는 오픈 일정이 없어요.<br>필터를 바꿔 보세요.</div>';
+      return;
+    }
+    host.innerHTML = list.map(openCard).join('');
+  }
+  function openCard(x){
+    var d = dday(x.dt);
+    var isMine = INTEREST.indexOf(x.port) >= 0;
+    var when = fmtDate(x.dt, true) + ' ' + (x.time || fmtTime(x.dt));
+    if (x.midnight) when += ' (' + x.midnight + ')';
+    var tags = '';
+    tags += '<span class="tag port">' + esc(x.port) + '</span>';
+    if (isMine) tags += '<span class="tag mine">관심 항구</span>';
+    if (x.plat) tags += '<span class="tag plat">' + esc(x.plat) + '</span>';
+    var foot = '';
+    if (x.url) {
+      foot = '<a class="btn solid sm" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">예약 페이지 ↗</a>' +
+             '<span class="muted-note">' + esc(x.plat || '') + '에서 오픈</span>';
+    } else {
+      foot = '<span class="muted-note">예약처 링크 확인 필요</span>';
+    }
+    return '' +
+      '<article class="card ' + d.c + '">' +
+        '<div class="card-top">' +
+          '<div class="grow">' +
+            '<div class="when">' + esc(when) + '</div>' +
+            '<div class="who">' + esc(x.boat) + (x.alias ? '<span class="alias">(' + esc(x.alias) + ')</span>' : '') + '</div>' +
+            '<div class="meta">' + tags + '</div>' +
+          '</div>' +
+          '<span class="dd ' + d.c + '">' + d.l + '</span>' +
+        '</div>' +
+        (x.note ? '<div class="note">' + esc(x.note) + '</div>' : '') +
+        '<div class="card-foot">' + foot + '</div>' +
+      '</article>';
+  }
+
+  /* ============================ 선사도감 ============================ */
+  function renderFleetControls(){
+    var sel = $('fleetPortSelect');
+    var ps = ports();
+    var html = '<option value="all">전체 항구 (' + ps.length + ')</option>';
+    ps.forEach(function(p){
+      html += '<option value="' + esc(p) + '"' + (ui.fleetPort === p ? ' selected' : '') + '>' + esc(p) + (INTEREST.indexOf(p) >= 0 ? ' ★' : '') + '</option>';
+    });
+    sel.innerHTML = html;
+    document.querySelectorAll('#fleetQuickChips .chip').forEach(function(b){
+      b.classList.toggle('on', ui.fleetPort === b.getAttribute('data-v'));
+    });
+    document.querySelector('[data-act="fleetStar"]').classList.toggle('on', ui.fleetStar);
+    document.querySelector('[data-act="fleetRecorded"]').classList.toggle('on', ui.fleetRecorded);
+  }
+  function fleetFiltered(){
+    var q = ui.fleetQ.trim().toLowerCase();
+    return boats().filter(function(b){
+      if (ui.fleetPort !== 'all' && b.port !== ui.fleetPort) return false;
+      if (ui.fleetStar && !b.star) return false;
+      if (ui.fleetRecorded) {
+        var nt = note(b.id);
+        var hasHist = fleetTripsOf(b).length > 0;
+        if (!hasHist && !(nt.status && nt.status !== 'none') && !nt.memo && !nt.rating) return false;
+      }
+      if (q) {
+        var hay = (b.n + ' ' + (b.alias||'') + ' ' + b.port + ' ' + b.region + ' ' + b.sp + ' ' + (b.loc||'')).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+  function renderFleetList(){
+    var list = fleetFiltered();
+    $('fleetCount').textContent = list.length + '척';
+    var total = boats().length;
+    $('fleetHint').textContent = (ui.fleetStar || ui.fleetRecorded) ? '전체 ' + total + '척 중' : '';
+    var host = $('fleetList');
+
+    var groups = {}, order = [];
+    list.forEach(function(b){
+      if (!groups[b.port]) { groups[b.port] = []; order.push(b.port); }
+      groups[b.port].push(b);
+    });
+    var showEmpty = !ui.fleetQ && !ui.fleetRecorded && !ui.fleetStar;
+    if (showEmpty) {
+      REGIONS.forEach(function(r){
+        if (!r.boats.length && !groups[r.port] && (ui.fleetPort === 'all' || ui.fleetPort === r.port)) order.push(r.port);
+      });
+    }
+    if (!order.length) {
+      host.innerHTML = '<div class="empty"><em>🚢</em>조건에 맞는 선사가 없어요.<br>검색어나 필터를 바꿔 보세요.</div>';
+      return;
+    }
+    order.sort(function(a,b){
+      var ai = INTEREST.indexOf(a), bi = INTEREST.indexOf(b);
+      var av = ai >= 0 ? ai : 100 + ports().indexOf(a);
+      var bv = bi >= 0 ? bi : 100 + ports().indexOf(b);
+      return av - bv;
+    });
+    var html = '';
+    order.forEach(function(p){
+      var arr = groups[p] || [];
+      var mine = INTEREST.indexOf(p) >= 0;
+      var reg = null;
+      REGIONS.forEach(function(r){ if (r.port === p) reg = r; });
+      var sub = arr.length ? (arr[0].region !== p ? arr[0].region : (arr[0].loc || '')) : (reg && reg.sub || '');
+      html += '<div class="region-head' + (mine ? ' mine' : '') + '"><b>' + esc(p) + '</b>' +
+              (sub ? '<span>' + esc(sub) + '</span>' : '') + '<em>' + (arr.length ? arr.length + '척' : '선사 없음') + '</em></div>';
+      if (!arr.length) {
+        html += '<div class="card"><div class="note" style="margin:0">' + esc((reg && reg.note) || '등록된 선사가 없어요.') + '</div></div>';
+      }
+      arr.forEach(function(b){ html += fleetCard(b); });
+    });
+    host.innerHTML = html;
+  }
+  function renderFleet(){
+    renderFleetControls();
+    renderFleetList();
+    renderFleetAddPanel();
+  }
+  function starView(r){
+    r = r || 0;
+    if (!r) return '';
+    var s = '';
+    for (var i = 1; i <= 5; i++) s += (i <= r ? '★' : '<span class="off">★</span>');
+    return s;
+  }
+  function fleetCard(b){
+    var nt = note(b.id);
+    var st = STATUS[nt.status] || STATUS.none;
+    var hist = fleetHistoryOf(b);
+    var all = hist.length ? hist : fleetTripsOf(b);
+    var recorded = (nt.status && nt.status !== 'none') || nt.rating || nt.memo || all.length;
+    var tags = '<span class="tag port">' + esc(b.port) + '</span>';
+    if (b.loc) tags += '<span class="tag">' + esc(b.loc) + '</span>';
+    tags += '<span class="tag">' + esc(spLabel(b.sp)) + '</span>';
+    if (b.star) tags += '<span class="tag warn">⭐ 주인장 추천</span>';
+    if (hist.length) tags += '<span class="tag done">🚢 승선 ' + hist.length + '회</span>';
+    if (all.length) tags += '<span class="tag">최근 ' + esc(fmtDateY(all[0].date)) + '</span>';
+    if (b.add) tags += '<span class="tag added">오픈일정</span>';
+    if (b.custom) tags += '<span class="tag added">내가 추가</span>';
+
+    return '' +
+      '<div class="fleet-card' + (recorded ? ' recorded' : '') + '" data-id="' + esc(b.id) + '">' +
+        '<div class="fleet-top" data-act="fleetOpen" role="button" tabindex="0" aria-label="' + esc(b.n) + ' 상세 보기">' +
+          '<div class="fleet-main">' +
+            '<div class="fleet-name">' + esc(b.n) + (b.star ? '<span class="rc">⭐</span>' : '') + '</div>' +
+            '<div class="fleet-meta">' + esc(b.port) + ' · ' + esc(spLabel(b.sp)) + (b.alias ? ' · ' + esc(b.alias) : '') + '</div>' +
+            '<div class="meta">' + tags + '</div>' +
+          '</div>' +
+          '<div class="fleet-side">' +
+            '<span class="status-pill ' + st.c + '">' + st.l + '</span>' +
+            '<span class="stars-view">' + starView(nt.rating) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="fleet-memo' + (nt.memo ? '' : ' empty') + '">' + esc(nt.memo || '') + '</div>' +
+        '<div class="fleet-foot"><span class="chev" data-act="fleetOpen">상세 · 다녀온 이력 ›</span></div>' +
+      '</div>';
+  }
+
+  /* ============================ 선사 상세 시트 ============================ */
+  var SP_PRESET = ['우럭', '쭈꾸미', '갑오징어', '문어', '참돔', '대구', '볼락', '외수질(농어·광어)'];
+
+  function sheetSnapshot(){
+    var s = ui.sheet;
+    if (!s || !s.id) return;
+    var m = document.getElementById('shMemo');
+    if (m && s.memoDirty) s.memo = m.value;
+    var hd = document.getElementById('shHistDate');
+    if (hd) s.histDate = hd.value;
+    var hs = document.getElementById('shHistSp');
+    if (hs) s.histSp = hs.value;
+    var hc = document.getElementById('shHistCatch');
+    if (hc) s.histCatch = hc.value;
+    var hm = document.getElementById('shHistMemo');
+    if (hm) s.histMemo = hm.value;
+  }
+
+  function openSheet(id){
+    var b = boatById(id);
+    if (!b) return;
+    var nt = note(id);
+    ui.sheet = {
+      id: id, draftStatus: nt.status || 'none', draftRating: nt.rating || 0,
+      memo: nt.memo || '', memoDirty: false,
+      histForm: null, histDate: todayStr(), histSp: defaultSpecies(b), histCatch: '', histMemo: ''
+    };
+    $('fleetSheet').classList.add('open');
+    $('fleetSheet').setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    renderSheet();
+    $('sheetBody').scrollTop = 0;
+  }
+
+  function closeSheet(){
+    sheetSnapshot();
+    $('fleetSheet').classList.remove('open');
+    $('fleetSheet').setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    ui.sheet = { id:null, draftStatus:'none', draftRating:0, memo:'', memoDirty:false,
+                 histForm:null, histDate:'', histSp:'', histCatch:'', histMemo:'' };
+  }
+
+  function histCard(t){
+    var catchTxt = (t.catchCount !== '' && t.catchCount != null) ? String(t.catchCount) : '';
+    return '<article class="hcard">' +
+      '<div class="hcard-h">' +
+        '<span class="hcard-d">' + esc(fmtDateY(t.date, true)) + '</span>' +
+        tideChipHtml(t.date) +
+        (t.species ? '<span class="hcard-sp">' + esc(t.species) + '</span>' : '') +
+        (catchTxt ? '<span class="hcard-catch">🐟 ' + esc(catchTxt) + '마리</span>' : '') +
+      '</div>' +
+      (t.memo ? '<div class="hcard-memo">' + esc(t.memo) + '</div>' : '<div class="hcard-memo empty">후기를 아직 안 적었어요</div>') +
+      '<div class="hcard-act">' +
+        '<button type="button" class="btn sm ghost" data-act="histEdit" data-id="' + esc(t.id) + '">✏️ 수정</button>' +
+        '<button type="button" class="btn sm danger" data-act="histDelete" data-id="' + esc(t.id) + '">삭제</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function histFormHtml(b){
+    var s = ui.sheet;
+    var editing = s.histForm && s.histForm !== 'new';
+    var opts = SP_PRESET.map(function(x){ return '<option value="' + esc(x) + '">'; }).join('');
+    var dateV = s.histDate || todayStr();
+    var spV = s.histSp == null ? defaultSpecies(b) : s.histSp;
+    var catchV = s.histCatch == null ? '' : s.histCatch;
+    var memoV = s.histMemo == null ? '' : s.histMemo;
+    return '<div class="form-panel hist-form" id="shHistForm">' +
+        '<div class="form-title">' + (editing ? '✏️ 다녀온 이력 수정' : '＋ 다녀온 이력 추가') + '</div>' +
+        '<div class="form-grid">' +
+          '<div class="field"><label>날짜</label><input class="inp" type="date" id="shHistDate" value="' + esc(dateV) + '"></div>' +
+          '<div class="field"><label>마릿수 (선택)</label><input class="inp" id="shHistCatch" type="number" inputmode="numeric" min="0" value="' + esc(catchV) + '" placeholder="0"></div>' +
+          '<div class="field full" style="margin-top:-2px"><div class="tide-inline-wrap" id="shHistTide">' + tideInlineHtml(dateV) + '</div></div>' +
+          '<div class="field full"><label>어종</label><input class="inp" id="shHistSp" list="shSpList" value="' + esc(spV) + '" placeholder="예: 갑오징어"><datalist id="shSpList">' + opts + '</datalist></div>' +
+          '<div class="field full"><label>후기</label><textarea id="shHistMemo" rows="4" placeholder="조황·날씨·선장님 스타일·채비·다시 탈 의향까지 편하게">' + esc(memoV) + '</textarea></div>' +
+        '</div>' +
+        '<div class="form-actions">' +
+          '<button type="button" class="btn solid" data-act="histSave">' + (editing ? '저장' : '이력 추가') + '</button>' +
+          '<button type="button" class="btn ghost" data-act="histCancel">취소</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderSheet(){
+    var s = ui.sheet;
+    if (!s || !s.id) return;
+    var b = boatById(s.id);
+    if (!b) { closeSheet(); return; }
+    var nt = note(b.id);
+    var hist = fleetHistoryOf(b);
+    var soon = fleetSoonOf(b);
+
+    $('sheetTitle').textContent = b.n;
+    var sub = '<span class="tag port">' + esc(b.port) + '</span>' +
+              '<span class="tag">' + esc(spLabel(b.sp)) + '</span>';
+    if (b.loc) sub += '<span class="tag">' + esc(b.loc) + '</span>';
+    if (b.alias) sub += '<span class="tag">' + esc(b.alias) + '</span>';
+    if (b.star) sub += '<span class="tag warn">⭐ 주인장 추천</span>';
+    if (hist.length) sub += '<span class="tag done">🚢 승선 ' + hist.length + '회</span>';
+    $('sheetSub').innerHTML = sub;
+
+    var segs = '';
+    ['none','wish','booked','visited'].forEach(function(k){
+      segs += '<button type="button" data-act="sheetStatus" data-v="' + k + '"' + (s.draftStatus === k ? ' class="on"' : '') + '>' + STATUS[k].l + '</button>';
+    });
+    var stars = '';
+    for (var i = 1; i <= 5; i++) {
+      stars += '<button type="button" data-act="sheetStar" data-v="' + i + '" class="' + (i <= (s.draftRating||0) ? 'on' : '') + '" aria-label="별점 ' + i + '">★</button>';
+    }
+    stars += '<button type="button" class="clear" data-act="sheetStar" data-v="0">지우기</button>';
+
+    var soonHtml = '';
+    if (soon.length) {
+      soonHtml = '<div class="sh-soon">' +
+        soon.map(function(t){
+          var st = TSTATUS[t.status] || TSTATUS.planned;
+          return '<div class="sh-soon-row">' +
+            '<span class="status-pill ' + st.c + '">' + st.l + '</span>' +
+            '<b>' + esc(fmtDateY(t.date, true)) + '</b>' +
+            tideChipHtml(t.date) +
+            '<span>' + esc(t.species || '어종 미정') + '</span>' +
+          '</div>';
+        }).join('') + '</div>';
+    }
+
+    var listHtml = hist.length
+      ? hist.map(histCard).join('')
+      : '<div class="sh-empty"><em style="display:block;font-style:normal;font-size:22px;margin-bottom:6px">📜</em>아직 다녀온 기록이 없어요.<br>위 <b>＋ 추가</b>로 첫 후기를 남겨 보세요.</div>';
+
+    var body = '' +
+      '<div class="sh-cols">' +
+      '<div class="sh-col">' +
+      '<div class="sh-sec">' +
+        '<div class="sh-sec-h"><b>내 기록</b><span class="hint">상태 · 별점 · 총평</span></div>' +
+        '<div class="sh-field" style="margin-top:0"><label>상태</label><div class="seg">' + segs + '</div></div>' +
+        '<div class="sh-field"><label>별점</label><div class="star-input">' + stars + '</div></div>' +
+        '<div class="sh-field"><label>개인 총평</label><textarea id="shMemo" rows="3" placeholder="선장님 스타일, 배 편의, 예약 팁, 재방문 의사…">' + esc(s.memo || '') + '</textarea></div>' +
+        '<div class="form-actions">' +
+          '<button type="button" class="btn solid" data-act="sheetSave">저장</button>' +
+          (b.custom ? '<button type="button" class="btn danger sm" data-act="fleetDelete">선사 삭제</button>' : '') +
+        '</div>' +
+      '</div>' +
+      '</div>' +
+      '<div class="sh-col">' +
+      (soon.length ? '<div class="sh-sec">' +
+        '<div class="sh-sec-h"><b>📅 예정된 출조</b><span class="cnt">' + soon.length + '건</span></div>' +
+        soonHtml +
+      '</div>' : '') +
+      '<div class="sh-sec">' +
+        '<div class="sh-sec-h">' +
+          '<b>📜 다녀온 이력</b><span class="cnt">' + hist.length + '회</span>' +
+          (hist.length ? '<span class="hint">최신 날짜순</span>' : '') +
+          '<button type="button" class="btn sm solid" data-act="histAdd">＋ 추가</button>' +
+        '</div>' +
+        (s.histForm ? histFormHtml(b) : '') +
+        listHtml +
+      '</div>' +
+      '</div>' +
+      '</div>' +
+      '<div class="sh-tip">이 선사에 남긴 다녀온 이력은 <b>🗓️ 출조계획</b> 탭의 지난 조행에도 함께 보여요.</div>';
+
+    var bodyEl = $('sheetBody');
+    var keep = bodyEl.scrollTop;
+    bodyEl.innerHTML = body;
+    bodyEl.scrollTop = keep;
+  }
+
+  function scrollSheetToForm(){
+    var f = document.getElementById('shHistForm');
+    if (f && f.scrollIntoView) f.scrollIntoView({ block:'start', behavior:'smooth' });
+  }
+
+  function sheetSync(){
+    var s = ui.sheet;
+    document.querySelectorAll('#sheetBody [data-act="sheetStatus"]').forEach(function(x){
+      x.classList.toggle('on', x.getAttribute('data-v') === (s.draftStatus || 'none'));
+    });
+    document.querySelectorAll('#sheetBody [data-act="sheetStar"]').forEach(function(x){
+      var v = parseInt(x.getAttribute('data-v'), 10) || 0;
+      if (v === 0) return;
+      x.classList.toggle('on', v <= (s.draftRating || 0));
+    });
+  }
+
+
+  function renderFleetAddPanel(){
+    var host = $('fleetAddPanel');
+    var btn = $('fleetAddBtn');
+    if (!ui.addFleet) { host.innerHTML = ''; btn.style.display = 'block'; return; }
+    btn.style.display = 'none';
+    var dl = ports().map(function(p){ return '<option value="' + esc(p) + '">'; }).join('');
+    host.innerHTML = '' +
+      '<div class="form-panel" style="margin-top:12px">' +
+        '<div class="form-title">🚢 선사 직접 추가</div>' +
+        '<div class="form-grid">' +
+          '<div class="field"><label>항구</label><input class="inp" id="nfPort" list="portList" placeholder="예: 오천항"><datalist id="portList">' + dl + '</datalist></div>' +
+          '<div class="field"><label>선사명</label><input class="inp" id="nfName" placeholder="예: 새배호"></div>' +
+          '<div class="field"><label>어종</label><input class="inp" id="nfSp" placeholder="예: 쭈/갑"></div>' +
+          '<div class="field"><label>주인장 추천</label><select id="nfStar"><option value="0">아니요</option><option value="1">⭐ 추천</option></select></div>' +
+        '</div>' +
+        '<div class="form-actions">' +
+          '<button class="btn solid" data-act="fleetAddSave">추가</button>' +
+          '<button class="btn ghost" data-act="fleetAddToggle">취소</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ============================ 물때 · 물빠르기 ============================ */
+  /* 음력은 브라우저 Intl 중국력으로 구하고, 물때는 서해 7물때식 표준표로 바꿉니다.
+     음1·16=7물, 2·17=8물, 3·18=9물, 4·19=10물, 5·20=11물, 6·21=12물, 7·22=13물,
+     8·23=조금, 9·24=무시, 10·25=1물 … 15·30=6물.
+     바다타임(국립해양조사원 표기, 인천) 대조: 2026-12-10(음11.2)=8물, 2026-12-19(음11.11)=2물,
+     2026-12-31(음11.23)=조금, 2027-01-01(음11.24)=무시, 2027-01-16(음12.9)=무시,
+     2027-01-30(음12.23)=조금, 2027-02-13(음1.7)=13물, 2027-02-27(음1.21)=12물 — 8/8 일치. */
+  var TIDE_LEVEL = {
+    1: { n:'매우 약함', tip:'물이 거의 흐르지 않아요. 가벼운 채비로 쭈꾸미·갑오징어 같은 두족류를 노리기 좋은 날이에요.' },
+    2: { n:'약함', tip:'조류가 약한 편이라 초보·라이트 채비로 편하게 공략하기 좋아요. 봉돌은 가볍게.' },
+    3: { n:'보통', tip:'조류가 적당한 황금 물때. 다운샷·어초침선 어느 쪽도 무리 없이 쓸 수 있어요.' },
+    4: { n:'빠름', tip:'물이 빨라요. 봉돌 호수를 넉넉히 챙기고 채비 흐름을 짧게 잡으세요.' },
+    5: { n:'매우 빠름', tip:'사리 전후로 물이 아주 빠릅니다. 무거운 봉돌 필수, 라인 흘림과 밑걸림을 조심하세요.' }
+  };
+  var lunarFmt = null;
+  function lunarOf(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], da = +m[3];
+    var dt = new Date(y, mo - 1, da, 12, 0, 0);
+    if (isNaN(dt.getTime()) || dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== da) return null;
+    try {
+      if (!lunarFmt) lunarFmt = new Intl.DateTimeFormat('ko-KR-u-ca-chinese', { month:'numeric', day:'numeric' });
+      var parts = lunarFmt.formatToParts(dt), lm = 0, ld = 0;
+      for (var i = 0; i < parts.length; i++) {
+        var v = parseInt(String(parts[i].value).replace(/[^0-9]/g, ''), 10) || 0;
+        if (parts[i].type === 'month') lm = v;
+        else if (parts[i].type === 'day') ld = v;
+      }
+      if (!ld) return null;
+      return { month: lm, day: ld };
+    } catch (e) { return null; }
+  }
+  function tideOf(iso){
+    var lu = lunarOf(iso);
+    if (!lu) return null;
+    var v = ((lu.day - 10) % 15 + 15) % 15 + 1;   /* 1~13 = n물, 14 = 조금, 15 = 무시 */
+    var num = v <= 13 ? v : 0;
+    var name = v === 14 ? '조금' : (v === 15 ? '무시' : v + '물');
+    var lv;
+    if (num === 0) lv = 1;
+    else if (num === 1 || num === 2 || num === 13) lv = 2;
+    else if (num === 3 || num === 4 || num === 11 || num === 12) lv = 3;
+    else if (num === 5 || num === 6 || num === 10) lv = 4;
+    else lv = 5;
+    var phase = (num >= 7 && num <= 9) ? '사리 무렵' : '';
+    return { iso: iso, lunar: lu, day: lu.day, num: num, name: name, level: lv,
+      lvName: TIDE_LEVEL[lv].n, tip: TIDE_LEVEL[lv].tip, phase: phase };
+  }
+  function tideStars(n){
+    var s = '';
+    for (var i = 1; i <= 5; i++) s += (i <= n ? '★' : '☆');
+    return s;
+  }
+  function lunarLabel(lu){
+    if (!lu) return '';
+    return lu.month > 0 ? ('음력 ' + lu.month + '월 ' + lu.day + '일') : ('음력 ' + lu.day + '일');
+  }
+  function tideRelStr(iso){
+    var t = new Date(iso + 'T00:00:00'), n = new Date();
+    if (isNaN(t.getTime())) return '';
+    n.setHours(0, 0, 0, 0);
+    var diff = Math.round((t - n) / 86400000);
+    if (diff === 0) return '오늘';
+    if (diff === 1) return '내일';
+    if (diff === -1) return '어제';
+    return diff > 0 ? diff + '일 뒤' : Math.abs(diff) + '일 전';
+  }
+  function tideChipHtml(iso){
+    var t = tideOf(iso);
+    if (!t) return '';
+    return '<span class="tide-chip lv' + t.level + '" title="' + esc(lunarLabel(t.lunar) + ' · 물빠르기 ' + t.lvName) + '">' +
+      '🌊 ' + esc(t.name) + ' <em>' + tideStars(t.level) + '</em></span>';
+  }
+  function tideInlineHtml(iso){
+    var t = tideOf(iso);
+    if (!t) return '<span class="tide-inline">날짜를 고르면 물때가 표시돼요</span>';
+    return '<span class="tide-inline lv' + t.level + '">🌊 <b>' + esc(t.name) + '</b> <em>' + tideStars(t.level) + '</em> ' +
+      esc(t.lvName) + ' · ' + esc(lunarLabel(t.lunar)) + '</span>';
+  }
+  function tideCardHtml(iso){
+    var t = tideOf(iso);
+    if (!t) return '<div class="tide-empty">날짜를 고르면 그날 물때와 물빠르기가 나와요.</div>';
+    var bars = '';
+    for (var i = 1; i <= 5; i++) bars += '<i class="' + (i <= t.level ? 'on' : '') + '"></i>';
+    return '' +
+      '<div class="tide-card lv' + t.level + '">' +
+        '<div class="tide-badge"><b>' + esc(t.name) + '</b><em>' + tideStars(t.level) + '</em></div>' +
+        '<div class="tide-info">' +
+          '<div class="tide-l1">' + esc(fmtDateY(iso, true)) + '<span class="tide-rel">' + esc(tideRelStr(iso)) + '</span></div>' +
+          '<div class="tide-l2"><s>물빠르기 ' + esc(t.lvName) + '</s><span>' + esc(lunarLabel(t.lunar)) + '</span>' +
+            (t.phase ? '<span class="tide-phase">' + esc(t.phase) + '</span>' : '') + '</div>' +
+          '<div class="tide-meter">' + bars + '</div>' +
+          '<p class="tide-tip">' + esc(t.tip) + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="tide-links">' +
+        '<a href="https://www.badatime.com/" target="_blank" rel="noopener">바다타임에서 만조·간조 시각 보기 ↗</a>' +
+        '<span>서해 7물때식 · 음력 기준 자동 계산</span>' +
+      '</div>';
+  }
+  function nextSatStr(){
+    var n = new Date(); n.setHours(0, 0, 0, 0);
+    var d = new Date(n.getTime() + ((6 - n.getDay() + 7) % 7) * 86400000);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function tideQuickList(){
+    var list = [{ iso: todayStr(), label:'오늘' }];
+    var seen = {}; seen[list[0].iso] = 1;
+    var sat = nextSatStr();
+    if (!seen[sat]) { seen[sat] = 1; list.push({ iso: sat, label:'이번 주 토요일' }); }
+    var ups = trips().filter(function(t){ return t && t.date && t.status !== 'done' && String(t.date) >= todayStr(); })
+      .sort(function(a, b){ return String(a.date).localeCompare(String(b.date)); });
+    var n = 0;
+    ups.forEach(function(t){
+      if (n >= 3 || seen[t.date]) return;
+      seen[t.date] = 1; n++;
+      var d = new Date(t.date + 'T12:00:00');
+      if (isNaN(d.getTime())) return;
+      list.push({ iso: t.date, label: (d.getMonth() + 1) + '/' + d.getDate() + ' (' + WD[d.getDay()] + ')' });
+    });
+    list.forEach(function(x){ var tt = tideOf(x.iso); if (tt) x.name = tt.name; });
+    return list;
+  }
+  function renderTideWidget(){
+    var inp = $('tideDate');
+    if (!inp) return;
+    if (!ui.tideDate) ui.tideDate = todayStr();
+    if (!inp.value) inp.value = ui.tideDate;
+    var iso = inp.value || ui.tideDate;
+    ui.tideDate = iso;
+    var q = $('tideQuick');
+    if (q) {
+      q.innerHTML = tideQuickList().map(function(x){
+        return '<button type="button" class="tide-q' + (x.iso === iso ? ' on' : '') + '" data-act="tideQuick" data-v="' + esc(x.iso) + '">' +
+          esc(x.label) + (x.name ? '<em>' + esc(x.name) + '</em>' : '') + '</button>';
+      }).join('');
+    }
+    var out = $('tideOut');
+    if (out) out.innerHTML = tideCardHtml(iso);
+  }
+  function renderTideInline(id, iso){
+    var el = $(id);
+    if (el) el.innerHTML = tideInlineHtml(iso);
+  }
+
+  /* ============================ 출조계획 ============================ */
+  function renderTrips(){
+    var list = trips().slice().sort(function(a,b){ return String(a.date||'').localeCompare(String(b.date||'')); });
+    var today = new Date(); today.setHours(0,0,0,0);
+    var up = [], past = [];
+    list.forEach(function(t){
+      var d = new Date(t.date || '');
+      if (isNaN(d.getTime()) || d >= today) up.push(t); else past.push(t);
+    });
+    past.reverse();
+    var booked = list.filter(function(t){ return t.status === 'booked'; }).length;
+    var planned = list.filter(function(t){ return t.status === 'planned'; }).length;
+    var done = list.filter(function(t){ return t.status === 'done'; }).length;
+    var catchSum = list.reduce(function(s,t){ return s + (parseInt(t.catchCount,10) || 0); }, 0);
+    $('tripStatPlanned').textContent = planned;
+    $('tripStatBooked').textContent = booked;
+    $('tripStatDone').textContent = done;
+    $('tripStatCatch').textContent = catchSum;
+    $('tripSummary').textContent = '총 ' + list.length + '건의 출조 기록';
+    var nextBooked = up.filter(function(t){ return (t.status||'') !== 'done'; })[0];
+    if (nextBooked) {
+      var dd = dday(nextBooked.date + 'T06:00');
+      $('tripNext').innerHTML = '다음 출조 · <b>' + esc(fmtDate(nextBooked.date, true)) + ' ' + esc(nextBooked.port || '') + ' ' + esc(nextBooked.boat || '') + '</b> · ' + dd.l + ' ' + tideChipHtml(nextBooked.date);
+    } else {
+      $('tripNext').textContent = '예정된 출조가 없어요. 새 계획을 추가해 보세요.';
+    }
+    $('tripUpCount').textContent = up.length + '건';
+    $('tripPastCount').textContent = past.length + '건';
+    $('tripUpList').innerHTML = up.length ? up.map(tripCard).join('') : '<div class="empty"><em>🗓️</em>다가오는 출조가 없어요.</div>';
+    $('tripPastList').innerHTML = past.length ? past.map(tripCard).join('') : '<div class="empty"><em>📖</em>지난 조행 기록이 아직 없어요.</div>';
+    renderTideWidget();
+    renderTripForm();
+    $('tripAddBtn').style.display = ui.tripForm ? 'none' : 'flex';
+  }
+  function tripCard(t){
+    var st = TSTATUS[t.status] || TSTATUS.planned;
+    var dd = t.status === 'done' ? null : dday((t.date||'') + 'T06:00');
+    return '' +
+      '<article class="trip-card ' + (t.status === 'done' ? 'done' : '') + '">' +
+        '<div class="trip-head">' +
+          '<span class="trip-date">' + esc(fmtDate(t.date, true)) + '</span>' +
+          tideChipHtml(t.date) +
+          '<span class="status-pill ' + st.c + '">' + st.l + '</span>' +
+          (dd ? '<span class="dd ' + dd.c + '" style="margin-left:auto">' + dd.l + '</span>' : '') +
+        '</div>' +
+        '<div class="trip-body"><b>' + esc(t.port || '항구 미정') + '</b> · ' + esc(t.boat || '선사 미정') + '</div>' +
+        '<div class="trip-line">' +
+          '<span>' + esc(t.species || '어종 미정') + '</span>' +
+          (t.catchCount !== '' && t.catchCount != null ? '<span>🐟 ' + esc(t.catchCount) + '마리</span>' : '') +
+        '</div>' +
+        (t.memo ? '<div class="trip-memo">' + esc(t.memo) + '</div>' : '') +
+        '<div class="trip-actions">' +
+          '<button class="btn sm ghost" data-act="tripEdit" data-id="' + esc(t.id) + '">수정</button>' +
+          '<button class="btn sm danger" data-act="tripDelete" data-id="' + esc(t.id) + '">삭제</button>' +
+        '</div>' +
+      '</article>';
+  }
+  function renderTripForm(){
+    var host = $('tripFormPanel');
+    if (!ui.tripForm) { host.innerHTML = ''; return; }
+    var editing = ui.tripForm === 'new' ? null : trips().filter(function(t){ return t.id === ui.tripForm; })[0];
+    var t = editing || { date:'', port:'', boat:'', species:'', status:'planned', catchCount:'', memo:'' };
+    if (!t.date) {
+      var now = new Date();
+      t.date = now.getFullYear() + '-' + pad(now.getMonth()+1) + '-' + pad(now.getDate());
+    }
+    var pOpts = ports().map(function(p){ return '<option value="' + esc(p) + '">'; }).join('');
+    var bOpts = boats().map(function(b){ return '<option value="' + esc(b.n) + '">'; }).join('');
+    var statusOpts = ['planned','booked','done'].map(function(k){
+      return '<option value="' + k + '"' + ((t.status||'planned') === k ? ' selected' : '') + '>' + TSTATUS[k].l + '</option>';
+    }).join('');
+    host.innerHTML = '' +
+      '<div class="form-panel">' +
+        '<div class="form-title">' + (editing ? '✏️ 출조 수정' : '＋ 새 출조 계획') + '</div>' +
+        '<div class="form-grid">' +
+          '<div class="field"><label>날짜</label><input class="inp" type="date" id="tfDate" value="' + esc(t.date) + '"></div>' +
+          '<div class="field"><label>상태</label><select id="tfStatus">' + statusOpts + '</select></div>' +
+          '<div class="field full" style="margin-top:-2px"><div class="tide-inline-wrap" id="tfTide">' + tideInlineHtml(t.date) + '</div></div>' +
+          '<div class="field"><label>항구</label><input class="inp" id="tfPort" list="tripPorts" value="' + esc(t.port) + '" placeholder="남당항"><datalist id="tripPorts">' + pOpts + '</datalist></div>' +
+          '<div class="field"><label>선사</label><input class="inp" id="tfBoat" list="tripBoats" value="' + esc(t.boat) + '" placeholder="워너비호"><datalist id="tripBoats">' + bOpts + '</datalist></div>' +
+          '<div class="field"><label>어종</label><input class="inp" id="tfSpecies" value="' + esc(t.species) + '" placeholder="먼바다 우럭 라이트지깅"></div>' +
+          '<div class="field"><label>마릿수</label><input class="inp" id="tfCatch" type="number" inputmode="numeric" min="0" value="' + esc(t.catchCount) + '" placeholder="0"></div>' +
+          '<div class="field full"><label>메모</label><textarea id="tfMemo" rows="2" placeholder="예약금·집결 시간·채비 메모">' + esc(t.memo) + '</textarea></div>' +
+        '</div>' +
+        '<div class="form-actions">' +
+          '<button class="btn solid" data-act="tripSave">' + (editing ? '저장' : '추가') + '</button>' +
+          '<button class="btn ghost" data-act="tripCancel">취소</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ============================ 채비·체크 ============================ */
+  function renderGear(){
+    $('gearCount').textContent = GEAR.length + '점';
+    $('gearList').innerHTML = GEAR.map(function(g){
+      var s = esc(g.s).replace(/금지|불리|주의/g, function(m){ return '<span class="caution">' + m + '</span>'; });
+      return '<div class="gear-card"><div class="gear-ico">' + g.ico + '</div><div class="gear-body"><b>' + esc(g.n) + '</b><span>' + s + '</span></div></div>';
+    }).join('');
+
+    $('checkList').innerHTML = CHECKS.map(function(g){
+      var done = g.items.filter(function(it){ return state.checks[it.id]; }).length;
+      var pct = Math.round(done / g.items.length * 100);
+      var items = g.items.map(function(it){
+        var on = !!state.checks[it.id];
+        return '<label class="check-item' + (on ? ' checked' : '') + '">' +
+          '<input type="checkbox" data-act="check" data-id="' + it.id + '"' + (on ? ' checked' : '') + '>' +
+          '<span class="box">✓</span>' +
+          '<span class="txt">' + esc(it.t) + (it.sub ? '<span class="sub">' + esc(it.sub) + '</span>' : '') + '</span>' +
+        '</label>';
+      }).join('');
+      return '<div class="check-group">' +
+        '<div class="check-head"><b>' + esc(g.title) + '</b><span class="prog">' + done + '/' + g.items.length + '</span></div>' +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div>' + items + '</div>';
+    }).join('');
+  }
+
+  /* ============================ 렌더/탭 ============================ */
+  function renderAll(){
+    if (ui.tab === 'open') renderOpen();
+    else if (ui.tab === 'fleet') renderFleet();
+    else if (ui.tab === 'trips') renderTrips();
+    else renderGear();
+  }
+  function setTab(name, skipScroll){
+    ui.tab = name;
+    ['open','fleet','trips','gear'].forEach(function(k){
+      var v = $('view-' + k);
+      if (v) v.classList.toggle('active', k === name);
+    });
+    document.querySelectorAll('.tab').forEach(function(b){
+      b.setAttribute('aria-selected', b.getAttribute('data-tab') === name ? 'true' : 'false');
+    });
+    renderAll();
+    try { localStorage.setItem(STORE_KEY + '-tab', name); } catch (e) {}
+    if (!skipScroll) window.scrollTo(0, 0);
+  }
+
+  /* ============================ 이벤트 ============================ */
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+
+    if (act === 'tab') { setTab(el.getAttribute('data-tab')); return; }
+
+    if (act === 'openPort') {
+      ui.openPort = el.getAttribute('data-v');
+      document.querySelectorAll('#openPortChips .chip').forEach(function(b){ b.classList.toggle('on', b === el); });
+      renderOpen(); return;
+    }
+    if (act === 'openMonth') {
+      ui.openMonth = el.getAttribute('data-v');
+      document.querySelectorAll('#openMonthChips .chip').forEach(function(b){ b.classList.toggle('on', b === el); });
+      renderOpen(); return;
+    }
+
+    if (act === 'fleetPort') {
+      ui.fleetPort = el.getAttribute('data-v');
+      renderFleet(); return;
+    }
+    if (act === 'fleetStar') {
+      ui.fleetStar = !ui.fleetStar;
+      renderFleet(); return;
+    }
+    if (act === 'fleetRecorded') {
+      ui.fleetRecorded = !ui.fleetRecorded;
+      renderFleet(); return;
+    }
+    if (act === 'fleetOpen') {
+      var card = el.closest('.fleet-card');
+      if (card) openSheet(card.getAttribute('data-id'));
+      return;
+    }
+    if (act === 'sheetClose') { closeSheet(); return; }
+    if (act === 'sheetStatus') {
+      ui.sheet.draftStatus = el.getAttribute('data-v');
+      sheetSync();
+      return;
+    }
+    if (act === 'sheetStar') {
+      ui.sheet.draftRating = parseInt(el.getAttribute('data-v'), 10) || 0;
+      sheetSync();
+      return;
+    }
+    if (act === 'sheetSave') {
+      if (!ui.sheet.id) return;
+      sheetSnapshot();
+      var idS = ui.sheet.id;
+      state.fleetNotes[idS] = {
+        status: ui.sheet.draftStatus || 'none',
+        rating: ui.sheet.draftRating || 0,
+        memo: (ui.sheet.memo || '').trim(),
+        updatedAt: Date.now()
+      };
+      ui.sheet.memoDirty = false;
+      saveLocal();
+      push('fleetNotes/' + idS, state.fleetNotes[idS]);
+      if (ui.tab === 'fleet') renderFleetList();
+      renderSheet();
+      toast('저장했어요 · ' + (fb.connected ? '실시간 동기화' : '이 기기에 저장'));
+      return;
+    }
+    if (act === 'histAdd') {
+      var bAdd = boatById(ui.sheet.id);
+      if (!bAdd) return;
+      sheetSnapshot();
+      ui.sheet.histForm = 'new';
+      ui.sheet.histDate = todayStr();
+      ui.sheet.histSp = defaultSpecies(bAdd);
+      ui.sheet.histCatch = '';
+      ui.sheet.histMemo = '';
+      renderSheet();
+      scrollSheetToForm();
+      return;
+    }
+    if (act === 'histEdit') {
+      var tidE = el.getAttribute('data-id');
+      var tripE = trips().filter(function(t){ return t.id === tidE; })[0];
+      if (!tripE) return;
+      sheetSnapshot();
+      ui.sheet.histForm = tidE;
+      ui.sheet.histDate = tripE.date || todayStr();
+      ui.sheet.histSp = tripE.species || '';
+      ui.sheet.histCatch = (tripE.catchCount === '' || tripE.catchCount == null) ? '' : String(tripE.catchCount);
+      ui.sheet.histMemo = tripE.memo || '';
+      renderSheet();
+      scrollSheetToForm();
+      return;
+    }
+    if (act === 'histCancel') {
+      ui.sheet.histForm = null;
+      renderSheet();
+      return;
+    }
+    if (act === 'histSave') {
+      var bSave = boatById(ui.sheet.id);
+      if (!bSave) return;
+      var dateV = ($('shHistDate').value || '').trim();
+      if (!dateV) { toast('날짜를 선택해 주세요'); return; }
+      var editingHist = ui.sheet.histForm && ui.sheet.histForm !== 'new';
+      var rec = {
+        id: editingHist ? ui.sheet.histForm : 't' + Date.now(),
+        date: dateV,
+        port: bSave.port,
+        boat: bSave.n,
+        fleetId: bSave.id,
+        species: ($('shHistSp').value || '').trim() || defaultSpecies(bSave),
+        status: 'done',
+        catchCount: ($('shHistCatch').value || '') === '' ? '' : String(parseInt($('shHistCatch').value, 10) || 0),
+        memo: ($('shHistMemo').value || '').trim()
+      };
+      var arrS = trips().slice();
+      var foundS = false;
+      for (var k = 0; k < arrS.length; k++) if (arrS[k].id === rec.id) { arrS[k] = rec; foundS = true; break; }
+      if (!foundS) arrS.push(rec);
+      state.trips = arrS;
+      ui.sheet.histForm = null;
+      ui.sheet.histDate = todayStr();
+      ui.sheet.histSp = defaultSpecies(bSave);
+      ui.sheet.histCatch = '';
+      ui.sheet.histMemo = '';
+      saveLocal();
+      push('trips', state.trips);
+      if (ui.tab === 'fleet') renderFleetList();
+      renderSheet();
+      toast(foundS ? '이력을 수정했어요' : '다녀온 이력을 저장했어요');
+      return;
+    }
+    if (act === 'histDelete') {
+      var tidD = el.getAttribute('data-id');
+      if (!confirm('이 다녀온 이력을 삭제할까요? 지난 조행에서도 같이 지워져요.')) return;
+      state.trips = trips().filter(function(t){ return t.id !== tidD; });
+      if (ui.sheet.histForm === tidD) ui.sheet.histForm = null;
+      saveLocal();
+      push('trips', state.trips);
+      if (ui.tab === 'fleet') renderFleetList();
+      renderSheet();
+      toast('이력을 삭제했어요');
+      return;
+    }
+    if (act === 'fleetDelete') {
+      var c4 = el.closest('.fleet-card');
+      var id4 = c4 ? c4.getAttribute('data-id') : (ui.sheet && ui.sheet.id);
+      if (!id4) return;
+      if (!confirm('이 선사를 도감에서 삭제할까요? 다녀온 이력은 출조계획에 그대로 남아요.')) return;
+      delete state.customFleets[id4];
+      delete state.fleetNotes[id4];
+      boatsCache = null;
+      saveLocal();
+      push('customFleets/' + id4, null);
+      push('fleetNotes/' + id4, null);
+      if (ui.sheet && ui.sheet.id === id4) closeSheet();
+      renderFleet();
+      toast('삭제했어요');
+      return;
+    }
+    if (act === 'fleetAddToggle') {
+      ui.addFleet = !ui.addFleet;
+      renderFleetAddPanel();
+      return;
+    }
+    if (act === 'fleetAddSave') {
+      var p = ($('nfPort').value || '').trim();
+      var n = ($('nfName').value || '').trim();
+      var sp = ($('nfSp').value || '').trim();
+      var star = $('nfStar').value === '1';
+      if (!p || !n) { toast('항구와 선사명을 입력해 주세요'); return; }
+      var nid = 'c' + Date.now();
+      state.customFleets[nid] = { n:n, sp:sp, port:p, star:star, updatedAt: Date.now() };
+      boatsCache = null;
+      saveLocal();
+      push('customFleets/' + nid, state.customFleets[nid]);
+      ui.addFleet = false;
+      ui.fleetPort = p;
+      renderFleet();
+      toast('선사를 추가했어요');
+      return;
+    }
+
+    if (act === 'tideQuick') {
+      var isoQ = el.getAttribute('data-v');
+      if (!isoQ) return;
+      ui.tideDate = isoQ;
+      var inQ = $('tideDate');
+      if (inQ) inQ.value = isoQ;
+      renderTideWidget();
+      return;
+    }
+    if (act === 'tripAddToggle') {
+      ui.tripForm = ui.tripForm ? null : 'new';
+      renderTrips();
+      var f = $('tfDate'); if (f && ui.tripForm) f.focus();
+      return;
+    }
+    if (act === 'tripEdit') {
+      ui.tripForm = el.getAttribute('data-id');
+      renderTrips();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (act === 'tripCancel') {
+      ui.tripForm = null;
+      renderTrips();
+      return;
+    }
+    if (act === 'tripSave') {
+      var date = $('tfDate').value;
+      if (!date) { toast('날짜를 선택해 주세요'); return; }
+      var rec = {
+        id: (ui.tripForm && ui.tripForm !== 'new') ? ui.tripForm : 't' + Date.now(),
+        date: date,
+        port: ($('tfPort').value || '').trim(),
+        boat: ($('tfBoat').value || '').trim(),
+        species: ($('tfSpecies').value || '').trim(),
+        status: $('tfStatus').value,
+        catchCount: ($('tfCatch').value || '') === '' ? '' : String(parseInt($('tfCatch').value, 10) || 0),
+        memo: ($('tfMemo').value || '').trim()
+      };
+      var arr = trips().slice();
+      var found = false;
+      for (var i = 0; i < arr.length; i++) if (arr[i].id === rec.id) { arr[i] = rec; found = true; break; }
+      if (!found) arr.push(rec);
+      var matchBoat = null;
+      boats().forEach(function(bb){
+        if (!matchBoat && bb.port === rec.port && (bb.n === rec.boat || (bb.alias && bb.alias === rec.boat))) matchBoat = bb;
+      });
+      if (matchBoat) rec.fleetId = matchBoat.id; else delete rec.fleetId;
+      state.trips = arr;
+      saveLocal();
+      push('trips', state.trips);
+      ui.tripForm = null;
+      renderTrips();
+      toast(found ? '출조를 수정했어요' : '출조를 추가했어요');
+      return;
+    }
+    if (act === 'tripDelete') {
+      var tid = el.getAttribute('data-id');
+      if (!confirm('이 출조 기록을 삭제할까요?')) return;
+      state.trips = trips().filter(function(t){ return t.id !== tid; });
+      saveLocal();
+      push('trips', state.trips);
+      if (ui.tripForm === tid) ui.tripForm = null;
+      renderTrips();
+      toast('삭제했어요');
+      return;
+    }
+
+    if (act === 'checkReset') {
+      if (!confirm('체크한 항목을 모두 지울까요?')) return;
+      state.checks = {};
+      state.checksAt = Date.now();
+      saveLocal();
+      push('checks', {});
+      push('checksAt', state.checksAt);
+      renderGear();
+      toast('체크를 모두 지웠어요');
+      return;
+    }
+  });
+
+  document.addEventListener('change', function(e){
+    var el = e.target.closest('[data-act="check"]');
+    if (el) {
+      var id = el.getAttribute('data-id');
+      if (el.checked) state.checks[id] = 1; else delete state.checks[id];
+      state.checksAt = Date.now();
+      saveLocal();
+      push('checks', state.checks);
+      push('checksAt', state.checksAt);
+      renderGear();
+      return;
+    }
+    if (e.target.id === 'fleetPortSelect') {
+      ui.fleetPort = e.target.value;
+      renderFleet();
+    }
+    if (e.target.id === 'tideDate') {
+      ui.tideDate = e.target.value || todayStr();
+      renderTideWidget();
+      return;
+    }
+    if (e.target.id === 'tfDate') { renderTideInline('tfTide', e.target.value); return; }
+    if (e.target.id === 'shHistDate') { renderTideInline('shHistTide', e.target.value); return; }
+  });
+
+  document.addEventListener('input', function(e){
+    if (e.target.id === 'fleetSearch') {
+      ui.fleetQ = e.target.value;
+      renderFleetList();
+    }
+    if (e.target.id === 'shMemo' && ui.sheet) {
+      ui.sheet.memoDirty = true;
+    }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && ui.sheet && ui.sheet.id) { closeSheet(); return; }
+    var ae = document.activeElement;
+    if (ae && (e.key === 'Enter' || e.key === ' ') && ae.getAttribute && ae.getAttribute('data-act') === 'fleetOpen') {
+      e.preventDefault();
+      var ck = ae.closest('.fleet-card');
+      if (ck) openSheet(ck.getAttribute('data-id'));
+    }
+  });
+
+  /* ============================ 시작 ============================ */
+  loadLocal();
+  if (!Array.isArray(state.trips)) state.trips = seedTrips();
+  if (!state.seededAt) state.seededAt = Date.now();
+  saveLocal();
+
+  var savedTab = null;
+  try { savedTab = localStorage.getItem(STORE_KEY + '-tab'); } catch (err) {}
+  if (savedTab && ['open','fleet','trips','gear'].indexOf(savedTab) >= 0) ui.tab = savedTab;
+
+  setTab(ui.tab, true);
+  setSync('wait', '연결 중');
+  bootFirebase();
+})();
+</script>
+</body>
+</html>
