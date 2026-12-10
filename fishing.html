@@ -412,9 +412,113 @@
   .hist-form{margin:2px 0 11px}
   .hist-form .form-title{font-size:13px;margin-bottom:9px}
 
+  .hero.slim{padding:13px 14px}
+  .hero.slim .hero-main{font-size:16px}
+
+  /* 선사도감 검색·필터 묶음 */
+  .fleet-bar{margin-bottom:2px}
+  #fleetQuickChips{margin-top:10px}
+
   @media (min-width:560px){
     .gear-grid{grid-template-columns:1fr 1fr}
     .hero-main{font-size:21px}
+  }
+
+  /* ================= 태블릿·PC 와이드 레이아웃 ================= */
+  @media (min-width:768px){
+    .wrap{max-width:960px;padding:0 24px 72px}
+
+    /* header: 브랜드 좌측, 상태·메모 우측 */
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0 12px}
+    .head-row{margin-top:0;gap:12px}
+
+    /* capsule tab bar: 중앙 정렬 · 최대 680px */
+    .tabbar{margin:0 -24px;padding:10px 24px 12px}
+    .tabbar-in{max-width:680px;margin:0 auto;justify-content:center;gap:5px}
+    .tab{flex:0 1 auto;flex-direction:row;min-width:0;padding:8px 18px;gap:7px;font-size:12.5px}
+    .tab em{font-size:16px}
+
+    .view{padding-top:18px}
+    .sec-head{margin:22px 2px 10px}
+    .sec-head h2{font-size:15.5px}
+
+    /* 히어로 요약: 텍스트 좌측 · 스탯 우측 */
+    .hero{
+      display:grid;grid-template-columns:minmax(0,1fr) auto;
+      grid-template-areas:"k stats" "main stats" "sub stats";
+      column-gap:28px;align-items:center;padding:22px 24px;margin-bottom:16px;
+    }
+    .hero-k{grid-area:k}
+    .hero-main{grid-area:main;font-size:22px;margin-top:6px}
+    .hero-sub{grid-area:sub;font-size:13px;margin-top:6px}
+    .hero-stats{grid-area:stats;margin-top:0;flex-wrap:nowrap;gap:8px;min-width:330px}
+    .hstat{padding:12px 14px;min-width:88px}
+    .hstat b{font-size:22px}
+    .hstat span{font-size:11.5px}
+    .hero.slim{padding:20px 22px}
+    .hero.slim .hero-main{font-size:19px}
+
+    /* 오픈일정 카드 그리드 */
+    #openList{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+    #openList .card{display:flex;flex-direction:column;margin-bottom:0}
+    #openList .card-foot{margin-top:auto}
+    #openList .empty{grid-column:1 / -1}
+
+    /* 선사도감: 검색·필터 바 한 줄 정돈 + 항구별 카드 그리드 */
+    .fleet-bar{display:grid;grid-template-columns:minmax(240px,1fr) auto;column-gap:14px;row-gap:10px;align-items:center;margin-bottom:2px}
+    .fleet-bar .search-wrap{grid-column:1;grid-row:1}
+    .fleet-bar .search{padding:10px 12px 10px 34px;font-size:13.5px}
+    .fleet-bar .filter-row{grid-column:2;grid-row:1;margin-bottom:0}
+    #fleetQuickChips{grid-column:1 / -1;grid-row:2;margin:0}
+    #fleetList{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;align-items:start}
+    #fleetList .region-head{grid-column:1 / -1;margin:14px 2px 2px}
+    #fleetList .fleet-card{margin-bottom:0;height:100%}
+    #fleetList .empty{grid-column:1 / -1}
+
+    /* 출조계획 · 채비/체크 2열 */
+    #tripUpList,#tripPastList{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;align-items:start}
+    #tripUpList .trip-card,#tripPastList .trip-card{margin-bottom:0;height:100%}
+    #tripUpList .empty,#tripPastList .empty{grid-column:1 / -1}
+    .gear-grid{gap:10px}
+    #checkList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+    #checkList .check-group{margin-bottom:0}
+
+    /* 넓은 폭에서 어색한 full-width 버튼은 가운데 적당한 폭으로 */
+    #tripAddBtn,#fleetAddBtn,#view-gear .btn.wide{width:auto;max-width:360px;margin:12px auto 6px;display:flex}
+
+    /* 선사 상세: 바텀시트 → 화면 중앙 모달 */
+    .sheet{display:none;align-items:center;justify-content:center;padding:24px}
+    .sheet.open{display:flex}
+    .sheet-bd{background:rgba(2,9,16,.72)}
+    .sheet-panel{
+      position:relative;left:auto;bottom:auto;transform:none;
+      width:100%;max-width:780px;height:auto;max-height:min(88vh,880px);
+      border-radius:20px;border:1px solid var(--line-2);
+      box-shadow:0 50px 110px -40px rgba(0,0,0,.98),0 0 0 1px rgba(125,211,252,.06);
+      animation:modalIn .2s cubic-bezier(.2,.9,.3,1);
+    }
+    @keyframes modalIn{from{transform:translateY(16px) scale(.985);opacity:.4}to{transform:none;opacity:1}}
+    .sheet-grab{display:none}
+    .sheet-head{padding:15px 20px 14px}
+    .sheet-title{font-size:23px}
+    .sheet-body{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:12px;align-items:start;padding:16px 18px 20px}
+    .sh-cols{display:contents}
+    .sh-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+    .sh-col > .sh-sec{margin-bottom:0;height:auto}
+    .sh-col:first-child{grid-column:1;grid-row:1}
+    .sh-col:last-child{grid-column:2;grid-row:1}
+    .sheet-body > .sh-tip{grid-column:1 / -1;padding-top:2px}
+    .sh-empty{margin-bottom:0}
+  }
+  @media (min-width:1024px){
+    .wrap{max-width:1180px}
+    #openList{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #fleetList{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #tripUpList,#tripPastList{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .hero-main{font-size:25px}
+  }
+  @media (min-width:1400px){
+    .wrap{max-width:1240px}
   }
 </style>
 </head>
@@ -475,8 +579,9 @@
 
     <!-- ================= 선사도감 ================= -->
     <section class="view" id="view-fleet">
+      <div class="fleet-bar">
       <div class="search-wrap"><input class="search" id="fleetSearch" type="search" placeholder="선사명 · 항구 · 어종 검색 (예: 워너비, 오천, 갑오징어)" autocomplete="off"></div>
-      <div class="chips" style="margin-top:10px" id="fleetQuickChips">
+      <div class="chips" id="fleetQuickChips">
         <button class="chip on" data-act="fleetPort" data-v="all">전체</button>
         <button class="chip" data-act="fleetPort" data-v="오천항">오천항</button>
         <button class="chip" data-act="fleetPort" data-v="삼길포항">삼길포항</button>
@@ -488,6 +593,7 @@
         <button class="chip on sm" data-act="fleetStar" data-v="star">⭐ 주인장 추천</button>
         <button class="chip sm" data-act="fleetRecorded" data-v="rec">내 기록 있는 배</button>
       </div>
+      </div>
       <div class="sec-head"><h2>선사 도감</h2><span class="count" id="fleetCount"></span><span class="right" id="fleetHint"></span></div>
       <div id="fleetList"></div>
       <button class="btn wide ghost" data-act="fleetAddToggle" id="fleetAddBtn" style="margin-top:12px;border-style:dashed">＋ 선사 직접 추가</button>
@@ -496,9 +602,9 @@
 
     <!-- ================= 출조계획 ================= -->
     <section class="view" id="view-trips">
-      <div class="hero" style="padding:13px 14px">
+      <div class="hero slim">
         <div class="hero-k">MY TRIPS</div>
-        <div class="hero-main" id="tripSummary" style="font-size:16px">출조 기록을 불러오는 중…</div>
+        <div class="hero-main" id="tripSummary">출조 기록을 불러오는 중…</div>
         <div class="hero-sub" id="tripNext"></div>
         <div class="hero-stats">
           <div class="hstat"><b id="tripStatPlanned">0</b><span>계획</span></div>
@@ -1330,6 +1436,8 @@
       : '<div class="sh-empty"><em style="display:block;font-style:normal;font-size:22px;margin-bottom:6px">📜</em>아직 다녀온 기록이 없어요.<br>위 <b>＋ 추가</b>로 첫 후기를 남겨 보세요.</div>';
 
     var body = '' +
+      '<div class="sh-cols">' +
+      '<div class="sh-col">' +
       '<div class="sh-sec">' +
         '<div class="sh-sec-h"><b>내 기록</b><span class="hint">상태 · 별점 · 총평</span></div>' +
         '<div class="sh-field" style="margin-top:0"><label>상태</label><div class="seg">' + segs + '</div></div>' +
@@ -1340,6 +1448,8 @@
           (b.custom ? '<button type="button" class="btn danger sm" data-act="fleetDelete">선사 삭제</button>' : '') +
         '</div>' +
       '</div>' +
+      '</div>' +
+      '<div class="sh-col">' +
       (soon.length ? '<div class="sh-sec">' +
         '<div class="sh-sec-h"><b>📅 예정된 출조</b><span class="cnt">' + soon.length + '건</span></div>' +
         soonHtml +
@@ -1352,6 +1462,8 @@
         '</div>' +
         (s.histForm ? histFormHtml(b) : '') +
         listHtml +
+      '</div>' +
+      '</div>' +
       '</div>' +
       '<div class="sh-tip">이 선사에 남긴 다녀온 이력은 <b>🗓️ 출조계획</b> 탭의 지난 조행에도 함께 보여요.</div>';
 
