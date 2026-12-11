@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#04101c">
-<meta name="description" content="2027 쭈꾸미·갑오징어 예약 오픈 일정, 항구별 선사 도감, 나의 출조 계획과 조행 일지, 채비 체크리스트를 한 화면에서">
-<title>나만의 낚시 계획 · 선사 도감</title>
+<meta name="description" content="사계절 선상낚시(겨울 우럭·침선 라이트지깅, 쭈꾸미·갑오징어) 예약 오픈 일정, 항구별 선사 도감, 출조 계획과 조행 일지, 남당항·보령 실제 물때(고저차·만조·간조·물돌이), 채비 체크리스트를 한 화면에서">
+<title>나만의 낚시 계획 · 선사 도감 · 실제 물때</title>
 <style>
   :root{
     --bg:#04101c;
@@ -387,6 +387,52 @@
   .tide-inline.lv4{border-color:rgba(251,191,36,.34);color:#ffd77a}
   .tide-inline.lv5{border-color:rgba(239,68,68,.4);color:#ffb8a8}
 
+
+  /* ---------- 물때: 실제 조석 · 역/잠금/백업 ---------- */
+  .tide-stations{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 9px}
+  .tide-st{
+    font:inherit;font-size:11px;font-weight:800;padding:5px 9px;border-radius:9px;cursor:pointer;
+    border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);white-space:nowrap;
+  }
+  .tide-st.on{background:linear-gradient(145deg,#0e7490,#0d9488);border-color:transparent;color:#f2fffe}
+  .tide-tides{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:7px;font-size:11px;font-variant-numeric:tabular-nums}
+  .tide-tides .tt{display:flex;align-items:baseline;gap:5px;padding:3px 7px;border-radius:8px;background:rgba(255,255,255,.045)}
+  .tide-tides .tt span{color:var(--muted)}
+  .tide-tides .tt b{font-weight:900;font-size:12px}
+  .tide-tides .tt em{font-style:normal;font-size:9.5px;color:var(--muted-2)}
+  .tide-tides .tt.hi b{color:#ffd7a1}
+  .tide-tides .tt.lo b{color:#9fdcff}
+  .tide-range{font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;background:rgba(45,212,191,.16);color:#8ef4e3;border:1px solid rgba(45,212,191,.32)}
+  .tide-range.over{background:rgba(239,68,68,.16);color:#ffb8a8;border-color:rgba(239,68,68,.36)}
+  .tide-range.est{background:rgba(251,191,36,.13);color:#ffd77a;border-color:rgba(251,191,36,.32)}
+  .tide-chip b{font-weight:900}
+  .tide-chip.over{color:#ffb8a8;background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.36)}
+  .manage-card{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:11px 13px;margin-bottom:14px}
+  .manage-row{display:flex;align-items:center;gap:8px;padding:7px 0}
+  .manage-row + .manage-row{border-top:1px dashed rgba(125,211,252,.12)}
+  .manage-row > div{flex:1;min-width:0;display:flex;flex-direction:column}
+  .manage-row b{font-size:12.5px}
+  .manage-row span{font-size:10.5px;color:var(--muted);line-height:1.4}
+  .manage-note{margin:7px 0 0;font-size:10.5px;line-height:1.55;color:var(--muted-2)}
+  .lock-chip{cursor:pointer;font-family:inherit}
+  .ch-warn{margin:0 0 8px;font-size:10.5px;line-height:1.5;color:#ffd7a1;background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.24);border-radius:9px;padding:6px 8px}
+  .modal{position:fixed;inset:0;z-index:90;display:none}
+  .modal.open{display:grid;place-items:center;padding:20px}
+  .modal-bd{position:absolute;inset:0;background:rgba(2,8,18,.74);backdrop-filter:blur(3px)}
+  .modal-panel{position:relative;width:100%;max-width:340px;border-radius:18px;border:1px solid var(--line-2);
+    background:linear-gradient(160deg,#082033,#061523);padding:18px;box-shadow:var(--shadow)}
+  .modal-panel h2{margin:0 0 6px;font-size:16px;letter-spacing:-.02em}
+  .modal-panel > p{margin:0 0 10px;font-size:12px;color:var(--muted)}
+  .pin-inputs{display:flex;gap:8px;margin:4px 0 6px}
+  .pin-inp{flex:1;min-width:0;padding:11px 12px;border-radius:11px;border:1px solid var(--line-2);
+    background:rgba(255,255,255,.05);color:var(--text);font-size:19px;letter-spacing:.42em;text-align:center;
+    font-variant-numeric:tabular-nums;font-family:inherit}
+  .pin-err{margin:2px 0 8px;font-size:11.5px;color:#ffb3bf;min-height:15px}
+  .modal-panel .manage-note{margin-top:12px}
+
+  @media (max-width:400px){
+    .tab{min-width:0;padding:7px 6px;font-size:10.5px}
+  }
   /* ---------- tips ---------- */
   .tip-card{
     border-radius:16px;border:1px solid var(--line);padding:12px 13px;margin-bottom:9px;
@@ -635,12 +681,13 @@
       <div class="logo" aria-hidden="true">🎣</div>
       <div style="min-width:0">
         <h1>나만의 낚시 계획 · 선사 도감</h1>
-        <p>2027 쭈꾸미·갑오징어 오픈일정 · 항구별 선사 · 출조 일지</p>
+        <p>우럭·두족류 오픈일정 · 선사 도감 · 출조 일지 · 실제 물때</p>
       </div>
     </div>
     <div class="head-row">
       <span class="sync" id="syncChip" title="기록은 Firebase rooms/kgh-fishing-log-2026/state 에 저장돼요"><i></i><span id="syncText">연결 중</span></span>
-      <div class="head-note">오천 · 삼길포 · 회변 · 대천<br>내 관심 항구 기준</div>
+      <button type="button" class="sync lock-chip" id="lockChip" data-act="lockOpen" title="편집 잠금(PIN)"><i></i><span id="lockText">잠금 없음</span></button>
+      <div class="head-note">남당 · 오천 · 삼길포 · 회변 · 대천<br>내 관심 항구 기준</div>
     </div>
   </header>
 
@@ -670,7 +717,7 @@
 
       <div class="chips" id="openPortChips">
         <button class="chip on" data-act="openPort" data-v="all">전체</button>
-        <button class="chip" data-act="openPort" data-v="mine">내 관심 항구만 (오천·삼길포·회변·대천)</button>
+        <button class="chip" data-act="openPort" data-v="mine">내 관심 항구만 (남당·오천·삼길포·회변·대천)</button>
       </div>
       <div class="chips" id="openMonthChips">
         <button class="chip on" data-act="openMonth" data-v="all">전체</button>
@@ -680,16 +727,17 @@
         <button class="chip" data-act="openMonth" data-v="3">3월</button>
       </div>
 
-      <div class="sec-head"><h2>2027 쭈꾸미·갑오징어 예약 오픈</h2><span class="count" id="openCount"></span></div>
+      <div class="sec-head"><h2>2027 선상낚시 예약 오픈 (우럭·쭈꾸미·갑오징어)</h2><span class="count" id="openCount"></span></div>
       <div id="openList"></div>
     </section>
 
     <!-- ================= 선사도감 ================= -->
     <section class="view" id="view-fleet">
       <div class="fleet-bar">
-      <div class="search-wrap"><input class="search" id="fleetSearch" type="search" placeholder="선사명 · 항구 · 어종 검색 (예: 워너비, 오천, 갑오징어)" autocomplete="off"></div>
+      <div class="search-wrap"><input class="search" id="fleetSearch" type="search" placeholder="선사명 · 항구 · 어종 검색 (예: 워너비, 남당, 우럭)" autocomplete="off"></div>
       <div class="chips" id="fleetQuickChips">
         <button class="chip on" data-act="fleetPort" data-v="all">전체</button>
+        <button class="chip" data-act="fleetPort" data-v="남당항">남당항</button>
         <button class="chip" data-act="fleetPort" data-v="오천항">오천항</button>
         <button class="chip" data-act="fleetPort" data-v="삼길포항">삼길포항</button>
         <button class="chip" data-act="fleetPort" data-v="회변항">회변항</button>
@@ -724,9 +772,10 @@
       <div class="tide-widget" id="tideWidget">
         <div class="tide-w-head">
           <b>🌊 물때 · 물빠르기</b>
-          <span class="hint">날짜만 고르면 음력·물때·채비 팁까지 바로</span>
+          <span class="hint">항구를 고르고 날짜를 찍으면 실제 고저차·만조·간조까지</span>
         </div>
         <div class="tide-ctl">
+          <div class="tide-stations" id="tideStations"></div>
           <div class="tide-pick"><input class="inp" type="date" id="tideDate" aria-label="물때를 볼 날짜"></div>
           <div class="tide-quick" id="tideQuick"></div>
         </div>
@@ -738,6 +787,34 @@
       <div id="tripUpList"></div>
       <div class="sec-head"><h2>지난 조행</h2><span class="count" id="tripPastCount"></span></div>
       <div id="tripPastList"></div>
+
+      <div class="sec-head"><h2>💾 백업 · 복원</h2><span class="right" id="backupAt"></span></div>
+      <div class="manage-card">
+        <div class="manage-row">
+          <div><b>JSON 백업 내보내기</b><span>출조계획 · 팁 · 선사 메모 전체를 파일로 저장</span></div>
+          <button type="button" class="btn solid sm" data-act="backupExport">내보내기</button>
+        </div>
+        <div class="manage-row">
+          <div><b>백업 불러오기</b><span>내보낸 JSON 파일로 복원 (현재 기록은 자동 보관)</span></div>
+          <button type="button" class="btn ghost sm" data-act="backupImport">불러오기</button>
+          <input type="file" id="backupFile" accept="application/json,.json" style="display:none">
+        </div>
+        <p class="manage-note">파일 이름은 <b>kgh-fishing-backup-YYYY-MM-DD.json</b> · 복원 전 기록은 이 기기에 한 번 더 보관해요.</p>
+      </div>
+
+      <div class="sec-head"><h2>🔐 편집 잠금</h2><span class="right" id="lockState">잠금 없음</span></div>
+      <div class="manage-card">
+        <div class="manage-row">
+          <div><b>4자리 PIN 잠금</b><span id="lockDesc">잠금이 없어요 — 링크를 아는 사람은 누구나 기록을 고칠 수 있어요.</span></div>
+          <button type="button" class="btn ghost sm" data-act="lockOpen" id="lockBtn">PIN 설정</button>
+        </div>
+        <div class="manage-row" id="lockExtra" style="display:none">
+          <div><b>PIN 관리</b><span>잠금 상태에서 PIN을 바꾸거나 잠금을 끌 수 있어요</span></div>
+          <button type="button" class="btn ghost sm" data-act="lockChange">PIN 변경</button>
+          <button type="button" class="btn danger sm" data-act="lockRemove">잠금 삭제</button>
+        </div>
+        <p class="manage-note">조회는 누구나 가능하고, 잠그면 <b>출조 · 팁 · 선사 메모의 추가·수정·삭제와 백업 복원</b>에 PIN이 필요해요. 이 잠금은 화면에서의 실수·임의 수정을 막는 장치이고, 링크를 아는 사람이 서버로 직접 쓰는 것은 Firebase 콘솔의 보안 규칙에서만 막을 수 있어요.</p>
+      </div>
     </section>
 
     <!-- ================= 채비·체크 ================= -->
@@ -745,6 +822,7 @@
       <div class="sec-head"><h2>🎣 내 장비</h2><span class="count" id="gearCount"></span></div>
       <div class="gear-grid" id="gearList"></div>
       <div class="sec-head"><h2>🎒 시즌 체크리스트</h2><span class="right">체크는 자동 저장</span></div>
+      <div class="chips" id="gearSeasonChips"></div>
       <div id="checkList"></div>
       <button class="btn ghost wide" data-act="checkReset" style="margin-top:4px">체크 모두 지우기</button>
     </section>
@@ -766,6 +844,7 @@
 
   <footer>
     예약 링크는 확인된 주소만 연결했어요 · 기록은 <b>rooms/kgh-fishing-log-2026</b>에 실시간 저장<br>
+    물때는 국립해양조사원 조석예보(2026-12~2027-03 내장) 기준, 그 밖의 날짜는 음력 추정치예요.<br>
     오픈 일시는 선사 사정으로 바뀔 수 있으니 예약 전 공지를 한 번 더 확인하세요.
   </footer>
 </div>
@@ -784,6 +863,20 @@
       </div>
     </div>
     <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+<div class="modal" id="pinModal" aria-hidden="true">
+  <div class="modal-bd" data-act="pinClose"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <h2 id="pinTitle">PIN 잠금</h2>
+    <p id="pinMsg"></p>
+    <div class="pin-inputs" id="pinFields"></div>
+    <p class="pin-err" id="pinErr"></p>
+    <div class="form-actions">
+      <button type="button" class="btn solid" data-act="pinSubmit" id="pinSubmitBtn">확인</button>
+      <button type="button" class="btn ghost" data-act="pinClose">취소</button>
+    </div>
+    <p class="manage-note">4자리 숫자 · PIN은 해시로만 저장되고 원래 숫자는 어디에도 남지 않아요.</p>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -808,9 +901,9 @@
 
   /* ============================ 기본 데이터 ============================ */
   var WD = ['일','월','화','수','목','금','토'];
-  var INTEREST = ['오천항','삼길포항','회변항','대천항'];
+  var INTEREST = ['남당항','오천항','삼길포항','회변항','대천항'];
   var STATUS = {
-    none:    { l:'미정',     c:'s-none' },
+    none:    { l:'미평가',   c:'s-none' },
     wish:    { l:'가고싶음', c:'s-wish' },
     booked:  { l:'예약완료', c:'s-booked' },
     visited: { l:'승선완료', c:'s-visited' }
@@ -836,13 +929,13 @@
     { dt:'2027-01-04T19:00', port:'삼길포항', boat:'천마호', plat:'선상24', url:'https://metafishingclub.sunsang24.com' },
     { dt:'2027-01-04T19:00', port:'방포항', boat:'헬로우피싱' },
     { dt:'2027-01-05T20:00', port:'오천항', boat:'금땡이호', plat:'더피싱', url:'http://xn--jj0bj3lvmq92n.kr' },
-    { dt:'2027-01-10T12:00', port:'구매항', boat:'아라온피싱호', note:'※ 대상 시즌 재확인 필요' },
+    { dt:'2027-01-10T12:00', port:'구매항', boat:'아라온피싱호' },
     { dt:'2027-01-31T21:00', port:'구매항', boat:'악바리호' },
     { dt:'2027-02-01T09:00', port:'남당항', boat:'거북선호' },
     { dt:'2027-02-01T10:00', port:'홍원항', boat:'뉴해양호' },
     { dt:'2027-02-01T10:00', port:'장고항', boat:'해안선호', note:'※ 오픈 예정' },
     { dt:'2027-02-01T21:00', port:'영목항', boat:'맥가이버호' },
-    { dt:'2027-02-01T00:00', port:'마량항', boat:'파워피싱호', time:'미정' },
+    { dt:'2027-02-01T00:00', port:'마량항', boat:'파워피싱호' },
     { dt:'2027-02-05T17:00', port:'영종도', boat:'뉴바다로호' },
     { dt:'2027-03-01T09:00', port:'오천항', boat:'해모수호', plat:'선상24', url:'https://haemosoo.sunsang24.com' },
     { dt:'2027-03-01T09:00', port:'오천항', boat:'동문낚시', plat:'선상24', url:'https://dongmun.sunsang24.com' },
@@ -989,7 +1082,22 @@
   ];
 
   var CHECKS = [
-    { id:'c-duo', title:'🐙 두족류 (쭈꾸미·갑오징어·문어)', items:[
+    { id:'c-rock', season:'rock', title:'🐟 겨울 우럭·침선 라이트지깅 (워너비호)',
+      warn:'워너비호 금지 채비 — 연질로드·문어대·타이라바로드, 완성 기성채비·빙빙채비·편대채비. 적발되면 추후 예약이 막혀요.',
+      items:[
+      { id:'r1', t:'경질 다운샷로드 + 소형 베이트릴/전동릴 (바낙스 Z 100B)' },
+      { id:'r10', t:'소형 전동릴 배터리 완충 + 예비 배터리' },
+      { id:'r2', t:'합사 2.5~3호 120~150m — 22명이 같이 내리는 어초에서 엉킴·밑걸림 대비' },
+      { id:'r3', t:'백경 어초침선 2단 채비 + 반짝이 바늘 24호' },
+      { id:'r4', t:'다운샷 봉돌 50호 여유분' },
+      { id:'r5', t:'미끼 — 작은 주꾸미 · 염색 오징어(빨간 염색)' },
+      { id:'r6', t:'피빼기 칼 · 집게 · 얼음' },
+      { id:'r8', t:'2.5호 합사 120~150m 들어가는지 확인 (부족하면 2.0호 8합사)' },
+      { id:'r7', t:'금지 채비 재확인 — 연질로드·문어대·타이라바로드, 기성·빙빙·편대채비', sub:'워너비호는 적발 시 추후 예약 불가' },
+      { id:'r9', t:'새벽 출발 준비 — 2시 기상 · 선사 연락처 저장' },
+      { id:'r11', t:'겨울 먼바다 방한 — 구명조끼 · 방한 장갑 · 핫팩' }
+    ]},
+    { id:'c-duo', season:'duo', title:'🐙 두족류 (쭈꾸미·갑오징어·문어)', items:[
       { id:'d1', t:'두족류 로드·릴 준비 (문어대 + 수동릴 예비)' },
       { id:'d2', t:'합사 3호 100~150m 이상 감김 확인' },
       { id:'d3', t:'쭈꾸미·갑오징어 채비 여유분 5세트 이상' },
@@ -997,23 +1105,12 @@
       { id:'d5', t:'집게 · 피빼기 칼 · 장갑 · 아이스박스' },
       { id:'d6', t:'우비 · 방수 장갑 · 멀미약' },
       { id:'d7', t:'예약 선사 공지 확인 (출항 시각·집결지·금지 장비)', sub:'선사마다 금지 채비·로드 규정이 달라요' }
-    ]},
-    { id:'c-rock', title:'🐟 우럭 (먼바다 라이트지깅)', items:[
-      { id:'r1', t:'다운샷 경질 로드 + 소형 베이트릴/전동릴 (바낙스 Z 100B)' },
-      { id:'r2', t:'합사 3호 100~150m — 22명이 같이 내리는 어초에서 엉킴·밑걸림 대비' },
-      { id:'r3', t:'백경 어초침선 2단 채비 + 반짝이 바늘 24호' },
-      { id:'r4', t:'다운샷 봉돌 50호 여유분' },
-      { id:'r5', t:'미끼 — 작은 주꾸미 · 염색 오징어' },
-      { id:'r6', t:'피빼기 칼 · 집게 · 얼음' },
-      { id:'r7', t:'금지 장비 확인 — 연질로드·문어대·타이라바로드, 완성 기성채비·빙빙·편대채비', sub:'적발되면 추후 예약이 막힐 수 있어요' },
-      { id:'r8', t:'2.5호 합사 120~150m 들어가는지 확인 (부족하면 2.0호 8합사)' },
-      { id:'r9', t:'새벽 출발 준비 — 2시 기상 · 선사 연락처 저장' }
     ]}
   ];
 
   /* ============================ 상태 ============================ */
   var state = { fleetNotes:{}, trips:null, customFleets:{}, checks:{}, tips:[], tipsAt:0, seededAt:0, checksAt:0 };
-  var ui = { tab:'open', tipCat:'all', tipForm:null, openPort:'all', openMonth:'all', fleetPort:'all', fleetQ:'', fleetStar:false, fleetRecorded:false, tripForm:null, addFleet:false, tideDate:'',
+  var ui = { tab:'open', tipCat:'all', tipForm:null, openPort:'all', openMonth:'all', fleetPort:'all', fleetQ:'', fleetStar:false, fleetRecorded:false, tripForm:null, addFleet:false, tideDate:'', tideStation:'namdang', gearSeason:'all',
     sheet:{ id:null, draftStatus:'none', draftRating:0, memo:'', memoDirty:false, histForm:null, histDate:'', histSp:'', histCatch:'', histMemo:'' } };
   var boatsCache = null;
 
@@ -1065,7 +1162,7 @@
   }
   function dday(dtStr){
     var t = new Date(dtStr), now = new Date();
-    if (isNaN(t.getTime())) return { l:'미정', c:'past', d:9999 };
+    if (isNaN(t.getTime())) return { l:'날짜 없음', c:'past', d:9999 };
     var d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var t0 = new Date(t.getFullYear(), t.getMonth(), t.getDate());
     var d = Math.round((t0 - d0) / 86400000);
@@ -1130,7 +1227,7 @@
     return map[b && b.sp] || (b && b.sp) || '';
   }
   function spLabel(sp){
-    if (!sp) return '어종 미확인';
+    if (!sp) return '';
     var map = { '쭈':'쭈꾸미', '갑':'갑오징어', '갑/쭈':'갑오징어·쭈꾸미', '쭈/갑':'쭈꾸미·갑오징어',
                 '문어/갑':'문어·갑오징어', '문어/외수질':'문어·외수질' };
     return map[sp] || sp;
@@ -1150,7 +1247,7 @@
       localStorage.setItem(STORE_KEY, JSON.stringify({
         fleetNotes: state.fleetNotes, trips: state.trips, customFleets: state.customFleets,
         checks: state.checks, tips: state.tips, tipsAt: state.tipsAt,
-        seededAt: state.seededAt, checksAt: state.checksAt
+        seededAt: state.seededAt, checksAt: state.checksAt, lock: LOCK
       }));
     } catch (e) {}
   }
@@ -1168,6 +1265,7 @@
         if (o.tipsAt) state.tipsAt = o.tipsAt;
         if (o.seededAt) state.seededAt = o.seededAt;
         if (o.checksAt) state.checksAt = o.checksAt;
+        if (o.lock && typeof o.lock === 'object') LOCK = o.lock;
       }
     } catch (e) {}
   }
@@ -1244,6 +1342,13 @@
       changed = true;
     }
 
+    var rl = remote.lock;
+    if (rl && typeof rl === 'object' && (rl.at || 0) >= (LOCK.at || 0)) {
+      LOCK = { on: !!rl.on, salt: rl.salt || '', hash: rl.hash || '', at: rl.at || 0 };
+      if (!lockActive()) gate.open = false;
+      renderLock();
+    }
+
     if (remote.checks && typeof remote.checks === 'object' && (remote.checksAt || 0) > (state.checksAt || 0)) {
       if (JSON.stringify(remote.checks) !== JSON.stringify(state.checks)) {
         state.checks = remote.checks; state.checksAt = remote.checksAt; changed = true;
@@ -1289,6 +1394,14 @@
   }
 
   /* ============================ 오픈일정 ============================ */
+  function openTimeStr(x){
+    if (!x) return '';
+    if (x.time) return x.time;
+    var d = new Date(x.dt);
+    if (isNaN(d.getTime())) return '';
+    if (d.getHours() === 0 && d.getMinutes() === 0) return '';
+    return fmtTime(x.dt);
+  }
   function openFiltered(){
     var list = OPEN.slice().sort(function(a,b){ return new Date(a.dt) - new Date(b.dt); });
     return list.filter(function(x){
@@ -1312,9 +1425,9 @@
     if (next) {
       var d = dday(next.dt);
       $('openNextK').textContent = 'NEXT OPEN · ' + d.l;
-      $('openNextMain').innerHTML = fmtDate(next.dt, true) + ' ' + (next.time || fmtTime(next.dt)) +
+      $('openNextMain').innerHTML = fmtDate(next.dt, true) + (openTimeStr(next) ? ' ' + openTimeStr(next) : '') +
         ' · <b>' + esc(next.boat) + '</b>';
-      $('openNextSub').textContent = next.port + ' · ' + (next.plat ? next.plat + ' 예약' : '예약처 링크 확인 필요');
+      $('openNextSub').textContent = next.port + (next.plat ? ' · ' + next.plat + ' 예약' : '');
     } else {
       $('openNextK').textContent = 'NEXT OPEN';
       $('openNextMain').textContent = '예정된 오픈 일정이 없어요';
@@ -1333,7 +1446,7 @@
   function openCard(x){
     var d = dday(x.dt);
     var isMine = INTEREST.indexOf(x.port) >= 0;
-    var when = fmtDate(x.dt, true) + ' ' + (x.time || fmtTime(x.dt));
+    var when = fmtDate(x.dt, true) + (openTimeStr(x) ? ' ' + openTimeStr(x) : '');
     if (x.midnight) when += ' (' + x.midnight + ')';
     var tags = '';
     tags += '<span class="tag port">' + esc(x.port) + '</span>';
@@ -1343,8 +1456,6 @@
     if (x.url) {
       foot = '<a class="btn solid sm" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">예약 페이지 ↗</a>' +
              '<span class="muted-note">' + esc(x.plat || '') + '에서 오픈</span>';
-    } else {
-      foot = '<span class="muted-note">예약처 링크 확인 필요</span>';
     }
     return '' +
       '<article class="card ' + d.c + '">' +
@@ -1357,7 +1468,7 @@
           '<span class="dd ' + d.c + '">' + d.l + '</span>' +
         '</div>' +
         (x.note ? '<div class="note">' + esc(x.note) + '</div>' : '') +
-        '<div class="card-foot">' + foot + '</div>' +
+        (foot ? '<div class="card-foot">' + foot + '</div>' : '') +
       '</article>';
   }
 
@@ -1457,7 +1568,7 @@
     var recorded = (nt.status && nt.status !== 'none') || nt.rating || nt.memo || all.length;
     var tags = '<span class="tag port">' + esc(b.port) + '</span>';
     if (b.loc) tags += '<span class="tag">' + esc(b.loc) + '</span>';
-    tags += '<span class="tag">' + esc(spLabel(b.sp)) + '</span>';
+    if (spLabel(b.sp)) tags += '<span class="tag">' + esc(spLabel(b.sp)) + '</span>';
     if (b.star) tags += '<span class="tag warn">⭐ 주인장 추천</span>';
     if (hist.length) tags += '<span class="tag done">🚢 승선 ' + hist.length + '회</span>';
     if (all.length) tags += '<span class="tag">최근 ' + esc(fmtDateY(all[0].date)) + '</span>';
@@ -1469,11 +1580,11 @@
         '<div class="fleet-top" data-act="fleetOpen" role="button" tabindex="0" aria-label="' + esc(b.n) + ' 상세 보기">' +
           '<div class="fleet-main">' +
             '<div class="fleet-name">' + esc(b.n) + (b.star ? '<span class="rc">⭐</span>' : '') + '</div>' +
-            '<div class="fleet-meta">' + esc(b.port) + ' · ' + esc(spLabel(b.sp)) + (b.alias ? ' · ' + esc(b.alias) : '') + '</div>' +
+            '<div class="fleet-meta">' + esc(b.port) + (spLabel(b.sp) ? ' · ' + esc(spLabel(b.sp)) : '') + (b.alias ? ' · ' + esc(b.alias) : '') + '</div>' +
             '<div class="meta">' + tags + '</div>' +
           '</div>' +
           '<div class="fleet-side">' +
-            '<span class="status-pill ' + st.c + '">' + st.l + '</span>' +
+            (nt.status && nt.status !== 'none' ? '<span class="status-pill ' + st.c + '">' + st.l + '</span>' : '') +
             '<span class="stars-view">' + starView(nt.rating) + '</span>' +
           '</div>' +
         '</div>' +
@@ -1525,12 +1636,12 @@
                  histForm:null, histDate:'', histSp:'', histCatch:'', histMemo:'' };
   }
 
-  function histCard(t){
+  function histCard(t, b){
     var catchTxt = (t.catchCount !== '' && t.catchCount != null) ? String(t.catchCount) : '';
     return '<article class="hcard">' +
       '<div class="hcard-h">' +
         '<span class="hcard-d">' + esc(fmtDateY(t.date, true)) + '</span>' +
-        tideChipHtml(t.date) +
+        tideChipHtml(t.date, b ? b.port : '') +
         (t.species ? '<span class="hcard-sp">' + esc(t.species) + '</span>' : '') +
         (catchTxt ? '<span class="hcard-catch">🐟 ' + esc(catchTxt) + '마리</span>' : '') +
       '</div>' +
@@ -1555,7 +1666,7 @@
         '<div class="form-grid">' +
           '<div class="field"><label>날짜</label><input class="inp" type="date" id="shHistDate" value="' + esc(dateV) + '"></div>' +
           '<div class="field"><label>마릿수 (선택)</label><input class="inp" id="shHistCatch" type="number" inputmode="numeric" min="0" value="' + esc(catchV) + '" placeholder="0"></div>' +
-          '<div class="field full" style="margin-top:-2px"><div class="tide-inline-wrap" id="shHistTide">' + tideInlineHtml(dateV) + '</div></div>' +
+          '<div class="field full" style="margin-top:-2px"><div class="tide-inline-wrap" id="shHistTide">' + tideInlineHtml(dateV, b.port) + '</div></div>' +
           '<div class="field full"><label>어종</label><input class="inp" id="shHistSp" list="shSpList" value="' + esc(spV) + '" placeholder="예: 갑오징어"><datalist id="shSpList">' + opts + '</datalist></div>' +
           '<div class="field full"><label>후기</label><textarea id="shHistMemo" rows="4" placeholder="조황·날씨·선장님 스타일·채비·다시 탈 의향까지 편하게">' + esc(memoV) + '</textarea></div>' +
         '</div>' +
@@ -1577,7 +1688,7 @@
 
     $('sheetTitle').textContent = b.n;
     var sub = '<span class="tag port">' + esc(b.port) + '</span>' +
-              '<span class="tag">' + esc(spLabel(b.sp)) + '</span>';
+              (spLabel(b.sp) ? '<span class="tag">' + esc(spLabel(b.sp)) + '</span>' : '');
     if (b.loc) sub += '<span class="tag">' + esc(b.loc) + '</span>';
     if (b.alias) sub += '<span class="tag">' + esc(b.alias) + '</span>';
     if (b.star) sub += '<span class="tag warn">⭐ 주인장 추천</span>';
@@ -1602,14 +1713,14 @@
           return '<div class="sh-soon-row">' +
             '<span class="status-pill ' + st.c + '">' + st.l + '</span>' +
             '<b>' + esc(fmtDateY(t.date, true)) + '</b>' +
-            tideChipHtml(t.date) +
-            '<span>' + esc(t.species || '어종 미정') + '</span>' +
+            tideChipHtml(t.date, b.port) +
+            (t.species ? '<span>' + esc(t.species) + '</span>' : '') +
           '</div>';
         }).join('') + '</div>';
     }
 
     var listHtml = hist.length
-      ? hist.map(histCard).join('')
+      ? hist.map(function(t){ return histCard(t, b); }).join('')
       : '<div class="sh-empty"><em style="display:block;font-style:normal;font-size:22px;margin-bottom:6px">📜</em>아직 다녀온 기록이 없어요.<br>위 <b>＋ 추가</b>로 첫 후기를 남겨 보세요.</div>';
 
     var body = '' +
@@ -1690,13 +1801,11 @@
       '</div>';
   }
 
-  /* ============================ 물때 · 물빠르기 ============================ */
-  /* 음력은 브라우저 Intl 중국력으로 구하고, 물때는 서해 7물때식 표준표로 바꿉니다.
-     음1·16=7물, 2·17=8물, 3·18=9물, 4·19=10물, 5·20=11물, 6·21=12물, 7·22=13물,
-     8·23=조금, 9·24=무시, 10·25=1물 … 15·30=6물.
-     바다타임(국립해양조사원 표기, 인천) 대조: 2026-12-10(음11.2)=8물, 2026-12-19(음11.11)=2물,
-     2026-12-31(음11.23)=조금, 2027-01-01(음11.24)=무시, 2027-01-16(음12.9)=무시,
-     2027-01-30(음12.23)=조금, 2027-02-13(음1.7)=13물, 2027-02-27(음1.21)=12물 — 8/8 일치. */
+  /* ============================ 물때 · 조석 ============================ */
+  /* 실제 조석값(만조·간조 시각과 조위 cm)은 국립해양조사원 조석예보를 2026-12 ~ 2027-03 기간 정적으로 내장했습니다.
+     표기값은 바다타임(badatime.com) 조석예보 기준(2026-12-11 확인)이며, 이 범위 밖 날짜는 음력 기반 추정치로 표시합니다. */
+  var TIDE_MONTHS = ['2026-12','2027-01','2027-02','2027-03'];
+var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·워너비호 출항","code":356,"ports":["남당항"],"days":{"2026-12-01":"조금|0816:561,2057:623|0257:186,1457:168","2026-12-02":"무시|0930:545,2204:588|0358:196,1609:208","2026-12-03":"1물|1050:549,2315:569|0504:193,1729:226","2026-12-04":"2물|1207:575|0610:174,1846:220","2026-12-05":"3물|0021:568,1311:614|0709:147,1950:201","2026-12-06":"4물|0116:578,1400:652|0759:120,2041:180","2026-12-07":"5물|0202:590,1442:680|0841:100,2125:166","2026-12-08":"6물|0243:600,1519:698|0920:87,2205:157","2026-12-09":"7물|0320:606,1554:705|0955:81,2240:155","2026-12-10":"8물|0355:608,1628:705|1027:81,2314:158","2026-12-11":"9물|0430:605,1701:700|1059:84,2346:163","2026-12-12":"10물|0503:599,1733:690|1130:91","2026-12-13":"11물|0537:589,1806:675|0018:171,1202:103","2026-12-14":"12물|0610:578,1839:657|0050:180,1235:119","2026-12-15":"13물|0646:564,1915:635|0124:190,1311:142","2026-12-16":"조금|0729:551,1957:609|0202:201,1353:172","2026-12-17":"무시|0822:540,2049:583|0245:208,1444:204","2026-12-18":"1물|0927:539,2150:562|0337:209,1550:233","2026-12-19":"2물|1041:556,2258:554|0439:199,1712:247","2026-12-20":"3물|1154:594|0546:174,1838:237","2026-12-21":"4물|0005:561,1300:645|0653:138,1953:208","2026-12-22":"5물|0107:581,1357:694|0754:97,2055:175","2026-12-23":"6물|0203:603,1450:735|0851:58,2151:144","2026-12-24":"7물|0255:625,1540:762|0945:29,2243:119","2026-12-25":"8물|0345:641,1628:773|1038:9,2332:102","2026-12-26":"9물|0434:650,1716:770|1128:4","2026-12-27":"10물|0523:651,1802:753|0018:92,1216:13","2026-12-28":"11물|0612:643,1847:723|0103:91,1302:40","2026-12-29":"12물|0702:626,1931:683|0146:103,1347:83","2026-12-30":"13물|0754:602,2017:633|0229:122,1434:138","2026-12-31":"조금|0851:575,2109:583|0314:147,1527:195","2027-01-01":"무시|0957:555,2210:537|0404:171,1632:245","2027-01-02":"1물|1115:550,2323:511|0505:187,1757:271","2027-01-03":"2물|1235:567|0614:187,1920:262","2027-01-04":"3물|0038:509,1340:599|0720:171,2024:238","2027-01-05":"4물|0139:525,1429:631|0814:147,2113:210","2027-01-06":"5물|0228:549,1511:656|0900:124,2154:187","2027-01-07":"6물|0309:571,1546:672|0940:105,2230:170","2027-01-08":"7물|0346:590,1618:683|1017:90,2303:155","2027-01-09":"8물|0419:602,1649:689|1052:80,2335:144","2027-01-10":"9물|0450:611,1717:690|1124:75","2027-01-11":"10물|0520:614,1744:689|0005:136,1156:76","2027-01-12":"11물|0550:616,1813:682|0035:132,1228:84","2027-01-13":"12물|0622:615,1843:667|0105:132,1300:102","2027-01-14":"13물|0659:609,1917:645|0135:137,1335:131","2027-01-15":"조금|0742:600,1958:612|0207:146,1414:170","2027-01-16":"무시|0837:586,2049:572|0246:157,1504:216","2027-01-17":"1물|0946:574,2156:536|0336:171,1615:258","2027-01-18":"2물|1108:580,2318:518|0443:177,1753:278","2027-01-19":"3물|1233:611|0607:165,1933:255","2027-01-20":"4물|0041:530,1345:658|0729:131,2047:208","2027-01-21":"5물|0151:565,1444:706|0840:83,2146:155","2027-01-22":"6물|0250:608,1536:744|0942:38,2237:107","2027-01-23":"7물|0342:647,1623:766|1036:2,2323:70","2027-01-24":"8물|0430:673,1705:771|1124:-16","2027-01-25":"9물|0515:687,1745:759|0005:46,1209:-11","2027-01-26":"10물|0558:686,1822:730|0044:41,1249:17","2027-01-27":"11물|0641:671,1858:689|0119:52,1327:65","2027-01-28":"12물|0723:645,1935:637|0154:79,1404:125","2027-01-29":"13물|0810:608,2016:580|0226:116,1443:193","2027-01-30":"조금|0905:568,2106:521|0303:157,1533:259","2027-01-31":"무시|1017:536,2220:474|0350:199,1651:309","2027-02-01":"1물|1153:529,2357:458|0503:227,1852:315","2027-02-02":"2물|1322:556|0639:224,2015:279","2027-02-03":"3물|0121:483,1420:594|0755:193,2105:237","2027-02-04":"4물|0218:522,1501:627|0849:155,2143:200","2027-02-05":"5물|0259:561,1534:654|0931:120,2216:167","2027-02-06":"6물|0333:594,1603:673|1008:91,2246:138","2027-02-07":"7물|0404:620,1628:689|1042:70,2315:114","2027-02-08":"8물|0432:639,1653:699|1114:56,2345:94","2027-02-09":"9물|0500:654,1718:704|1145:52","2027-02-10":"10물|0528:665,1744:701|0013:83,1216:59","2027-02-11":"11물|0558:670,1812:688|0041:81,1247:79","2027-02-12":"12물|0631:668,1843:662|0107:87,1318:114","2027-02-13":"13물|0712:654,1920:624|0135:102,1353:161","2027-02-14":"조금|0801:626,2006:574|0207:124,1436:218","2027-02-15":"무시|0908:592,2112:521|0251:155,1540:276","2027-02-16":"1물|1038:569,2249:488|0358:186,1728:308","2027-02-17":"2물|1219:588|0538:194,1930:277","2027-02-18":"3물|0032:506,1340:638|0723:158,2044:209","2027-02-19":"4물|0149:561,1439:694|0840:98,2137:139","2027-02-20":"5물|0248:623,1526:736|0939:40,2222:78","2027-02-21":"6물|0336:675,1607:761|1028:0,2303:35","2027-02-22":"7물|0419:709,1644:765|1112:-17,2341:12","2027-02-23":"8물|0459:726,1719:752|1152:-7","2027-02-24":"9물|0537:724,1751:723|0015:11,1228:24","2027-02-25":"10물|0614:707,1823:683|0047:29,1302:73","2027-02-26":"11물|0652:680,1856:634|0115:59,1333:133","2027-02-27":"12물|0732:639,1932:578|0141:101,1406:197","2027-02-28":"13물|0820:591,2016:517|0208:147,1444:264","2027-03-01":"조금|0925:543,2122:461|0246:197,1545:323","2027-03-02":"무시|1102:515,2312:436|0348:246,1813:345","2027-03-03":"1물|1253:531|0544:264,1958:302","2027-03-04":"2물|0058:463,1358:570|0733:230,2044:250","2027-03-05":"3물|0159:515,1437:609|0830:181,2117:203","2027-03-06":"4물|0238:565,1508:641|0911:136,2147:158","2027-03-07":"5물|0310:609,1534:669|0947:99,2216:118","2027-03-08":"7물|0340:647,1558:690|1021:70,2246:85","2027-03-09":"8물|0408:676,1623:704|1054:52,2316:60","2027-03-10":"9물|0436:698,1648:709|1128:47,2345:48","2027-03-11":"10물|0505:714,1715:705|1200:56","2027-03-12":"11물|0535:719,1744:689|0014:47,1233:82","2027-03-13":"12물|0610:712,1817:659|0042:58,1306:122","2027-03-14":"13물|0651:689,1855:617|0110:80,1341:175","2027-03-15":"조금|0742:650,1943:563|0142:113,1424:235","2027-03-16":"무시|0850:602,2056:509|0227:156,1532:290","2027-03-17":"1물|1024:571,2243:483|0340:201,1728:310","2027-03-18":"2물|1210:587|0533:213,1922:260","2027-03-19":"3물|0029:518,1328:636|0721:170,2026:185","2027-03-20":"4물|0144:585,1422:687|0832:106,2115:113","2027-03-21":"5물|0237:653,1504:723|0925:53,2157:56","2027-03-22":"6물|0321:705,1542:740|1011:21,2236:21","2027-03-23":"7물|0401:736,1616:740|1052:14,2311:7","2027-03-24":"8물|0438:749,1648:725|1130:29,2343:12","2027-03-25":"9물|0513:745,1720:698|1204:59","2027-03-26":"10물|0548:729,1752:663|0012:33,1236:102","2027-03-27":"11물|0624:701,1825:621|0037:63,1305:152","2027-03-28":"12물|0702:663,1901:572|0102:100,1336:207","2027-03-29":"13물|0747:616,1944:520|0129:143,1412:262","2027-03-30":"조금|0845:565,2045:471|0204:192,1504:314","2027-03-31":"무시|1007:526,2221:445|0257:244,1647:344"}},{"id":"boryeong","label":"오천·보령","sub":"오천항·보령권","code":127,"ports":["오천항"],"days":{"2026-12-01":"조금|0812:551,2053:611|0253:187,1453:169","2026-12-02":"무시|0926:535,2200:577|0354:197,1605:208","2026-12-03":"1물|1046:539,2311:559|0500:194,1725:226","2026-12-04":"2물|1203:565|0606:175,1842:220","2026-12-05":"3물|0017:558,1307:602|0705:149,1946:201","2026-12-06":"4물|0112:567,1356:639|0755:123,2037:181","2026-12-07":"5물|0158:579,1438:666|0837:103,2121:167","2026-12-08":"6물|0239:589,1515:684|0916:91,2201:159","2026-12-09":"7물|0316:595,1550:691|0951:85,2236:157","2026-12-10":"8물|0351:597,1624:691|1023:85,2310:160","2026-12-11":"9물|0426:594,1657:686|1055:88,2342:165","2026-12-12":"10물|0459:588,1729:676|1126:95","2026-12-13":"11물|0533:578,1802:662|0014:172,1158:106","2026-12-14":"12물|0606:567,1835:644|0046:181,1231:122","2026-12-15":"13물|0642:554,1911:623|0120:191,1307:144","2026-12-16":"조금|0725:541,1953:598|0158:201,1349:173","2026-12-17":"무시|0818:531,2045:572|0241:208,1440:204","2026-12-18":"1물|0923:530,2146:552|0333:209,1546:232","2026-12-19":"2물|1037:546,2254:544|0435:199,1708:246","2026-12-20":"3물|1150:583|0542:175,1834:236","2026-12-21":"4물|0001:551,1256:632|0649:140,1949:208","2026-12-22":"5물|0103:570,1353:680|0750:100,2051:176","2026-12-23":"6물|0159:592,1446:720|0847:63,2147:146","2026-12-24":"7물|0251:613,1536:746|0941:34,2239:122","2026-12-25":"8물|0341:629,1624:757|1034:15,2328:105","2026-12-26":"9물|0430:637,1712:754|1124:10","2026-12-27":"10물|0519:638,1758:737|0014:96,1212:19","2026-12-28":"11물|0608:631,1843:708|0059:95,1258:45","2026-12-29":"12물|0658:614,1927:669|0142:106,1343:87","2026-12-30":"13물|0750:591,2013:621|0225:125,1430:140","2026-12-31":"조금|0847:565,2105:572|0310:149,1523:196","2027-01-01":"무시|0953:545,2206:528|0400:172,1628:244","2027-01-02":"1물|1111:540,2319:502|0501:188,1753:269","2027-01-03":"2물|1231:557|0610:188,1916:261","2027-01-04":"3물|0034:500,1336:588|0716:172,2020:237","2027-01-05":"4물|0135:516,1425:619|0810:149,2109:210","2027-01-06":"5물|0224:539,1507:643|0856:127,2150:188","2027-01-07":"6물|0305:561,1542:659|0936:108,2226:171","2027-01-08":"7물|0342:579,1614:669|1013:94,2259:157","2027-01-09":"8물|0415:591,1645:675|1048:84,2331:146","2027-01-10":"9물|0446:599,1713:676|1120:79","2027-01-11":"10물|0516:602,1740:675|0001:138,1152:80","2027-01-12":"11물|0546:604,1809:668|0031:134,1224:88","2027-01-13":"12물|0618:603,1839:654|0101:134,1256:105","2027-01-14":"13물|0655:598,1913:632|0131:139,1331:133","2027-01-15":"조금|0738:589,1954:600|0203:148,1410:171","2027-01-16":"무시|0833:575,2045:562|0242:159,1500:216","2027-01-17":"1물|0942:564,2152:527|0332:172,1611:257","2027-01-18":"2물|1104:569,2314:509|0439:178,1749:276","2027-01-19":"3물|1229:599|0603:166,1929:254","2027-01-20":"4물|0037:521,1341:645|0725:133,2043:208","2027-01-21":"5물|0147:555,1440:692|0836:87,2142:157","2027-01-22":"6물|0246:597,1532:729|0938:43,2233:110","2027-01-23":"7물|0338:634,1619:750|1032:8,2319:74","2027-01-24":"8물|0426:660,1701:755|1120:-9","2027-01-25":"9물|0511:673,1741:743|0001:51,1205:-4","2027-01-26":"10물|0554:672,1818:715|0040:46,1245:23","2027-01-27":"11물|0637:658,1854:675|0115:57,1323:69","2027-01-28":"12물|0719:632,1931:625|0150:83,1400:128","2027-01-29":"13물|0806:597,2012:569|0222:119,1439:194","2027-01-30":"조금|0901:558,2102:512|0259:159,1529:258","2027-01-31":"무시|1013:527,2216:466|0346:199,1647:306","2027-02-01":"1물|1149:520,2353:451|0459:227,1848:312","2027-02-02":"2물|1318:546|0635:224,2011:277","2027-02-03":"3물|0117:475,1416:583|0751:194,2101:236","2027-02-04":"4물|0214:513,1457:615|0845:157,2139:200","2027-02-05":"5물|0255:551,1530:641|0927:123,2212:168","2027-02-06":"6물|0329:583,1559:660|1004:95,2242:140","2027-02-07":"7물|0400:608,1624:675|1038:74,2311:117","2027-02-08":"8물|0428:627,1649:685|1110:61,2341:98","2027-02-09":"9물|0456:641,1714:690|1141:57","2027-02-10":"10물|0524:652,1740:687|0009:87,1212:64","2027-02-11":"11물|0554:657,1808:674|0037:85,1243:83","2027-02-12":"12물|0627:655,1839:649|0103:91,1314:117","2027-02-13":"13물|0708:641,1916:612|0131:105,1349:163","2027-02-14":"조금|0757:614,2002:564|0203:127,1432:218","2027-02-15":"무시|0904:581,2108:512|0247:157,1536:274","2027-02-16":"1물|1034:559,2245:480|0354:187,1724:305","2027-02-17":"2물|1215:577|0534:195,1926:275","2027-02-18":"3물|0028:498,1336:626|0719:160,2040:209","2027-02-19":"4물|0145:551,1435:680|0836:101,2133:141","2027-02-20":"5물|0244:611,1522:721|0935:45,2218:82","2027-02-21":"6물|0332:662,1603:745|1024:6,2259:40","2027-02-22":"7물|0415:695,1640:749|1108:-10,2337:18","2027-02-23":"8물|0455:711,1715:736|1148:-1","2027-02-24":"9물|0533:709,1747:708|0011:17,1224:30","2027-02-25":"10물|0610:693,1819:669|0043:34,1258:77","2027-02-26":"11물|0648:666,1852:622|0111:64,1329:135","2027-02-27":"12물|0728:627,1928:567|0137:104,1402:198","2027-02-28":"13물|0816:580,2012:508|0204:149,1440:263","2027-03-01":"조금|0921:533,2118:454|0242:198,1541:320","2027-03-02":"무시|1058:506,2308:430|0344:245,1809:341","2027-03-03":"1물|1249:522|0540:263,1954:299","2027-03-04":"2물|0054:456,1354:560|0729:230,2040:249","2027-03-05":"3물|0155:506,1433:598|0826:182,2113:203","2027-03-06":"4물|0234:555,1504:629|0907:138,2143:160","2027-03-07":"5물|0306:598,1530:656|0943:102,2212:121","2027-03-08":"7물|0336:634,1554:676|1017:74,2242:89","2027-03-09":"8물|0404:663,1619:690|1050:57,2312:65","2027-03-10":"9물|0432:684,1644:695|1124:52,2341:53","2027-03-11":"10물|0501:699,1711:691|1156:61","2027-03-12":"11물|0531:704,1740:675|0010:52,1229:86","2027-03-13":"12물|0606:698,1813:646|0038:63,1302:125","2027-03-14":"13물|0647:675,1851:605|0106:84,1337:176","2027-03-15":"조금|0738:637,1939:553|0138:116,1420:234","2027-03-16":"무시|0846:591,2052:500|0223:158,1528:288","2027-03-17":"1물|1020:561,2239:475|0336:201,1724:307","2027-03-18":"2물|1206:576|0529:213,1918:259","2027-03-19":"3물|0025:509,1324:624|0717:171,2022:186","2027-03-20":"4물|0140:574,1418:673|0828:109,2111:116","2027-03-21":"5물|0233:640,1500:708|0921:58,2153:61","2027-03-22":"6물|0317:691,1538:725|1007:27,2232:27","2027-03-23":"7물|0357:721,1612:725|1048:20,2307:13","2027-03-24":"8물|0434:733,1644:710|1126:34,2339:18","2027-03-25":"9물|0509:730,1716:684|1200:64","2027-03-26":"10물|0544:714,1748:650|0008:38,1232:105","2027-03-27":"11물|0620:687,1821:609|0033:67,1301:154","2027-03-28":"12물|0658:650,1857:562|0058:103,1332:207","2027-03-29":"13물|0743:604,1940:511|0125:145,1408:261","2027-03-30":"조금|0841:555,2041:464|0200:193,1500:311","2027-03-31":"무시|1003:517,2217:438|0253:243,1643:340"}},{"id":"daecheon","label":"대천항","sub":"대천항","code":126,"ports":["대천항"],"days":{"2026-12-01":"조금|0805:537,2046:595|0246:180,1446:162","2026-12-02":"무시|0919:521,2153:562|0347:190,1558:200","2026-12-03":"1물|1039:525,2304:544|0453:187,1718:218","2026-12-04":"2물|1156:550|0559:168,1835:212","2026-12-05":"3물|0010:543,1300:587|0658:143,1939:194","2026-12-06":"4물|0105:552,1349:623|0748:117,2030:174","2026-12-07":"5물|0151:564,1431:649|0830:98,2114:160","2026-12-08":"6물|0232:574,1508:667|0909:86,2154:152","2026-12-09":"7물|0309:580,1543:674|0944:80,2229:151","2026-12-10":"8물|0344:582,1617:674|1016:80,2303:153","2026-12-11":"9물|0419:579,1650:669|1048:83,2335:158","2026-12-12":"10물|0452:573,1722:659|1119:90","2026-12-13":"11물|0526:563,1755:645|0007:165,1151:101","2026-12-14":"12물|0559:552,1828:628|0039:174,1224:116","2026-12-15":"13물|0635:540,1904:607|0113:184,1300:138","2026-12-16":"조금|0718:527,1946:583|0151:194,1342:166","2026-12-17":"무시|0811:517,2038:557|0234:200,1433:197","2026-12-18":"1물|0916:516,2139:538|0326:201,1539:224","2026-12-19":"2물|1030:532,2247:530|0428:192,1701:238","2026-12-20":"3물|1143:568,2354:537|0535:168,1827:228","2026-12-21":"4물|1249:616|0642:134,1942:200","2026-12-22":"5물|0056:555,1346:663|0743:95,2044:169","2026-12-23":"6물|0152:577,1439:702|0840:58,2140:140","2026-12-24":"7물|0244:597,1529:728|0934:30,2232:116","2026-12-25":"8물|0334:613,1617:739|1027:11,2321:100","2026-12-26":"9물|0423:621,1705:736|1117:6","2026-12-27":"10물|0512:622,1751:719|0007:91,1205:15","2026-12-28":"11물|0601:615,1836:690|0052:90,1251:41","2026-12-29":"12물|0651:598,1920:652|0135:101,1336:82","2026-12-30":"13물|0743:576,2006:605|0218:119,1423:134","2026-12-31":"조금|0840:550,2058:557|0303:143,1516:189","2027-01-01":"무시|0946:531,2159:514|0353:165,1621:236","2027-01-02":"1물|1104:526,2312:489|0454:181,1746:260","2027-01-03":"2물|1224:543|0603:181,1909:252","2027-01-04":"3물|0027:487,1329:573|0709:165,2013:229","2027-01-05":"4물|0128:502,1418:603|0803:143,2102:202","2027-01-06":"5물|0217:525,1500:627|0849:121,2143:181","2027-01-07":"6물|0258:546,1535:642|0929:102,2219:164","2027-01-08":"7물|0335:564,1607:652|1006:89,2252:151","2027-01-09":"8물|0408:576,1638:658|1041:79,2324:140","2027-01-10":"9물|0439:584,1706:659|1113:74,2354:132","2027-01-11":"10물|0509:587,1733:658|1145:75","2027-01-12":"11물|0539:589,1802:651|0024:128,1217:83","2027-01-13":"12물|0611:588,1832:638|0054:128,1249:100","2027-01-14":"13물|0648:583,1906:616|0124:133,1324:127","2027-01-15":"조금|0731:574,1947:585|0156:142,1403:164","2027-01-16":"무시|0826:560,2038:547|0235:152,1453:208","2027-01-17":"1물|0935:549,2145:513|0325:165,1604:249","2027-01-18":"2물|1057:554,2307:495|0432:171,1742:267","2027-01-19":"3물|1222:584|0556:159,1922:246","2027-01-20":"4물|0030:507,1334:629|0718:127,2036:200","2027-01-21":"5물|0140:541,1433:675|0829:82,2135:151","2027-01-22":"6물|0239:582,1525:711|0931:39,2226:104","2027-01-23":"7물|0331:618,1612:732|1025:4,2312:69","2027-01-24":"8물|0419:643,1654:737|1113:-12,2354:47","2027-01-25":"9물|0504:656,1734:725|1158:-7","2027-01-26":"10물|0547:655,1811:697|0033:42,1238:19","2027-01-27":"11물|0630:641,1847:658|0108:53,1316:64","2027-01-28":"12물|0712:616,1924:609|0143:78,1353:122","2027-01-29":"13물|0759:582,2005:554|0215:113,1432:187","2027-01-30":"조금|0854:543,2055:498|0252:152,1522:249","2027-01-31":"무시|1006:513,2209:453|0339:192,1640:297","2027-02-01":"1물|1142:506,2346:439|0452:219,1841:302","2027-02-02":"2물|1311:532|0628:216,2004:268","2027-02-03":"3물|0110:462,1409:568|0744:187,2054:228","2027-02-04":"4물|0207:499,1450:599|0838:151,2132:193","2027-02-05":"5물|0248:537,1523:625|0920:117,2205:161","2027-02-06":"6물|0322:568,1552:643|0957:90,2235:134","2027-02-07":"7물|0353:592,1617:658|1031:69,2304:111","2027-02-08":"8물|0421:611,1642:668|1103:56,2334:93","2027-02-09":"9물|0449:625,1707:673|1134:53","2027-02-10":"10물|0517:636,1733:670|0002:82,1205:59","2027-02-11":"11물|0547:641,1801:657|0030:80,1236:78","2027-02-12":"12물|0620:639,1832:633|0056:86,1307:111","2027-02-13":"13물|0701:625,1909:596|0124:100,1342:156","2027-02-14":"조금|0750:598,1955:549|0156:121,1425:210","2027-02-15":"무시|0857:566,2101:498|0240:151,1529:265","2027-02-16":"1물|1027:544,2238:467|0347:180,1717:296","2027-02-17":"2물|1208:562|0527:188,1919:266","2027-02-18":"3물|0021:485,1329:610|0712:153,2033:201","2027-02-19":"4물|0138:537,1428:663|0829:96,2126:135","2027-02-20":"5물|0237:595,1515:703|0928:41,2211:77","2027-02-21":"6물|0325:645,1556:727|1017:3,2252:36","2027-02-22":"7물|0408:678,1633:731|1101:-13,2330:14","2027-02-23":"8물|0448:693,1708:718|1141:-4","2027-02-24":"9물|0526:691,1740:690|0004:13,1217:26","2027-02-25":"10물|0603:676,1812:652|0036:30,1251:72","2027-02-26":"11물|0641:649,1845:606|0104:59,1322:129","2027-02-27":"12물|0721:611,1921:552|0130:99,1355:191","2027-02-28":"13물|0809:565,2005:494|0157:143,1433:254","2027-03-01":"조금|0914:519,2111:442|0235:191,1534:310","2027-03-02":"무시|1051:493,2301:418|0337:237,1802:331","2027-03-03":"1물|1242:508|0533:254,1947:290","2027-03-04":"2물|0047:444,1347:545|0722:222,2033:241","2027-03-05":"3물|0148:493,1426:583|0819:175,2106:196","2027-03-06":"4물|0227:541,1457:613|0900:132,2136:153","2027-03-07":"5물|0259:583,1523:640|0936:97,2205:115","2027-03-08":"7물|0329:618,1547:659|1010:69,2235:84","2027-03-09":"8물|0357:646,1612:673|1043:53,2305:60","2027-03-10":"9물|0425:667,1637:678|1117:48,2334:49","2027-03-11":"10물|0454:682,1704:674|1149:56","2027-03-12":"11물|0524:687,1733:658|0003:48,1222:81","2027-03-13":"12물|0559:681,1806:630|0031:58,1255:119","2027-03-14":"13물|0640:658,1844:590|0059:79,1330:169","2027-03-15":"조금|0731:621,1932:539|0131:110,1413:226","2027-03-16":"무시|0839:576,2045:487|0216:151,1521:279","2027-03-17":"1물|1013:546,2232:462|0329:194,1717:298","2027-03-18":"2물|1159:561|0522:205,1911:250","2027-03-19":"3물|0018:495,1317:608|0710:164,2015:179","2027-03-20":"4물|0133:559,1411:656|0821:103,2104:110","2027-03-21":"5물|0226:624,1453:690|0914:53,2146:56","2027-03-22":"6물|0310:674,1531:707|1000:23,2225:23","2027-03-23":"7물|0350:703,1605:707|1041:16,2300:9","2027-03-24":"8물|0427:715,1637:692|1119:30,2332:14","2027-03-25":"9물|0502:712,1709:667|1153:59","2027-03-26":"10물|0537:696,1741:634|0001:34,1225:100","2027-03-27":"11물|0613:670,1814:593|0026:62,1254:148","2027-03-28":"12물|0651:634,1850:547|0051:98,1325:200","2027-03-29":"13물|0736:589,1933:497|0118:139,1401:252","2027-03-30":"조금|0834:541,2034:451|0153:186,1453:301","2027-03-31":"무시|0956:503,2210:426|0246:235,1636:330"}},{"id":"gunsan","label":"군산","sub":"군산외항","code":120,"ports":["군산항","비응항"],"days":{"2026-12-01":"조금|0758:516,2039:577|0231:167,1432:145","2026-12-02":"무시|0909:504,2146:546|0331:176,1543:180","2026-12-03":"1물|1028:509,2254:528|0437:174,1702:198","2026-12-04":"2물|1143:533,2358:522|0542:158,1818:196","2026-12-05":"3물|1246:566|0640:135,1923:181","2026-12-06":"4물|0053:525,1338:597|0730:111,2015:164","2026-12-07":"5물|0140:532,1421:620|0812:92,2059:152","2026-12-08":"6물|0221:539,1459:634|0849:80,2136:146","2026-12-09":"7물|0258:545,1534:640|0923:74,2210:144","2026-12-10":"8물|0333:549,1607:640|0955:72,2242:146","2026-12-11":"9물|0407:551,1639:637|1026:74,2314:149","2026-12-12":"10물|0440:549,1711:631|1058:80,2346:155","2026-12-13":"11물|0514:543,1744:622|1132:90","2026-12-14":"12물|0548:533,1817:608|0020:162,1207:106","2026-12-15":"13물|0625:521,1854:588|0056:172,1244:127","2026-12-16":"조금|0708:507,1936:564|0135:181,1327:155","2026-12-17":"무시|0800:494,2026:536|0219:188,1419:186","2026-12-18":"1물|0905:490,2127:511|0312:189,1527:213","2026-12-19":"2물|1021:502,2236:498|0415:179,1652:223","2026-12-20":"3물|1135:535,2345:501|0524:155,1818:209","2026-12-21":"4물|1242:581|0629:119,1929:178","2026-12-22":"5물|0048:517,1340:627|0728:79,2029:145","2026-12-23":"6물|0145:538,1433:666|0823:43,2123:117","2026-12-24":"7물|0237:560,1523:692|0916:15,2214:97","2026-12-25":"8물|0328:577,1612:705|1008:-1,2302:85","2026-12-26":"9물|0417:589,1659:705|1058:-5,2349:80","2026-12-27":"10물|0506:594,1745:692|1146:4","2026-12-28":"11물|0554:591,1830:668|0033:82,1233:28","2026-12-29":"12물|0643:580,1914:632|0117:92,1319:66","2026-12-30":"13물|0735:560,2000:587|0200:108,1407:115","2026-12-31":"조금|0832:537,2050:539|0245:129,1501:169","2027-01-01":"무시|0937:525,2150:504|0336:159,1607:226","2027-01-02":"1물|1054:517,2300:474|0437:173,1731:251","2027-01-03":"2물|1212:528|0545:174,1853:246","2027-01-04":"3물|0013:467,1317:552|0650:161,1956:225","2027-01-05":"4물|0115:479,1408:578|0743:141,2045:201","2027-01-06":"5물|0205:500,1449:600|0828:121,2124:180","2027-01-07":"6물|0245:522,1523:618|0907:103,2159:163","2027-01-08":"7물|0322:542,1555:631|0943:88,2231:149","2027-01-09":"8물|0355:557,1625:640|1017:78,2302:139","2027-01-10":"9물|0427:568,1655:645|1051:72,2333:132","2027-01-11":"10물|0459:573,1724:645|1124:73","2027-01-12":"11물|0530:575,1754:639|0004:129,1158:82","2027-01-13":"12물|0604:573,1825:624|0035:129,1232:100","2027-01-14":"13물|0641:566,1859:599|0106:132,1308:127","2027-01-15":"조금|0725:555,1940:566|0140:138,1349:163","2027-01-16":"무시|0818:539,2030:526|0220:147,1442:204","2027-01-17":"1물|0926:526,2135:489|0312:157,1557:240","2027-01-18":"2물|1050:529,2259:469|0423:160,1739:249","2027-01-19":"3물|1217:557|0547:146,1911:223","2027-01-20":"4물|0024:480,1329:603|0706:111,2021:179","2027-01-21":"5물|0134:514,1427:650|0813:68,2118:134","2027-01-22":"6물|0232:556,1518:688|0912:28,2207:95","2027-01-23":"7물|0323:594,1604:712|1005:-3,2252:66","2027-01-24":"8물|0411:624,1647:719|1053:-17,2333:49","2027-01-25":"9물|0456:641,1727:710|1137:-13","2027-01-26":"10물|0539:645,1806:685|0013:45,1219:13","2027-01-27":"11물|0622:633,1842:646|0049:54,1258:57","2027-01-28":"12물|0706:608,1919:596|0124:75,1337:114","2027-01-29":"13물|0752:573,1958:540|0159:106,1418:178","2027-01-30":"조금|0846:531,2045:483|0236:142,1509:240","2027-01-31":"무시|0957:495,2153:435|0324:178,1629:286","2027-02-01":"1물|1134:484,2333:417|0437:205,1823:290","2027-02-02":"2물|1301:505|0607:205,1946:260","2027-02-03":"3물|0058:437,1358:540|0721:180,2035:222","2027-02-04":"4물|0154:474,1438:573|0815:147,2113:186","2027-02-05":"5물|0235:512,1511:602|0857:115,2145:156","2027-02-06":"6물|0309:544,1539:625|0933:88,2214:130","2027-02-07":"7물|0341:571,1607:642|1008:67,2244:110","2027-02-08":"8물|0411:590,1634:652|1041:54,2313:95","2027-02-09":"9물|0440:605,1701:654|1114:51,2342:85","2027-02-10":"10물|0511:614,1728:648|1146:59","2027-02-11":"11물|0542:618,1756:633|0010:81,1218:79","2027-02-12":"12물|0617:613,1828:607|0039:83,1252:111","2027-02-13":"13물|0658:597,1905:569|0108:93,1328:153","2027-02-14":"조금|0747:569,1950:521|0142:112,1414:203","2027-02-15":"무시|0850:535,2054:469|0228:139,1524:253","2027-02-16":"1물|1021:514,2232:438|0340:166,1718:273","2027-02-17":"2물|1207:534|0523:169,1907:238","2027-02-18":"3물|0017:457,1325:585|0700:133,2017:179","2027-02-19":"4물|0132:511,1422:640|0812:78,2109:120","2027-02-20":"5물|0228:570,1508:682|0909:27,2153:71","2027-02-21":"6물|0316:622,1549:708|0958:-9,2233:36","2027-02-22":"7물|0359:659,1627:713|1041:-23,2310:17","2027-02-23":"8물|0439:679,1702:701|1121:-13,2344:15","2027-02-24":"9물|0519:680,1736:673|1158:18","2027-02-25":"10물|0558:665,1809:633|0016:28,1233:65","2027-02-26":"11물|0636:634,1840:585|0045:54,1306:123","2027-02-27":"12물|0715:592,1914:531|0113:89,1340:186","2027-02-28":"13물|0800:542,1953:475|0143:132,1420:247","2027-03-01":"조금|0900:492,2051:422|0221:179,1523:298","2027-03-02":"무시|1041:463,2247:395|0324:222,1740:314","2027-03-03":"1물|1234:480|0515:239,1926:277","2027-03-04":"2물|0037:420,1335:518|0656:214,2014:230","2027-03-05":"3물|0136:467,1414:558|0756:171,2048:186","2027-03-06":"4물|0216:515,1445:593|0839:129,2118:146","2027-03-07":"5물|0249:557,1512:620|0915:94,2147:112","2027-03-08":"7물|0319:592,1539:639|0950:67,2216:85","2027-03-09":"8물|0349:621,1606:649|1024:51,2245:64","2027-03-10":"9물|0419:642,1632:651|1058:48,2314:51","2027-03-11":"10물|0449:655,1700:643|1131:58,2343:48","2027-03-12":"11물|0522:658,1730:625|1205:81","2027-03-13":"12물|0558:649,1803:596|0012:54,1239:117","2027-03-14":"13물|0639:625,1841:556|0043:72,1316:164","2027-03-15":"조금|0728:587,1929:506|0117:102,1404:217","2027-03-16":"무시|0833:543,2038:455|0205:142,1517:264","2027-03-17":"1물|1010:516,2229:433|0323:181,1717:274","2027-03-18":"2물|1159:536|0518:186,1858:228","2027-03-19":"3물|0016:470,1312:586|0656:145,2000:163","2027-03-20":"4물|0125:535,1403:635|0804:88,2047:103","2027-03-21":"5물|0216:601,1446:671|0857:40,2128:55","2027-03-22":"6물|0300:653,1523:688|0942:12,2206:24","2027-03-23":"7물|0341:687,1559:687|1023:6,2240:11","2027-03-24":"8물|0419:702,1632:671|1100:21,2312:15","2027-03-25":"9물|0456:698,1705:644|1135:53,2341:31","2027-03-26":"10물|0532:679,1737:609|1208:97","2027-03-27":"11물|0608:648,1808:569|0008:58,1239:146","2027-03-28":"12물|0644:607,1842:526|0034:92,1310:196","2027-03-29":"13물|0725:560,1920:479|0102:133,1346:245","2027-03-30":"조금|0816:512,2013:434|0138:179,1439:289","2027-03-31":"무시|0937:475,2154:405|0233:226,1623:312"}},{"id":"samgilpo","label":"삼길포항","sub":"삼길포항","code":144,"ports":["삼길포항"],"days":{"2026-12-01":"조금|0920:594,2159:664|0330:192,1531:155","2026-12-02":"무시|1033:577,2304:625|0431:206,1641:201","2026-12-03":"1물|1152:582|0539:205,1800:227","2026-12-04":"2물|0014:602,1307:611|0645:187,1917:228","2026-12-05":"3물|0119:598,1408:651|0742:159,2022:213","2026-12-06":"4물|0214:606,1458:688|0831:130,2114:194","2026-12-07":"5물|0300:618,1540:716|0913:106,2158:180","2026-12-08":"6물|0341:630,1618:733|0950:90,2238:171","2026-12-09":"7물|0419:638,1653:742|1026:80,2314:169","2026-12-10":"8물|0454:644,1726:744|1100:76,2348:170","2026-12-11":"9물|0528:645,1757:742|1133:75","2026-12-12":"10물|0601:642,1828:736|0021:174,1206:79","2026-12-13":"11물|0634:634,1859:724|0053:179,1240:90","2026-12-14":"12물|0708:621,1932:706|0124:187,1315:108","2026-12-15":"13물|0746:603,2009:680|0159:198,1353:136","2026-12-16":"조금|0829:583,2051:649|0237:209,1436:173","2026-12-17":"무시|0923:565,2142:615|0322:220,1528:213","2026-12-18":"1물|1032:559,2246:589|0418:224,1636:246","2026-12-19":"2물|1150:578|0525:214,1757:259","2026-12-20":"3물|0000:579,1304:621|0635:186,1919:244","2026-12-21":"4물|0111:588,1406:676|0738:144,2028:213","2026-12-22":"5물|0215:610,1502:730|0834:97,2128:179","2026-12-23":"6물|0312:635,1556:776|0927:55,2223:148","2026-12-24":"7물|0406:659,1647:808|1019:20,2314:123","2026-12-25":"8물|0457:678,1737:827|1110:-3","2026-12-26":"9물|0546:691,1824:829|0003:106,1200:-13","2026-12-27":"10물|0634:696,1909:814|0050:97,1247:-6","2026-12-28":"11물|0721:692,1951:784|0134:96,1333:20","2026-12-29":"12물|0807:675,2033:737|0216:106,1418:65","2026-12-30":"13물|0855:648,2115:681|0258:126,1504:125","2026-12-31":"조금|0949:617,2201:621|0341:153,1556:192","2027-01-01":"무시|1054:590,2300:568|0431:181,1700:253","2027-01-02":"1물|1213:581|0533:202,1825:289","2027-01-03":"2물|0014:535,1332:598|0646:205,1953:287","2027-01-04":"3물|0133:531,1437:630|0753:188,2059:261","2027-01-05":"4물|0237:551,1527:664|0848:162,2149:231","2027-01-06":"5물|0327:579,1609:693|0933:133,2230:204","2027-01-07":"6물|0408:607,1643:715|1013:107,2305:182","2027-01-08":"7물|0445:630,1715:731|1049:85,2338:164","2027-01-09":"8물|0519:649,1746:743|1124:69","2027-01-10":"9물|0552:661,1815:748|0008:150,1158:60","2027-01-11":"10물|0624:667,1844:747|0038:140,1231:61","2027-01-12":"11물|0656:666,1913:737|0107:134,1304:73","2027-01-13":"12물|0729:659,1943:717|0136:133,1338:97","2027-01-14":"13물|0804:647,2016:687|0207:138,1414:132","2027-01-15":"조금|0846:631,2055:649|0241:148,1454:177","2027-01-16":"무시|0937:613,2143:604|0321:164,1545:226","2027-01-17":"1물|1046:600,2250:562|0415:181,1656:270","2027-01-18":"2물|1212:608|0527:190,1833:287","2027-01-19":"3물|0020:542,1338:645|0653:174,2008:262","2027-01-20":"4물|0149:558,1450:699|0811:132,2121:213","2027-01-21":"5물|0303:599,1551:755|0917:78,2219:159","2027-01-22":"6물|0402:647,1643:801|1015:27,2309:110","2027-01-23":"7물|0454:691,1730:830|1107:-13,2354:73","2027-01-24":"8물|0541:725,1812:838|1154:-33","2027-01-25":"9물|0624:744,1850:825|0034:50,1238:-29","2027-01-26":"10물|0705:746,1925:793|0111:42,1318:-1","2027-01-27":"11물|0744:730,1958:745|0146:51,1356:49","2027-01-28":"12물|0823:699,2030:687|0218:75,1433:116","2027-01-29":"13물|0904:655,2104:621|0251:112,1512:193","2027-01-30":"조금|0953:606,2147:554|0327:159,1601:271","2027-01-31":"무시|1105:563,2256:496|0416:209,1720:332","2027-02-01":"1물|1249:552|0533:248,1926:343","2027-02-02":"2물|0049:477,1420:582|0714:248,2052:303","2027-02-03":"3물|0221:506,1517:626|0829:212,2141:255","2027-02-04":"4물|0316:554,1557:667|0920:166,2218:210","2027-02-05":"5물|0357:601,1629:703|1001:122,2249:172","2027-02-06":"6물|0432:642,1659:730|1038:84,2319:139","2027-02-07":"7물|0505:674,1727:750|1112:57,2348:113","2027-02-08":"8물|0536:697,1755:761|1145:42","2027-02-09":"9물|0607:712,1823:762|0016:93,1218:41","2027-02-10":"10물|0638:718,1849:753|0043:81,1250:52","2027-02-11":"11물|0708:718,1917:734|0110:77,1321:77","2027-02-12":"12물|0740:709,1946:703|0137:82,1353:114","2027-02-13":"13물|0816:690,2019:661|0206:95,1429:162","2027-02-14":"조금|0900:660,2101:606|0241:121,1513:221","2027-02-15":"무시|1003:623,2203:547|0328:157,1618:282","2027-02-16":"1물|1136:600,2349:508|0439:195,1808:315","2027-02-17":"2물|1325:624|0626:202,2006:280","2027-02-18":"3물|0145:533,1446:684|0803:156,2119:210","2027-02-19":"4물|0302:598,1545:748|0914:88,2211:138","2027-02-20":"5물|0357:668,1632:796|1010:26,2254:79","2027-02-21":"6물|0444:726,1712:823|1058:-17,2333:36","2027-02-22":"7물|0526:767,1749:826|1140:-33","2027-02-23":"8물|0605:787,1823:810|0008:13,1220:-23","2027-02-24":"9물|0641:786,1853:777|0040:8,1255:11","2027-02-25":"10물|0716:767,1922:732|0110:21,1329:64","2027-02-26":"11물|0749:732,1950:678|0138:49,1402:130","2027-02-27":"12물|0823:683,2019:617|0206:92,1435:203","2027-02-28":"13물|0903:624,2054:550|0236:146,1514:279","2027-03-01":"조금|0959:565,2148:486|0314:208,1616:346","2027-03-02":"무시|1148:528|0418:267,1851:369","2027-03-03":"1물|0000:450,1352:551|0626:287,2034:321","2027-03-04":"2물|0159:486,1454:600|0805:247,2119:262","2027-03-05":"3물|0257:547,1532:650|0900:188,2152:205","2027-03-06":"4물|0336:608,1603:692|0941:133,2221:155","2027-03-07":"5물|0411:660,1632:726|1017:88,2250:113","2027-03-08":"7물|0443:702,1700:748|1053:57,2319:80","2027-03-09":"8물|0515:733,1729:759|1126:42,2346:57","2027-03-10":"9물|0545:753,1756:758|1159:42","2027-03-11":"10물|0615:763,1824:747|0014:45,1231:55","2027-03-12":"11물|0646:764,1852:726|0041:42,1303:82","2027-03-13":"12물|0718:753,1922:694|0109:50,1335:121","2027-03-14":"13물|0754:727,1956:648|0139:70,1412:172","2027-03-15":"조금|0839:685,2039:590|0215:105,1457:234","2027-03-16":"무시|0944:633,2148:527|0304:155,1607:295","2027-03-17":"1물|1126:599,2352:498|0422:207,1811:316","2027-03-18":"2물|1319:624|0620:215,2000:262","2027-03-19":"3물|0144:546,1434:682|0758:162,2102:184","2027-03-20":"4물|0253:625,1526:738|0904:94,2148:112","2027-03-21":"5물|0343:699,1608:775|0955:39,2227:57","2027-03-22":"6물|0426:756,1645:791|1040:8,2303:21","2027-03-23":"7물|0505:791,1720:787|1120:3,2336:5","2027-03-24":"8물|0541:804,1751:769|1157:21","2027-03-25":"9물|0615:799,1821:740|0006:6,1231:56","2027-03-26":"10물|0647:777,1850:702|0035:23,1304:103","2027-03-27":"11물|0718:742,1918:657|0102:53,1335:158","2027-03-28":"12물|0750:696,1947:607|0129:94,1407:218","2027-03-29":"13물|0825:642,2022:551|0159:145,1443:280","2027-03-30":"조금|0913:584,2112:494|0235:203,1536:337","2027-03-31":"무시|1038:538,2304:457|0330:261,1739:366"}},{"id":"anheung","label":"회변·안흥","sub":"태안 안흥항","code":1410,"ports":["회변항"],"days":{"2026-12-01":"조금|0840:492,2124:555|0259:169,1458:143","2026-12-02":"무시|0957:480,2232:524|0402:177,1611:181","2026-12-03":"1물|1119:486,2341:506|0510:173,1734:200","2026-12-04":"2물|1236:513|0616:155,1851:197","2026-12-05":"3물|0046:502,1337:548|0713:129,1955:182","2026-12-06":"4물|0139:508,1426:580|0801:104,2046:165","2026-12-07":"5물|0224:516,1508:605|0842:84,2129:152","2026-12-08":"6물|0304:524,1544:619|0919:71,2208:144","2026-12-09":"7물|0340:530,1618:626|0954:64,2243:142","2026-12-10":"8물|0415:532,1650:626|1027:63,2317:143","2026-12-11":"9물|0449:531,1722:622|1100:65,2349:146","2026-12-12":"10물|0522:526,1754:613|1133:71","2026-12-13":"11물|0556:517,1827:602|0021:152,1206:81","2026-12-14":"12물|0630:507,1900:586|0055:160,1241:96","2026-12-15":"13물|0707:495,1937:566|0129:168,1318:117","2026-12-16":"조금|0750:482,2019:542|0207:176,1401:144","2026-12-17":"무시|0843:472,2109:517|0251:182,1453:176","2026-12-18":"1물|0951:472,2210:495|0345:183,1601:204","2026-12-19":"2물|1108:488,2319:486|0449:172,1724:217","2026-12-20":"3물|1222:525|0556:148,1846:208","2026-12-21":"4물|0028:490,1327:572|0659:112,1956:184","2026-12-22":"5물|0130:506,1424:617|0755:73,2056:157","2026-12-23":"6물|0225:525,1517:654|0849:38,2150:132","2026-12-24":"7물|0318:543,1607:678|0940:12,2240:112","2026-12-25":"8물|0408:558,1655:689|1031:-4,2329:98","2026-12-26":"9물|0458:566,1743:686|1121:-7","2026-12-27":"10물|0547:568,1828:671|0015:90,1209:3","2026-12-28":"11물|0636:563,1913:645|0100:89,1256:28","2026-12-29":"12물|0726:550,1956:607|0144:96,1343:67","2026-12-30":"13물|0818:529,2041:562|0227:111,1432:117","2026-12-31":"조금|0916:506,2131:514|0314:131,1527:172","2027-01-01":"무시|1025:489,2232:472|0407:151,1637:219","2027-01-02":"1물|1145:487,2346:447|0511:164,1805:244","2027-01-03":"2물|1304:505|0621:162,1929:237","2027-01-04":"3물|0100:444,1407:534|0725:146,2033:215","2027-01-05":"4물|0201:458,1456:561|0818:124,2120:191","2027-01-06":"5물|0249:479,1535:583|0902:102,2200:170","2027-01-07":"6물|0330:500,1609:597|0941:84,2234:153","2027-01-08":"7물|0405:517,1640:606|1017:70,2305:139","2027-01-09":"8물|0439:529,1710:612|1051:60,2335:129","2027-01-10":"9물|0511:536,1739:614|1123:55","2027-01-11":"10물|0542:539,1807:613|0005:121,1155:56","2027-01-12":"11물|0613:540,1836:607|0034:116,1228:63","2027-01-13":"12물|0645:539,1906:594|0103:114,1301:79","2027-01-14":"13물|0722:534,1939:572|0134:116,1337:106","2027-01-15":"조금|0805:526,2018:541|0208:122,1418:143","2027-01-16":"무시|0858:514,2107:504|0248:132,1510:188","2027-01-17":"1물|1008:505,2211:469|0341:144,1623:231","2027-01-18":"2물|1135:511,2336:450|0452:150,1803:248","2027-01-19":"3물|1302:542|0615:137,1939:228","2027-01-20":"4물|0103:461,1413:586|0733:103,2050:188","2027-01-21":"5물|0215:492,1512:630|0839:61,2146:143","2027-01-22":"6물|0314:530,1603:663|0936:22,2234:103","2027-01-23":"7물|0406:564,1649:683|1028:-7,2319:71","2027-01-24":"8물|0454:589,1731:686|1116:-19","2027-01-25":"9물|0540:602,1810:675|0000:51,1200:-13","2027-01-26":"10물|0623:603,1847:649|0038:44,1242:12","2027-01-27":"11물|0704:590,1921:611|0114:51,1321:54","2027-01-28":"12물|0746:567,1955:564|0149:70,1400:109","2027-01-29":"13물|0832:535,2033:511|0224:100,1443:172","2027-01-30":"조금|0927:500,2120:457|0304:136,1537:234","2027-01-31":"무시|1043:472,2233:413|0356:173,1705:280","2027-02-01":"1물|1223:469|0516:198,1904:283","2027-02-02":"2물|0018:399,1350:495|0649:193,2024:251","2027-02-03":"3물|0143:421,1445:529|0759:165,2112:214","2027-02-04":"4물|0239:457,1525:558|0850:130,2148:180","2027-02-05":"5물|0319:493,1556:581|0931:98,2218:150","2027-02-06":"6물|0353:523,1624:599|1006:72,2246:124","2027-02-07":"7물|0424:546,1650:613|1039:53,2313:102","2027-02-08":"8물|0454:563,1716:622|1109:41,2340:85","2027-02-09":"9물|0523:576,1742:626|1140:37","2027-02-10":"10물|0552:585,1808:623|0007:73,1211:43","2027-02-11":"11물|0623:590,1836:610|0034:67,1242:61","2027-02-12":"12물|0656:588,1906:586|0102:68,1315:92","2027-02-13":"13물|0735:576,1940:551|0132:78,1352:136","2027-02-14":"조금|0823:552,2022:506|0207:98,1438:191","2027-02-15":"무시|0927:522,2123:456|0254:127,1545:248","2027-02-16":"1물|1102:503,2304:424|0405:158,1740:277","2027-02-17":"2물|1249:523|0549:164,1935:247","2027-02-18":"3물|0056:440,1409:571|0725:129,2045:189","2027-02-19":"4물|0214:490,1506:619|0837:77,2136:129","2027-02-20":"5물|0312:546,1551:656|0932:29,2219:78","2027-02-21":"6물|0400:592,1632:675|1021:-3,2258:41","2027-02-22":"7물|0443:624,1709:678|1104:-14,2334:20","2027-02-23":"8물|0523:639,1742:664|1144:-5","2027-02-24":"9물|0601:638,1814:639|0008:15,1221:23","2027-02-25":"10물|0637:625,1844:603|0039:26,1256:66","2027-02-26":"11물|0713:600,1914:559|0108:49,1330:119","2027-02-27":"12물|0752:565,1947:509|0137:83,1406:178","2027-02-28":"13물|0838:522,2025:456|0209:125,1449:240","2027-03-01":"조금|0942:479,2126:405|0251:172,1601:294","2027-03-02":"무시|1128:455,2328:380|0402:216,1829:307","2027-03-03":"1물|1319:473|0603:228,2004:270","2027-03-04":"2물|0119:406,1421:508|0735:197,2049:225","2027-03-05":"3물|0219:453,1459:542|0830:154,2120:182","2027-03-06":"4물|0258:499,1528:571|0910:113,2148:142","2027-03-07":"5물|0331:539,1555:595|0945:80,2215:106","2027-03-08":"7물|0402:572,1620:614|1017:56,2242:76","2027-03-09":"8물|0431:598,1646:626|1049:41,2309:54","2027-03-10":"9물|0500:618,1713:629|1121:38,2337:40","2027-03-11":"10물|0530:631,1740:624|1153:46","2027-03-12":"11물|0601:636,1808:607|0005:35,1226:69","2027-03-13":"12물|0636:630,1839:580|0033:40,1259:104","2027-03-14":"13물|0715:610,1915:542|0104:57,1337:152","2027-03-15":"조금|0804:576,1959:495|0141:87,1425:209","2027-03-16":"무시|0911:534,2106:445|0229:129,1537:262","2027-03-17":"1물|1051:507,2303:420|0347:172,1740:278","2027-03-18":"2물|1241:525|0543:181,1925:234","2027-03-19":"3물|0057:454,1355:569|0721:143,2027:169","2027-03-20":"4물|0209:516,1446:612|0828:90,2113:107","2027-03-21":"5물|0301:576,1528:641|0920:47,2153:58","2027-03-22":"6물|0345:622,1605:654|1005:22,2229:25","2027-03-23":"7물|0424:650,1639:652|1046:18,2303:10","2027-03-24":"8물|0501:662,1711:637|1123:31,2334:11","2027-03-25":"9물|0536:659,1741:614|1158:58","2027-03-26":"10물|0610:645,1811:583|0003:25,1231:95","2027-03-27":"11물|0645:622,1842:546|0031:49,1305:139","2027-03-28":"12물|0721:588,1915:505|0100:81,1339:188","2027-03-29":"13물|0803:547,1954:459|0132:122,1420:239","2027-03-30":"조금|0859:502,2050:415|0211:168,1520:286","2027-03-31":"무시|1025:467,2235:389|0310:215,1719:306"}}];
   var TIDE_LEVEL = {
     1: { n:'매우 약함', tip:'물이 거의 흐르지 않아요. 가벼운 채비로 쭈꾸미·갑오징어 같은 두족류를 노리기 좋은 날이에요.' },
     2: { n:'약함', tip:'조류가 약한 편이라 초보·라이트 채비로 편하게 공략하기 좋아요. 봉돌은 가볍게.' },
@@ -1704,6 +1813,60 @@
     4: { n:'빠름', tip:'물이 빨라요. 봉돌 호수를 넉넉히 챙기고 채비 흐름을 짧게 잡으세요.' },
     5: { n:'매우 빠름', tip:'사리 전후로 물이 아주 빠릅니다. 무거운 봉돌 필수, 라인 흘림과 밑걸림을 조심하세요.' }
   };
+  var PORT_STATION = {
+    '남당항':'namdang', '오천항':'boryeong', '대천항':'daecheon',
+    '군산항':'gunsan', '비응항':'gunsan', '삼길포항':'samgilpo', '회변항':'anheung'
+  };
+  function tideStationById(id){
+    for (var i = 0; i < TIDE_STATIONS.length; i++) if (TIDE_STATIONS[i].id === id) return TIDE_STATIONS[i];
+    return TIDE_STATIONS[0];
+  }
+  function tideStationForPort(port){
+    return tideStationById(PORT_STATION[port] || (ui && ui.tideStation) || 'namdang');
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function minLabel(min){
+    min = ((min % 1440) + 1440) % 1440;
+    return pad2(Math.floor(min / 60)) + ':' + pad2(min % 60);
+  }
+  function parseTideDay(raw){
+    var p = String(raw || '').split('|');
+    if (p.length < 3) return null;
+    function list(seg){
+      var out = [];
+      if (!seg) return out;
+      seg.split(',').forEach(function(item){
+        var kv = item.split(':');
+        var t = kv[0] || '', v = parseInt(kv[1], 10);
+        if (t.length === 3) t = '0' + t;
+        if (t.length !== 4 || isNaN(v)) return;
+        var hh = parseInt(t.slice(0, 2), 10), mi = parseInt(t.slice(2), 10);
+        if (isNaN(hh) || isNaN(mi)) return;
+        out.push([hh * 60 + mi, v]);
+      });
+      return out;
+    }
+    return { name: p[0], hi: list(p[1]), lo: list(p[2]) };
+  }
+  function realTide(stationId, iso){
+    var st = tideStationById(stationId);
+    var raw = st && st.days ? st.days[iso] : null;
+    if (!raw) return null;
+    var d = parseTideDay(raw);
+    if (!d) return null;
+    var hi = d.hi.map(function(x){ return x[1]; });
+    var lo = d.lo.map(function(x){ return x[1]; });
+    var range = (hi.length && lo.length) ? (Math.max.apply(null, hi) - Math.min.apply(null, lo)) : null;
+    return { station: st, name: d.name, hi: d.hi, lo: d.lo, range: range };
+  }
+  function rangeLevel(cm){
+    if (cm == null) return 0;
+    if (cm <= 180) return 1;
+    if (cm <= 280) return 2;
+    if (cm <= 380) return 3;
+    if (cm <= 480) return 4;
+    return 5;
+  }
   var lunarFmt = null;
   function lunarOf(iso){
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
@@ -1723,21 +1886,36 @@
       return { month: lm, day: ld };
     } catch (e) { return null; }
   }
-  function tideOf(iso){
+  /* 음력 1·16=7물 … 8·23=조금, 9·24=무시, 10·25=1물 … 15·30=6물 (서해 7물때식) */
+  function tideOf(iso, port){
     var lu = lunarOf(iso);
-    if (!lu) return null;
-    var v = ((lu.day - 10) % 15 + 15) % 15 + 1;   /* 1~13 = n물, 14 = 조금, 15 = 무시 */
-    var num = v <= 13 ? v : 0;
-    var name = v === 14 ? '조금' : (v === 15 ? '무시' : v + '물');
-    var lv;
-    if (num === 0) lv = 1;
-    else if (num === 1 || num === 2 || num === 13) lv = 2;
-    else if (num === 3 || num === 4 || num === 11 || num === 12) lv = 3;
-    else if (num === 5 || num === 6 || num === 10) lv = 4;
-    else lv = 5;
+    var stId = port ? (PORT_STATION[port] || (ui && ui.tideStation) || 'namdang') : (ui && ui.tideStation) || 'namdang';
+    var real = realTide(stId, iso);
+    if (!lu && !real) return null;
+    var v = 0, num = 0, name = '';
+    if (lu) {
+      v = ((lu.day - 10) % 15 + 15) % 15 + 1;
+      num = v <= 13 ? v : 0;
+      name = v === 14 ? '조금' : (v === 15 ? '무시' : v + '물');
+    }
+    if (real && real.name) name = real.name;
+    var level, lvName, tip;
+    if (real && real.range != null) {
+      level = rangeLevel(real.range);
+      lvName = TIDE_LEVEL[level].n; tip = TIDE_LEVEL[level].tip;
+    } else {
+      if (num === 0) level = 1;
+      else if (num === 1 || num === 2 || num === 13) level = 2;
+      else if (num === 3 || num === 4 || num === 11 || num === 12) level = 3;
+      else if (num === 5 || num === 6 || num === 10) level = 4;
+      else level = 5;
+      lvName = TIDE_LEVEL[level].n; tip = TIDE_LEVEL[level].tip;
+    }
     var phase = (num >= 7 && num <= 9) ? '사리 무렵' : '';
-    return { iso: iso, lunar: lu, day: lu.day, num: num, name: name, level: lv,
-      lvName: TIDE_LEVEL[lv].n, tip: TIDE_LEVEL[lv].tip, phase: phase };
+    return {
+      iso: iso, lunar: lu, num: num, name: name || '물때', level: level, lvName: lvName, tip: tip, phase: phase,
+      real: real, range: real && real.range != null ? real.range : null, station: tideStationById(stId)
+    };
   }
   function tideStars(n){
     var s = '';
@@ -1758,38 +1936,71 @@
     if (diff === -1) return '어제';
     return diff > 0 ? diff + '일 뒤' : Math.abs(diff) + '일 전';
   }
-  function tideChipHtml(iso){
-    var t = tideOf(iso);
+  function tideTurnList(t){
+    if (!t || !t.real) return [];
+    return t.real.hi.concat(t.real.lo).sort(function(a, b){ return a[0] - b[0]; });
+  }
+  function tideChipHtml(iso, port){
+    var t = tideOf(iso, port);
     if (!t) return '';
-    return '<span class="tide-chip lv' + t.level + '" title="' + esc(lunarLabel(t.lunar) + ' · 물빠르기 ' + t.lvName) + '">' +
-      '🌊 ' + esc(t.name) + ' <em>' + tideStars(t.level) + '</em></span>';
+    var over = (t.range != null && t.range > 400);
+    var tip = (t.lunar ? lunarLabel(t.lunar) + ' · ' : '') + '물빠르기 ' + t.lvName +
+      (t.range != null ? ' · 고저차 ' + t.range + 'cm' : '') + ' · ' + t.station.label + ' 기준';
+    var inner = t.range != null
+      ? ' <b>' + t.range + '</b><em>cm</em>'
+      : ' <em>' + tideStars(t.level) + '</em>';
+    return '<span class="tide-chip lv' + t.level + (over ? ' over' : '') + '" title="' + esc(tip) + '">🌊 ' + esc(t.name) + inner + '</span>';
   }
-  function tideInlineHtml(iso){
-    var t = tideOf(iso);
+  function tideInlineHtml(iso, port){
+    var t = tideOf(iso, port);
     if (!t) return '<span class="tide-inline">날짜를 고르면 물때가 표시돼요</span>';
-    return '<span class="tide-inline lv' + t.level + '">🌊 <b>' + esc(t.name) + '</b> <em>' + tideStars(t.level) + '</em> ' +
-      esc(t.lvName) + ' · ' + esc(lunarLabel(t.lunar)) + '</span>';
+    var s = '🌊 <b>' + esc(t.name) + '</b> ';
+    if (t.range != null) s += '<b>' + t.range + 'cm</b> ' + (t.range <= 400 ? '400 이하 ✓' : '400 초과') + ' · ';
+    else s += tideStars(t.level) + ' ' + esc(t.lvName) + ' · ';
+    s += esc(lunarLabel(t.lunar));
+    if (t.real) {
+      s += ' · 만조 ' + t.real.hi.map(function(x){ return minLabel(x[0]); }).join('/');
+      if (t.real.lo.length) s += ' · 간조 ' + t.real.lo.map(function(x){ return minLabel(x[0]); }).join('/');
+    }
+    return '<span class="tide-inline lv' + t.level + '">' + s + '</span>';
   }
-  function tideCardHtml(iso){
-    var t = tideOf(iso);
-    if (!t) return '<div class="tide-empty">날짜를 고르면 그날 물때와 물빠르기가 나와요.</div>';
+  function tideRows(list, kind){
+    if (!list || !list.length) return '';
+    return list.map(function(x){
+      return '<span class="tt ' + kind + '"><span>' + (kind === 'hi' ? '만조' : '간조') + ' ' + minLabel(x[0]) + '</span><b>' + x[1] + '</b><em>cm</em></span>';
+    }).join('');
+  }
+  function tideCardHtml(iso, port){
+    var t = tideOf(iso, port);
+    if (!t) return '<div class="tide-empty">날짜를 고르면 그날 물때와 고저차가 나와요.</div>';
+    var st = t.station;
     var bars = '';
     for (var i = 1; i <= 5; i++) bars += '<i class="' + (i <= t.level ? 'on' : '') + '"></i>';
+    var rangeTag = t.range != null
+      ? '<span class="tide-range' + (t.range > 400 ? ' over' : '') + '">고저차 ' + t.range + 'cm · ' + (t.range <= 400 ? '400 이하 ✓' : '400 초과') + '</span>'
+      : '<span class="tide-range est">실측 예보 없음 · 음력 추정</span>';
+    var tips = '<p class="tide-tip">' + esc(t.tip) + '</p>';
+    if (t.real) {
+      var turns = tideTurnList(t);
+      var dayTurn = turns.filter(function(x){ return x[0] >= 5 * 60 && x[0] <= 15 * 60; })[0];
+      tips = '<p class="tide-tip">물돌이(조류 정지) ' + turns.map(function(x){ return minLabel(x[0]); }).join(' · ') +
+        (dayTurn ? ' — 낮 물돌이 ' + minLabel(dayTurn[0]) : '') + '</p>';
+    }
+    var links = '<a href="https://www.badatime.com/' + st.code + '/graph/' + esc(iso) + '" target="_blank" rel="noopener">' + esc(st.label) + ' 상세 물때표 ↗</a>' +
+      '<span>' + (t.real ? '국립해양조사원 조석예보 · ' + esc(st.label) + ' 기준' : '음력 기반 추정 (내장 예보 2026-12~2027-03)') + '</span>';
     return '' +
       '<div class="tide-card lv' + t.level + '">' +
         '<div class="tide-badge"><b>' + esc(t.name) + '</b><em>' + tideStars(t.level) + '</em></div>' +
         '<div class="tide-info">' +
-          '<div class="tide-l1">' + esc(fmtDateY(iso, true)) + '<span class="tide-rel">' + esc(tideRelStr(iso)) + '</span></div>' +
+          '<div class="tide-l1">' + esc(fmtDateY(iso, true)) + '<span class="tide-rel">' + esc(tideRelStr(iso)) + '</span>' + rangeTag + '</div>' +
           '<div class="tide-l2"><s>물빠르기 ' + esc(t.lvName) + '</s><span>' + esc(lunarLabel(t.lunar)) + '</span>' +
             (t.phase ? '<span class="tide-phase">' + esc(t.phase) + '</span>' : '') + '</div>' +
+          (t.real ? '<div class="tide-tides">' + tideRows(t.real.hi, 'hi') + tideRows(t.real.lo, 'lo') + '</div>' : '') +
           '<div class="tide-meter">' + bars + '</div>' +
-          '<p class="tide-tip">' + esc(t.tip) + '</p>' +
+          tips +
         '</div>' +
       '</div>' +
-      '<div class="tide-links">' +
-        '<a href="https://www.badatime.com/" target="_blank" rel="noopener">바다타임에서 만조·간조 시각 보기 ↗</a>' +
-        '<span>서해 7물때식 · 음력 기준 자동 계산</span>' +
-      '</div>';
+      '<div class="tide-links">' + links + '</div>';
   }
   function nextSatStr(){
     var n = new Date(); n.setHours(0, 0, 0, 0);
@@ -1814,6 +2025,14 @@
     list.forEach(function(x){ var tt = tideOf(x.iso); if (tt) x.name = tt.name; });
     return list;
   }
+  function renderTideStations(){
+    var host = $('tideStations');
+    if (!host) return;
+    host.innerHTML = TIDE_STATIONS.map(function(s){
+      return '<button type="button" class="tide-st' + (s.id === ui.tideStation ? ' on' : '') +
+        '" data-act="tideStation" data-v="' + s.id + '" title="' + esc(s.sub) + '">' + esc(s.label) + '</button>';
+    }).join('');
+  }
   function renderTideWidget(){
     var inp = $('tideDate');
     if (!inp) return;
@@ -1821,6 +2040,7 @@
     if (!inp.value) inp.value = ui.tideDate;
     var iso = inp.value || ui.tideDate;
     ui.tideDate = iso;
+    renderTideStations();
     var q = $('tideQuick');
     if (q) {
       q.innerHTML = tideQuickList().map(function(x){
@@ -1831,9 +2051,9 @@
     var out = $('tideOut');
     if (out) out.innerHTML = tideCardHtml(iso);
   }
-  function renderTideInline(id, iso){
+  function renderTideInline(id, iso, port){
     var el = $(id);
-    if (el) el.innerHTML = tideInlineHtml(iso);
+    if (el) el.innerHTML = tideInlineHtml(iso, port);
   }
 
   /* ============================ 출조계획 ============================ */
@@ -1858,7 +2078,7 @@
     var nextBooked = up.filter(function(t){ return (t.status||'') !== 'done'; })[0];
     if (nextBooked) {
       var dd = dday(nextBooked.date + 'T06:00');
-      $('tripNext').innerHTML = '다음 출조 · <b>' + esc(fmtDate(nextBooked.date, true)) + ' ' + esc(nextBooked.port || '') + ' ' + esc(nextBooked.boat || '') + '</b> · ' + dd.l + ' ' + tideChipHtml(nextBooked.date);
+      $('tripNext').innerHTML = '다음 출조 · <b>' + esc(fmtDate(nextBooked.date, true)) + ' ' + esc(nextBooked.port || '') + ' ' + esc(nextBooked.boat || '') + '</b> · ' + dd.l + ' ' + tideChipHtml(nextBooked.date, nextBooked.port);
     } else {
       $('tripNext').textContent = '예정된 출조가 없어요. 새 계획을 추가해 보세요.';
     }
@@ -1868,6 +2088,8 @@
     $('tripPastList').innerHTML = past.length ? past.map(tripCard).join('') : '<div class="empty"><em>📖</em>지난 조행 기록이 아직 없어요.</div>';
     renderTideWidget();
     renderTripForm();
+    renderBackup();
+    renderLock();
     $('tripAddBtn').style.display = ui.tripForm ? 'none' : 'flex';
   }
   function tripCard(t){
@@ -1877,13 +2099,13 @@
       '<article class="trip-card ' + (t.status === 'done' ? 'done' : '') + '">' +
         '<div class="trip-head">' +
           '<span class="trip-date">' + esc(fmtDate(t.date, true)) + '</span>' +
-          tideChipHtml(t.date) +
+          tideChipHtml(t.date, t.port) +
           '<span class="status-pill ' + st.c + '">' + st.l + '</span>' +
           (dd ? '<span class="dd ' + dd.c + '" style="margin-left:auto">' + dd.l + '</span>' : '') +
         '</div>' +
-        '<div class="trip-body"><b>' + esc(t.port || '항구 미정') + '</b> · ' + esc(t.boat || '선사 미정') + '</div>' +
+        ((t.port || t.boat) ? '<div class="trip-body"><b>' + esc(t.port || '항구 미입력') + '</b>' + (t.boat ? ' · ' + esc(t.boat) : '') + '</div>' : '') +
         '<div class="trip-line">' +
-          '<span>' + esc(t.species || '어종 미정') + '</span>' +
+          (t.species ? '<span>' + esc(t.species) + '</span>' : '') +
           (t.catchCount !== '' && t.catchCount != null ? '<span>🐟 ' + esc(t.catchCount) + '마리</span>' : '') +
         '</div>' +
         (t.memo ? '<div class="trip-memo">' + esc(t.memo) + '</div>' : '') +
@@ -1913,7 +2135,7 @@
         '<div class="form-grid">' +
           '<div class="field"><label>날짜</label><input class="inp" type="date" id="tfDate" value="' + esc(t.date) + '"></div>' +
           '<div class="field"><label>상태</label><select id="tfStatus">' + statusOpts + '</select></div>' +
-          '<div class="field full" style="margin-top:-2px"><div class="tide-inline-wrap" id="tfTide">' + tideInlineHtml(t.date) + '</div></div>' +
+          '<div class="field full" style="margin-top:-2px"><div class="tide-inline-wrap" id="tfTide">' + tideInlineHtml(t.date, t.port) + '</div></div>' +
           '<div class="field"><label>항구</label><input class="inp" id="tfPort" list="tripPorts" value="' + esc(t.port) + '" placeholder="남당항"><datalist id="tripPorts">' + pOpts + '</datalist></div>' +
           '<div class="field"><label>선사</label><input class="inp" id="tfBoat" list="tripBoats" value="' + esc(t.boat) + '" placeholder="워너비호"><datalist id="tripBoats">' + bOpts + '</datalist></div>' +
           '<div class="field"><label>어종</label><input class="inp" id="tfSpecies" value="' + esc(t.species) + '" placeholder="먼바다 우럭 라이트지깅"></div>' +
@@ -2001,14 +2223,25 @@
     }).join('');
   }
 
+  function renderGearSeason(){
+    var host = $('gearSeasonChips');
+    if (!host) return;
+    var opts = [['all','전체'], ['rock','🐟 겨울 우럭'], ['duo','🐙 두족류']];
+    host.innerHTML = opts.map(function(o){
+      return '<button type="button" class="chip sm' + (ui.gearSeason === o[0] ? ' on' : '') +
+        '" data-act="gearSeason" data-v="' + o[0] + '">' + o[1] + '</button>';
+    }).join('');
+  }
   function renderGear(){
     $('gearCount').textContent = GEAR.length + '점';
     $('gearList').innerHTML = GEAR.map(function(g){
       var s = esc(g.s).replace(/금지|불리|주의/g, function(m){ return '<span class="caution">' + m + '</span>'; });
       return '<div class="gear-card"><div class="gear-ico">' + g.ico + '</div><div class="gear-body"><b>' + esc(g.n) + '</b><span>' + s + '</span></div></div>';
     }).join('');
+    renderGearSeason();
 
-    $('checkList').innerHTML = CHECKS.map(function(g){
+    var groups = CHECKS.filter(function(g){ return ui.gearSeason === 'all' || g.season === ui.gearSeason; });
+    $('checkList').innerHTML = groups.map(function(g){
       var done = g.items.filter(function(it){ return state.checks[it.id]; }).length;
       var pct = Math.round(done / g.items.length * 100);
       var items = g.items.map(function(it){
@@ -2021,8 +2254,187 @@
       }).join('');
       return '<div class="check-group">' +
         '<div class="check-head"><b>' + esc(g.title) + '</b><span class="prog">' + done + '/' + g.items.length + '</span></div>' +
+        (g.warn ? '<p class="ch-warn">' + esc(g.warn) + '</p>' : '') +
         '<div class="bar"><i style="width:' + pct + '%"></i></div>' + items + '</div>';
     }).join('');
+  }
+
+  /* ============================ 백업 · 복원 ============================ */
+  function backupData(){
+    return {
+      app: 'kgh-fishing-log', version: 2, room: FB_ROOM,
+      exportedAt: new Date().toISOString(),
+      trips: trips(), tips: tips(),
+      fleetNotes: state.fleetNotes || {},
+      customFleets: state.customFleets || {},
+      checks: state.checks || {},
+      seededAt: state.seededAt || 0, tipsAt: state.tipsAt || 0, checksAt: state.checksAt || 0
+    };
+  }
+  function renderBackup(){
+    var el = $('backupAt');
+    if (!el) return;
+    var last = 0;
+    try { last = parseInt(localStorage.getItem(STORE_KEY + '-lastbackup') || '0', 10) || 0; } catch (e) {}
+    el.textContent = last ? '최근 내보내기 ' + fmtDateY(new Date(last).toISOString(), false) : '';
+  }
+  function backupExport(){
+    var data = backupData();
+    var name = 'kgh-fishing-backup-' + todayStr() + '.json';
+    try {
+      var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+      try { localStorage.setItem(STORE_KEY + '-lastbackup', String(Date.now())); } catch (e) {}
+      renderBackup();
+      toast('백업 저장 · ' + name);
+    } catch (e) {
+      toast('백업 파일을 만들지 못했어요');
+    }
+  }
+  function backupImport(file){
+    if (!file) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      var o = null;
+      try { o = JSON.parse(String(fr.result || '')); } catch (e) { toast('JSON 파일이 아니에요'); return; }
+      if (!o || typeof o !== 'object') { toast('백업 파일 형식이 아니에요'); return; }
+      var tIn = Array.isArray(o.trips) ? o.trips.filter(function(x){ return x && typeof x === 'object'; }) : null;
+      var pIn = Array.isArray(o.tips) ? o.tips.filter(function(x){ return x && typeof x === 'object'; }) : null;
+      var fnIn = (o.fleetNotes && typeof o.fleetNotes === 'object') ? o.fleetNotes : null;
+      var cfIn = (o.customFleets && typeof o.customFleets === 'object') ? o.customFleets : null;
+      if (!tIn && !pIn && !fnIn && !cfIn) { toast('백업 파일에서 기록을 찾지 못했어요'); return; }
+      var sum = '출조 ' + (tIn ? tIn.length : 0) + '건 · 팁 ' + (pIn ? pIn.length : 0) + '개 · 선사 메모 ' + (fnIn ? Object.keys(fnIn).length : 0) + '건';
+      if (!confirm('이 백업으로 복원할까요?\n' + sum + '\n\n지금 기록은 이 기기에 자동 보관해 둡니다.')) return;
+      try { localStorage.setItem(STORE_KEY + '-before', JSON.stringify(backupData())); } catch (e) {}
+      if (tIn) { state.trips = tIn; push('trips', state.trips); }
+      if (pIn) { state.tips = pIn; state.tipsAt = Date.now(); push('tips', state.tips); push('tipsAt', state.tipsAt); }
+      if (fnIn) { state.fleetNotes = fnIn; push('fleetNotes', state.fleetNotes); }
+      if (cfIn) { state.customFleets = cfIn; boatsCache = null; push('customFleets', state.customFleets); }
+      var ckIn = (o.checks && typeof o.checks === 'object') ? o.checks : null;
+      if (ckIn) { state.checks = ckIn; state.checksAt = Date.now(); push('checks', state.checks); push('checksAt', state.checksAt); }
+      saveLocal();
+      renderAll();
+      if (ui.sheet && ui.sheet.id) renderSheet();
+      toast('복원 완료 · ' + sum);
+    };
+    fr.onerror = function(){ toast('파일을 읽지 못했어요'); };
+    fr.readAsText(file);
+  }
+
+  /* ============================ 편집 잠금(PIN) ============================ */
+  var LOCK = { on:false, salt:'', hash:'', at:0 };
+  var gate = { open:false, mode:'', pending:null };
+  function lockActive(){ return !!(LOCK && LOCK.on && LOCK.hash); }
+  function lockBlocked(){ return lockActive() && !gate.open; }
+  function hexOf(buf){
+    var b = new Uint8Array(buf), s = '';
+    for (var i = 0; i < b.length; i++) s += (b[i] < 16 ? '0' : '') + b[i].toString(16);
+    return s;
+  }
+  function newSalt(){
+    var a = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    return hexOf(a.buffer);
+  }
+  function weakHash(str){
+    var h = 5381;
+    for (var i = 0; i < str.length; i++) h = ((h * 33) ^ str.charCodeAt(i)) >>> 0;
+    return 'w' + h.toString(36) + '-' + str.length;
+  }
+  function hashPin(pin, salt){
+    var c = window.crypto;
+    if (c && c.subtle && c.subtle.importKey && window.TextEncoder) {
+      var enc = new TextEncoder();
+      return c.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveBits'])
+        .then(function(k){
+          return c.subtle.deriveBits({ name:'PBKDF2', salt: enc.encode(salt || ''), iterations: 120000, hash:'SHA-256' }, k, 256);
+        })
+        .then(hexOf)
+        .catch(function(){ return weakHash((salt || '') + '|' + pin); });
+    }
+    return Promise.resolve(weakHash((salt || '') + '|' + pin));
+  }
+  function renderLock(){
+    var chip = $('lockChip'), txt = $('lockText');
+    if (chip && txt) {
+      chip.classList.remove('on', 'off');
+      if (!lockActive()) { txt.textContent = '잠금 없음'; chip.title = '편집 잠금 없음 — 눌러서 PIN 설정'; }
+      else if (gate.open) { txt.textContent = '잠금 해제됨'; chip.classList.add('on'); chip.title = '이번 화면에서만 해제 — 눌러서 다시 잠그기'; }
+      else { txt.textContent = '잠금 중'; chip.classList.add('off'); chip.title = 'PIN 잠금 중 — 눌러서 해제'; }
+    }
+    var st = $('lockState'), desc = $('lockDesc'), btn = $('lockBtn'), extra = $('lockExtra');
+    if (st) st.textContent = !lockActive() ? '잠금 없음' : (gate.open ? '잠금 해제됨' : '잠금 중');
+    if (desc) desc.textContent = !lockActive()
+      ? '잠금이 없어요 — 링크를 아는 사람은 누구나 기록을 고칠 수 있어요.'
+      : (gate.open ? '이번 화면에서 잠금을 풀었어요. 다 쓰면 다시 잠가 두세요.' : '기록을 고치려면 PIN이 필요해요.');
+    if (btn) btn.textContent = !lockActive() ? 'PIN 설정' : (gate.open ? '다시 잠그기' : '잠금 해제');
+    if (extra) extra.style.display = (lockActive() && gate.open) ? 'flex' : 'none';
+  }
+  function openPin(mode, msg){
+    gate.mode = mode;
+    var modal = $('pinModal'), fields = $('pinFields'), title = $('pinTitle'), pm = $('pinMsg'), err = $('pinErr');
+    if (!modal) return;
+    err.textContent = '';
+    if (mode === 'set' || mode === 'change') {
+      title.textContent = mode === 'set' ? 'PIN 설정' : 'PIN 변경';
+      pm.textContent = mode === 'set' ? '기록을 지키는 4자리 PIN을 정해 주세요.' : '새 4자리 PIN을 두 번 입력해 주세요.';
+      fields.innerHTML = '<input class="pin-inp" id="pinA" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="새 PIN 4자리" placeholder="••••">' +
+        '<input class="pin-inp" id="pinB" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="새 PIN 확인" placeholder="••••">';
+    } else {
+      title.textContent = 'PIN 잠금 해제';
+      pm.textContent = msg || '설정한 4자리 PIN을 입력해 주세요.';
+      fields.innerHTML = '<input class="pin-inp" id="pinA" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN 4자리" placeholder="••••">';
+    }
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    setTimeout(function(){ var a = $('pinA'); if (a) a.focus(); }, 60);
+  }
+  function closePin(){
+    var m = $('pinModal');
+    if (m) { m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); }
+    gate.mode = '';
+  }
+  function pinSubmit(){
+    var err = $('pinErr');
+    var a = ($('pinA') && $('pinA').value || '').trim();
+    var mode = gate.mode;
+    if (!/^[0-9]{4}$/.test(a)) { err.textContent = '4자리 숫자를 입력해 주세요'; return; }
+    if (mode === 'set' || mode === 'change') {
+      var b = ($('pinB') && $('pinB').value || '').trim();
+      if (a !== b) { err.textContent = '두 번 입력한 PIN이 달라요'; return; }
+      var salt = newSalt();
+      hashPin(a, salt).then(function(h){
+        LOCK = { on:true, salt:salt, hash:h, at: Date.now() };
+        gate.open = true;
+        push('lock', LOCK);
+        saveLocal(); renderLock(); closePin();
+        toast(mode === 'set' ? 'PIN 잠금을 설정했어요' : 'PIN을 바꿨어요');
+      });
+      return;
+    }
+    hashPin(a, LOCK.salt).then(function(h){
+      if (h !== LOCK.hash) { err.textContent = 'PIN이 맞지 않아요'; return; }
+      gate.open = true;
+      renderLock(); closePin();
+      toast('잠금을 풀었어요');
+      var p = gate.pending;
+      gate.pending = null;
+      if (p) setTimeout(function(){ try { p.click(); } catch (e) {} }, 160);
+    });
+  }
+  function lockRemove(){
+    if (!lockActive()) { openPin('set'); return; }
+    if (!confirm('PIN 잠금을 끌까요? 이후에는 누구나 기록을 고칠 수 있어요.')) return;
+    LOCK = { on:false, salt:'', hash:'', at: Date.now() };
+    gate.open = false;
+    push('lock', LOCK);
+    saveLocal(); renderLock(); renderTrips();
+    toast('잠금을 껐어요');
   }
 
   /* ============================ 렌더/탭 ============================ */
@@ -2048,12 +2460,53 @@
   }
 
   /* ============================ 이벤트 ============================ */
+  var WRITE_ACTS = {
+    sheetSave:1, histSave:1, histDelete:1, fleetDelete:1, fleetAddSave:1,
+    tripSave:1, tripDelete:1, tipSave:1, tipPin:1, tipDel:1, checkReset:1, backupImport:1
+  };
   document.addEventListener('click', function(e){
     var el = e.target.closest('[data-act]');
     if (!el) return;
     var act = el.getAttribute('data-act');
 
+    if (WRITE_ACTS[act] && lockBlocked()) {
+      gate.pending = el;
+      openPin('unlock');
+      toast('PIN 잠금 중이에요');
+      return;
+    }
+
     if (act === 'tab') { setTab(el.getAttribute('data-tab')); return; }
+    if (act === 'tideStation') {
+      ui.tideStation = el.getAttribute('data-v') || 'namdang';
+      renderTideWidget(); return;
+    }
+    if (act === 'gearSeason') {
+      ui.gearSeason = el.getAttribute('data-v') || 'all';
+      renderGear(); return;
+    }
+    if (act === 'backupExport') { backupExport(); return; }
+    if (act === 'backupImport') {
+      var bf = $('backupFile');
+      if (bf) { bf.value = ''; bf.click(); }
+      return;
+    }
+    if (act === 'lockOpen') {
+      if (!lockActive()) openPin('set');
+      else if (gate.open) {
+        gate.open = false; renderLock(); toast('다시 잠갔어요');
+      } else openPin('unlock');
+      return;
+    }
+    if (act === 'lockChange') {
+      if (!lockActive()) { openPin('set'); return; }
+      if (!gate.open) { openPin('unlock'); return; }
+      openPin('change');
+      return;
+    }
+    if (act === 'lockRemove') { lockRemove(); return; }
+    if (act === 'pinClose') { closePin(); return; }
+    if (act === 'pinSubmit') { pinSubmit(); return; }
 
     if (act === 'openPort') {
       ui.openPort = el.getAttribute('data-v');
@@ -2367,8 +2820,21 @@
   });
 
   document.addEventListener('change', function(e){
+    if (e.target.id === 'backupFile') {
+      var file = e.target.files && e.target.files[0];
+      if (file) {
+        if (lockBlocked()) { gate.pending = null; openPin('unlock', '복원에도 PIN이 필요해요.'); return; }
+        backupImport(file);
+      }
+      return;
+    }
     var el = e.target.closest('[data-act="check"]');
     if (el) {
+      if (lockBlocked()) {
+        el.checked = !el.checked;
+        openPin('unlock', '체크 저장에도 PIN이 필요해요.');
+        return;
+      }
       var id = el.getAttribute('data-id');
       if (el.checked) state.checks[id] = 1; else delete state.checks[id];
       state.checksAt = Date.now();
@@ -2387,8 +2853,9 @@
       renderTideWidget();
       return;
     }
-    if (e.target.id === 'tfDate') { renderTideInline('tfTide', e.target.value); return; }
-    if (e.target.id === 'shHistDate') { renderTideInline('shHistTide', e.target.value); return; }
+    if (e.target.id === 'tfDate') { renderTideInline('tfTide', e.target.value, ($('tfPort') ? $('tfPort').value : '')); return; }
+    if (e.target.id === 'tfPort') { renderTideInline('tfTide', ($('tfDate') ? $('tfDate').value : ''), e.target.value); return; }
+    if (e.target.id === 'shHistDate') { renderTideInline('shHistTide', e.target.value, (ui.sheet && ui.sheet.id ? (boatById(ui.sheet.id) || {}).port : '')); return; }
   });
 
   document.addEventListener('input', function(e){
@@ -2402,6 +2869,8 @@
   });
 
   document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && $('pinModal') && $('pinModal').classList.contains('open')) { closePin(); return; }
+    if (e.key === 'Enter' && e.target && (e.target.id === 'pinA' || e.target.id === 'pinB')) { e.preventDefault(); pinSubmit(); return; }
     if (e.key === 'Escape' && ui.sheet && ui.sheet.id) { closeSheet(); return; }
     var ae = document.activeElement;
     if (ae && (e.key === 'Enter' || e.key === ' ') && ae.getAttribute && ae.getAttribute('data-act') === 'fleetOpen') {
@@ -2421,6 +2890,7 @@
   try { savedTab = localStorage.getItem(STORE_KEY + '-tab'); } catch (err) {}
   if (savedTab && ['open','fleet','trips','gear','tips'].indexOf(savedTab) >= 0) ui.tab = savedTab;
 
+  renderLock();
   setTab(ui.tab, true);
   setSync('wait', '연결 중');
   bootFirebase();
