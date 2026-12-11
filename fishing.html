@@ -198,6 +198,24 @@
   .tag.plat{background:rgba(240,171,252,.13);color:#f4c9ff;border-color:rgba(240,171,252,.26)}
   .tag.warn{background:rgba(251,191,36,.14);color:#ffd77a;border-color:rgba(251,191,36,.3)}
   .tag.added{background:rgba(255,255,255,.05);color:var(--muted)}
+  .tag.nb{background:rgba(240,171,252,.14);color:#f4c9ff;border-color:rgba(240,171,252,.30)}
+  .tag.nbv{background:rgba(251,191,36,.20);color:#ffe6a8;border-color:rgba(251,191,36,.48)}
+  .tag.dist{background:rgba(125,211,252,.10);color:#b7d9ef}
+  .nb-summary{
+    border:1px dashed rgba(251,191,36,.38);background:rgba(251,191,36,.07);border-radius:14px;
+    padding:11px 13px;margin:0 0 10px;font-size:12px;line-height:1.6;color:#d6e8f6;
+  }
+  .nb-summary b{color:#ffd77a;font-weight:800}
+  .nb-summary .nb-line{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .nb-summary .nb-chip{
+    border:1px solid rgba(251,191,36,.3);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;
+    color:#ffe6a8;background:rgba(251,191,36,.10);white-space:nowrap;
+  }
+  .nb-summary .nb-memo{margin-top:7px;color:#9fc0d6;font-size:11.5px}
+  .region-head .km{
+    margin-left:6px;font-size:10.5px;font-weight:800;color:#9cdcff;background:rgba(56,189,248,.14);
+    border:1px solid rgba(56,189,248,.3);border-radius:999px;padding:1px 7px;vertical-align:middle;
+  }
   .note{font-size:11.5px;color:var(--muted);margin-top:7px}
   .card-foot{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
   .muted-note{font-size:11px;color:var(--muted-2)}
@@ -746,10 +764,13 @@
       <div class="filter-row">
         <select class="select" id="fleetPortSelect" aria-label="항구 선택"></select>
         <button class="chip on sm" data-act="fleetStar" data-v="star">⭐ 주인장 추천</button>
+        <button class="chip sm" data-act="fleetNb" data-v="nb">📔 수첩 추천</button>
+        <button class="chip sm" data-act="fleetNbv" data-v="nbv">🚢 수첩 다녀온 곳</button>
         <button class="chip sm" data-act="fleetRecorded" data-v="rec">내 기록 있는 배</button>
       </div>
       </div>
       <div class="sec-head"><h2>선사 도감</h2><span class="count" id="fleetCount"></span><span class="right" id="fleetHint"></span></div>
+      <div id="nbSummary"></div>
       <div id="fleetList"></div>
       <button class="btn wide ghost" data-act="fleetAddToggle" id="fleetAddBtn" style="margin-top:12px;border-style:dashed">＋ 선사 직접 추가</button>
       <div id="fleetAddPanel"></div>
@@ -902,6 +923,10 @@
   /* ============================ 기본 데이터 ============================ */
   var WD = ['일','월','화','수','목','금','토'];
   var INTEREST = ['남당항','오천항','삼길포항','회변항','대천항'];
+  /* --- 수첩(2026-12-12 손글씨)에 적힌 항구까지의 거리(km) --- */
+  var PORT_DIST = { '오천항':88, '마검포항':96, '대천항':100 };
+  /* --- 수첩 메모 --- */
+  var NB_MEMO = '참치 · 어신 45';
   var STATUS = {
     none:    { l:'미평가',   c:'s-none' },
     wish:    { l:'가고싶음', c:'s-wish' },
@@ -959,7 +984,7 @@
       {n:'은하1호', sp:'쭈/갑', add:true}, {n:'영석호', sp:'쭈/갑', add:true}
     ]},
     { name:'전곡항', port:'전곡항', boats:[
-      {n:'왕선장호', sp:'갑'}, {n:'예지퀸호', sp:'쭈/갑'}, {n:'엠퍼러호', sp:'갑'}
+      {n:'왕선장호', sp:'갑', nb:true}, {n:'예지퀸호', sp:'쭈/갑', alias:'예지킴', nb:true}, {n:'엠퍼러호', sp:'갑', nb:true}
     ]},
     { name:'삼길포항', port:'삼길포항', boats:[
       {n:'만석호', sp:'쭈/갑'}, {n:'헤르메스호', sp:'쭈/갑'}, {n:'동성호', sp:'쭈/갑'},
@@ -979,50 +1004,63 @@
       {n:'천일호', sp:'갑'}, {n:'해신1호', sp:'쭈'}
     ]},
     { name:'남당항', port:'남당항', boats:[
-      {n:'라마르호', sp:'쭈', star:true}, {n:'워너비호', sp:'쭈', star:true}, {n:'장현호', sp:'쭈'},
-      {n:'뉴대성호', sp:'쭈'}, {n:'대성호', sp:'쭈'}, {n:'해성호', sp:'쭈/갑'}, {n:'동백호', sp:'갑'},
+      {n:'라마르호', sp:'쭈', star:true}, {n:'워너비호', sp:'쭈', star:true, nb:true}, {n:'장현호', sp:'쭈', nb:true},
+      {n:'뉴대성호', sp:'쭈'}, {n:'대성호', sp:'쭈', nb:true}, {n:'해성호', sp:'쭈/갑'}, {n:'동백호', sp:'갑', nb:true},
+      {n:'태성호', sp:'쭈', nb:true},
       {n:'거북선호', sp:'쭈/갑', add:true}, {n:'유니콘호', sp:'쭈/갑', add:true}
     ]},
     { name:'대야도항', port:'대야도항', boats:[
       {n:'아일랜드호', sp:'갑', star:true}, {n:'복성호', sp:'갑', star:true}
     ]},
     { name:'회변항', port:'회변항', boats:[
-      {n:'오성스타호', sp:'갑'}, {n:'몽스타호', sp:'쭈/갑'}
+      {n:'오성스타호', sp:'갑', nb:true}, {n:'몽스타호', sp:'쭈/갑', alias:'봉스타', nb:true}
     ]},
     { name:'영목항', port:'영목항', boats:[
-      {n:'청광호', sp:'갑', star:true}, {n:'청남호', sp:'갑'}, {n:'구라미끼호', sp:'갑'},
-      {n:'해성2호', sp:'갑'}, {n:'해복호', sp:'갑'}, {n:'맥가이버호', sp:'쭈/갑', add:true}
+      {n:'청광호', sp:'갑', star:true, nb:true}, {n:'청남호', sp:'갑', nb:true}, {n:'구라미끼호', sp:'갑', nb:true},
+      {n:'해성2호', sp:'갑', nb:true}, {n:'해복호', sp:'갑', nb:true}, {n:'맥가이버호', sp:'쭈/갑', add:true}
     ]},
     { name:'오천항', port:'오천항', boats:[
-      {n:'나폴리호', sp:'갑', star:true}, {n:'뉴나폴리호', sp:'갑'}, {n:'샤크호', sp:'갑', star:true},
-      {n:'범블비호', sp:'갑', star:true}, {n:'한프로호', sp:'갑'}, {n:'씨빙이호', sp:'갑'},
-      {n:'바이트호', sp:'쭈/갑'}, {n:'똥까호', sp:'갑'}, {n:'야무진호', sp:'갑', alias:'야무진피싱'},
-      {n:'유진호', sp:'쭈/갑'}, {n:'물돌이호', sp:'쭈'}, {n:'자이언트호', sp:'쭈/갑'},
-      {n:'성령5호', sp:'쭈'}, {n:'프랜드호', sp:'갑'}, {n:'발키리호', sp:'쭈/갑'},
-      {n:'꽃돼지호', sp:'쭈', star:true}, {n:'호랭이호', sp:'쭈'},
-      {n:'도지호', sp:'쭈/갑', add:true}, {n:'금땡이호', sp:'쭈/갑', add:true},
-      {n:'해모수호', sp:'쭈/갑', add:true}, {n:'동문낚시', sp:'쭈/갑', add:true}
+      {n:'나폴리호', sp:'갑', star:true, nbv:true}, {n:'뉴나폴리호', sp:'갑'}, {n:'샤크호', sp:'갑', star:true, nbv:true},
+      {n:'범블비호', sp:'갑', star:true, nb:true}, {n:'한프로호', sp:'갑', nbv:true}, {n:'씨빙이호', sp:'갑'},
+      {n:'바이트호', sp:'쭈/갑'}, {n:'야무진호', sp:'갑', alias:'야무진피싱', nb:true},
+      {n:'유진호', sp:'쭈/갑', nb:true}, {n:'물돌이호', sp:'쭈', nb:true}, {n:'자이언트호', sp:'쭈/갑'},
+      {n:'성령5호', sp:'쭈'}, {n:'프랜드호', sp:'갑', alias:'프랜즈', nb:true}, {n:'발키리호', sp:'쭈/갑', nbv:true},
+      {n:'꽃돼지호', sp:'쭈', star:true, nb:true}, {n:'호랭이호', sp:'쭈', nb:true},
+      {n:'도지호', sp:'쭈/갑', add:true, nb:true}, {n:'금땡이호', sp:'쭈/갑', add:true, nb:true},
+      {n:'해모수호', sp:'쭈/갑', add:true}, {n:'동문낚시', sp:'쭈/갑', add:true},
+      /* 수첩에서 새로 추가 */
+      {n:'카즈미호', sp:'갑', nbv:true}, {n:'썬가드호', sp:'갑', nb:true, memo:'스피드선단'},
+      {n:'빅보스호', sp:'갑', nb:true}, {n:'메가호', sp:'갑', nb:true}, {n:'프린스호', sp:'갑', nb:true},
+      {n:'바이킹2호', sp:'갑', nb:true}, {n:'가즈아호', sp:'갑', nb:true}, {n:'독수리호', sp:'갑', nb:true},
+      {n:'캡틴호', sp:'갑', nb:true}, {n:'카이만호', sp:'갑', nb:true}
     ]},
     { name:'대천항', port:'대천항', boats:[
-      {n:'뉴아인스호', sp:'갑'}, {n:'아인스호', sp:'갑'}, {n:'제우스호', sp:'쭈'},
-      {n:'아크호', sp:'갑'}, {n:'스페이스호', sp:'쭈'}, {n:'금까마귀호', sp:'쭈/갑'}
+      {n:'뉴아인스호', sp:'갑', nb:true}, {n:'아인스호', sp:'갑', nb:true}, {n:'제우스호', sp:'쭈', nb:true},
+      {n:'아크호', sp:'갑'}, {n:'스페이스호', sp:'쭈', nb:true}, {n:'금까마귀호', sp:'쭈/갑', nb:true},
+      {n:'팀루피', sp:'', nb:true}, {n:'수퍼맨호', sp:'', nb:true}, {n:'스파이더호', sp:'', nb:true},
+      {n:'까칠이호', sp:'', nb:true}, {n:'야야호', sp:'', nb:true}
+    ]},
+    /* 수첩에서 군산으로 적힌 똥까호 (앱에서는 원래 오천항에 있었다) */
+    { name:'군산', port:'군산항', boats:[
+      {n:'똥까호', sp:'갑', nbv:true, memo:'수첩 군산 항목에 다녀온 표시'}
     ]},
     { name:'무창포항', port:'무창포항', boats:[
       {n:'글로리호', sp:'갑', star:true}, {n:'지니피싱호', sp:'갑'}, {n:'배짱호', sp:'갑', star:true},
       {n:'청춘호', sp:'갑'}, {n:'뉴체이스호', sp:'갑'}, {n:'히트호', sp:'갑'},
-      {n:'킹피쉬호', sp:'갑'}, {n:'피싱마린호', sp:'갑'}
+      {n:'킹피쉬호', sp:'갑'}, {n:'피싱마린호', sp:'갑'}, {n:'헤라호', sp:'', nb:true}
     ]},
     { name:'홍원항', port:'홍원항', boats:[
-      {n:'비너스마린호', sp:'문어', star:true}, {n:'뉴카니발호', sp:'쭈', star:true},
-      {n:'도깨비호', sp:'쭈/갑'}, {n:'타이탄호', sp:'쭈/갑'}, {n:'제이티호', sp:'쭈'},
+      {n:'비너스마린호', sp:'문어', star:true, nb:true}, {n:'뉴카니발호', sp:'쭈', star:true, nb:true},
+      {n:'도깨비호', sp:'쭈/갑', nb:true}, {n:'타이탄호', sp:'쭈/갑'}, {n:'제이티호', sp:'쭈', alias:'캡틴제이티', nb:true},
+      {n:'태비연호', sp:'', nb:true, memo:'수첩 표기 — 실존 선사명 확인 필요'},
       {n:'피싱매니아호', sp:'쭈/갑', add:true}, {n:'레드펄호', sp:'쭈/갑', add:true}, {n:'뉴해양호', sp:'쭈/갑', add:true}
     ]},
     { name:'비응항', port:'비응항', boats:[
-      {n:'이글스호', sp:'갑', star:true}, {n:'블랙이글스호', sp:'문어', star:true}, {n:'갈매기호', sp:'문어', star:true},
-      {n:'샤크호', sp:'쭈/갑'}, {n:'슈퍼마린호', sp:'갑', star:true}, {n:'닥스호', sp:'갑', star:true},
-      {n:'뚱스호', sp:'갑', star:true}, {n:'먹깨비호', sp:'갑'}, {n:'임마누엘호', sp:'문어/갑', star:true},
-      {n:'바다하리호', sp:'갑'}, {n:'포세이돈호', sp:'문어/갑'}, {n:'아시아호', sp:'문어/갑'},
-      {n:'다온호', sp:'문어', star:true}, {n:'오드리호', sp:'갑'}, {n:'고수호', sp:'문어/갑'}, {n:'365호', sp:'문어'}
+      {n:'이글스호', sp:'갑', star:true, nb:true}, {n:'블랙이글스호', sp:'문어', star:true, nb:true}, {n:'갈매기호', sp:'문어', star:true},
+      {n:'샤크호', sp:'쭈/갑', nb:true}, {n:'슈퍼마린호', sp:'갑', star:true, nb:true}, {n:'닥스호', sp:'갑', star:true, nb:true},
+      {n:'뚱스호', sp:'갑', star:true, alias:'상스', nb:true}, {n:'먹깨비호', sp:'갑', nb:true}, {n:'임마누엘호', sp:'문어/갑', star:true, nb:true},
+      {n:'바다하리호', sp:'갑', nb:true}, {n:'포세이돈호', sp:'문어/갑', nb:true}, {n:'아시아호', sp:'문어/갑', nb:true},
+      {n:'다온호', sp:'문어', star:true, alias:'다은', nb:true}, {n:'오드리호', sp:'갑', nb:true}, {n:'고수호', sp:'문어/갑', nb:true}, {n:'365호', sp:'문어'}
     ]},
     { name:'격포항', port:'격포항', boats:[
       {n:'새천년호', sp:'외수질'}, {n:'럭키스타호', sp:'외수질'}, {n:'넘버원1호', sp:'갑'},
@@ -1110,7 +1148,7 @@
 
   /* ============================ 상태 ============================ */
   var state = { fleetNotes:{}, trips:null, customFleets:{}, checks:{}, tips:[], tipsAt:0, seededAt:0, checksAt:0 };
-  var ui = { tab:'open', tipCat:'all', tipForm:null, openPort:'all', openMonth:'all', fleetPort:'all', fleetQ:'', fleetStar:false, fleetRecorded:false, tripForm:null, addFleet:false, tideDate:'', tideStation:'namdang', gearSeason:'all',
+  var ui = { tab:'open', tipCat:'all', tipForm:null, openPort:'all', openMonth:'all', fleetPort:'all', fleetQ:'', fleetStar:false, fleetNb:false, fleetNbv:false, fleetRecorded:false, tripForm:null, addFleet:false, tideDate:'', tideStation:'namdang', gearSeason:'all',
     sheet:{ id:null, draftStatus:'none', draftRating:0, memo:'', memoDirty:false, histForm:null, histDate:'', histSp:'', histCatch:'', histMemo:'' } };
   var boatsCache = null;
 
@@ -1134,7 +1172,8 @@
       r.boats.forEach(function(b){
         out.push({
           id: hashId(r.port + '|' + b.n), n: b.n, sp: b.sp || '', star: !!b.star,
-          port: r.port, region: r.name, loc: b.loc || '', add: !!b.add, alias: b.alias || ''
+          port: r.port, region: r.name, loc: b.loc || '', add: !!b.add, alias: b.alias || '',
+          nb: !!b.nb, nbv: !!b.nbv, memo: b.memo || '', dist: PORT_DIST[r.port] || 0
         });
       });
     });
@@ -1485,6 +1524,8 @@
       b.classList.toggle('on', ui.fleetPort === b.getAttribute('data-v'));
     });
     document.querySelector('[data-act="fleetStar"]').classList.toggle('on', ui.fleetStar);
+    document.querySelector('[data-act="fleetNb"]').classList.toggle('on', ui.fleetNb);
+    document.querySelector('[data-act="fleetNbv"]').classList.toggle('on', ui.fleetNbv);
     document.querySelector('[data-act="fleetRecorded"]').classList.toggle('on', ui.fleetRecorded);
   }
   function fleetFiltered(){
@@ -1492,23 +1533,47 @@
     return boats().filter(function(b){
       if (ui.fleetPort !== 'all' && b.port !== ui.fleetPort) return false;
       if (ui.fleetStar && !b.star) return false;
+      if (ui.fleetNb && !b.nb) return false;
+      if (ui.fleetNbv && !b.nbv) return false;
       if (ui.fleetRecorded) {
         var nt = note(b.id);
         var hasHist = fleetTripsOf(b).length > 0;
         if (!hasHist && !(nt.status && nt.status !== 'none') && !nt.memo && !nt.rating) return false;
       }
       if (q) {
-        var hay = (b.n + ' ' + (b.alias||'') + ' ' + b.port + ' ' + b.region + ' ' + b.sp + ' ' + (b.loc||'')).toLowerCase();
+        var hay = (b.n + ' ' + (b.alias||'') + ' ' + b.port + ' ' + b.region + ' ' + b.sp + ' ' + (b.loc||'') + ' ' + (b.memo||'')).toLowerCase();
         if (hay.indexOf(q) < 0) return false;
       }
       return true;
     });
   }
+  /* 수첩(2026-12-12 손글씨) 요약 — 다녀온 곳/추천 수, 항구별 거리, 수첩 메모 */
+  function renderNbSummary(){
+    var host = $('nbSummary');
+    if (!host) return;
+    var all = boats();
+    var nbv = all.filter(function(b){ return b.nbv; });
+    var nb = all.filter(function(b){ return b.nb && !b.nbv; });
+    var km = [];
+    Object.keys(PORT_DIST).forEach(function(p){ km.push(p + ' ' + PORT_DIST[p] + 'km'); });
+    var h = '<div class="nb-summary"><div class="nb-line">' +
+      '<b>📔 수첩 반영</b>' +
+      '<span class="nb-chip">🚢 다녀온 ' + nbv.length + '척</span>' +
+      '<span class="nb-chip">추천 ' + nb.length + '척</span>' +
+      (km.length ? '<span class="nb-chip">거리 ' + esc(km.join(' · ')) + '</span>' : '') +
+      '</div>' +
+      (nbv.length ? '<div class="nb-memo">다녀온 곳 · ' + esc(nbv.map(function(b){ return b.n + '(' + b.port + ')'; }).join(', ')) + '</div>' : '') +
+      (NB_MEMO ? '<div class="nb-memo">수첩 메모 · ' + esc(NB_MEMO) + '</div>' : '') +
+      '</div>';
+    host.innerHTML = h;
+  }
   function renderFleetList(){
     var list = fleetFiltered();
     $('fleetCount').textContent = list.length + '척';
     var total = boats().length;
-    $('fleetHint').textContent = (ui.fleetStar || ui.fleetRecorded) ? '전체 ' + total + '척 중' : '';
+    var filtered = (ui.fleetStar || ui.fleetNb || ui.fleetNbv || ui.fleetRecorded);
+    $('fleetHint').textContent = filtered ? '전체 ' + total + '척 중' : '';
+    renderNbSummary();
     var host = $('fleetList');
 
     var groups = {}, order = [];
@@ -1516,7 +1581,7 @@
       if (!groups[b.port]) { groups[b.port] = []; order.push(b.port); }
       groups[b.port].push(b);
     });
-    var showEmpty = !ui.fleetQ && !ui.fleetRecorded && !ui.fleetStar;
+    var showEmpty = !ui.fleetQ && !ui.fleetRecorded && !ui.fleetStar && !ui.fleetNb && !ui.fleetNbv;
     if (showEmpty) {
       REGIONS.forEach(function(r){
         if (!r.boats.length && !groups[r.port] && (ui.fleetPort === 'all' || ui.fleetPort === r.port)) order.push(r.port);
@@ -1539,7 +1604,13 @@
       var reg = null;
       REGIONS.forEach(function(r){ if (r.port === p) reg = r; });
       var sub = arr.length ? (arr[0].region !== p ? arr[0].region : (arr[0].loc || '')) : (reg && reg.sub || '');
+      var km = PORT_DIST[p] || 0;
+      var nbvN = arr.filter(function(b){ return b.nbv; }).length;
+      var nbN = arr.filter(function(b){ return b.nb && !b.nbv; }).length;
       html += '<div class="region-head' + (mine ? ' mine' : '') + '"><b>' + esc(p) + '</b>' +
+              (km ? '<span class="km">🚗 ' + km + 'km</span>' : '') +
+              (nbvN ? '<span class="km">🚢 다녀온 ' + nbvN + '</span>' : '') +
+              (nbN ? '<span class="km">📔 추천 ' + nbN + '</span>' : '') +
               (sub ? '<span>' + esc(sub) + '</span>' : '') + '<em>' + (arr.length ? arr.length + '척' : '선사 없음') + '</em></div>';
       if (!arr.length) {
         html += '<div class="card"><div class="note" style="margin:0">' + esc((reg && reg.note) || '등록된 선사가 없어요.') + '</div></div>';
@@ -1570,6 +1641,10 @@
     if (b.loc) tags += '<span class="tag">' + esc(b.loc) + '</span>';
     if (spLabel(b.sp)) tags += '<span class="tag">' + esc(spLabel(b.sp)) + '</span>';
     if (b.star) tags += '<span class="tag warn">⭐ 주인장 추천</span>';
+    if (b.nbv) tags += '<span class="tag nbv">🚢 수첩 다녀온 곳</span>';
+    else if (b.nb) tags += '<span class="tag nb">📔 수첩 추천</span>';
+    if (b.dist) tags += '<span class="tag dist">🚗 ' + b.dist + 'km</span>';
+    if (b.memo) tags += '<span class="tag added">' + esc(b.memo) + '</span>';
     if (hist.length) tags += '<span class="tag done">🚢 승선 ' + hist.length + '회</span>';
     if (all.length) tags += '<span class="tag">최근 ' + esc(fmtDateY(all[0].date)) + '</span>';
     if (b.add) tags += '<span class="tag added">오픈일정</span>';
@@ -2528,6 +2603,14 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     }
     if (act === 'fleetStar') {
       ui.fleetStar = !ui.fleetStar;
+      renderFleet(); return;
+    }
+    if (act === 'fleetNb') {
+      ui.fleetNb = !ui.fleetNb;
+      renderFleet(); return;
+    }
+    if (act === 'fleetNbv') {
+      ui.fleetNbv = !ui.fleetNbv;
       renderFleet(); return;
     }
     if (act === 'fleetRecorded') {
