@@ -151,7 +151,7 @@
   .chip.star.on{background:linear-gradient(145deg,#b45309,#d97706);color:#fff8e6}
   .chip.sm{padding:6px 11px;font-size:12px}
 
-  .filter-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .filter-row{display:flex;align-items:center;gap:8px;row-gap:6px;flex-wrap:wrap;margin-bottom:10px}
   .select{
     appearance:none;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#b9d3e6;
     border-radius:999px;padding:7px 30px 7px 13px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
@@ -1767,6 +1767,10 @@
     if (b.loc) sub += '<span class="tag">' + esc(b.loc) + '</span>';
     if (b.alias) sub += '<span class="tag">' + esc(b.alias) + '</span>';
     if (b.star) sub += '<span class="tag warn">⭐ 주인장 추천</span>';
+    if (b.nbv) sub += '<span class="tag nbv">🚢 수첩 다녀온 곳</span>';
+    else if (b.nb) sub += '<span class="tag nb">📔 수첩 추천</span>';
+    if (b.memo) sub += '<span class="tag added">' + esc(b.memo) + '</span>';
+    if (b.dist) sub += '<span class="tag dist">🚗 ' + b.dist + 'km</span>';
     if (hist.length) sub += '<span class="tag done">🚢 승선 ' + hist.length + '회</span>';
     $('sheetSub').innerHTML = sub;
 
