@@ -9,10 +9,11 @@
 </style>
 <div class="box">
   <div>390 × 844 · fishing.html</div>
-  <iframe id="fr" src="fishing.html"></iframe>
+  <iframe id="fr"></iframe>
 </div>
 <script>
   var fr = document.getElementById('fr');
+  fr.src = 'fishing.html?t=' + Date.now();
   fr.addEventListener('load', function(){
     try {
       var d = fr.contentDocument;
@@ -22,7 +23,7 @@
         var h = d.getElementById('tripUpList') || d.getElementById('tripSummary');
         if (h) h.scrollIntoView();
         fr.contentWindow.scrollBy(0, -60);
-      }, 1200);
+      }, 1500);
     } catch (e) { document.title = 'harness error: ' + e.message; }
   });
 </script>
