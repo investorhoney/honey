@@ -1164,8 +1164,8 @@
       <button type="button" class="lb-btn mini" data-act="lbZoomOut" aria-label="축소" title="축소">－</button>
       <span class="lb-zoom" id="lbZoomVal">맞춤</span>
       <button type="button" class="lb-btn mini" data-act="lbZoomIn" aria-label="확대" title="확대">＋</button>
-      <button type="button" class="lb-btn" data-act="lbNewTab" title="새 창에서 원본 크기로 보기">🖼 새 창</button>
-      <button type="button" class="lb-btn" data-act="lbDownload" title="사진 파일로 저장">💾 저장</button>
+      <button type="button" class="lb-btn" data-act="lbNewTab" title="새 창에서 원본 크기로 보기">↗ 새 창</button>
+      <button type="button" class="lb-btn" data-act="lbDownload" title="사진 파일로 저장">↓ 저장</button>
     </div>
     <button type="button" class="lb-x" data-act="lbClose" aria-label="사진 닫기">✕</button>
     <button type="button" class="lb-nav lb-prev" id="lbPrev" data-act="lbPrev" aria-label="이전 사진">‹</button>
@@ -1619,13 +1619,20 @@
     if (!ui.lb) return;
     var cur = ui.lb.zoom || 0, i;
     if (dir > 0) {
-      if (!cur) { lbSetZoom(1); return; }
+      if (!cur) { lbSetZoom(lbFirstStep()); return; }
       for (i = 0; i < LB_STEPS.length; i++) if (LB_STEPS[i] > cur + 0.001) { lbSetZoom(LB_STEPS[i]); return; }
       return;
     }
     if (!cur) return;
     for (i = LB_STEPS.length - 1; i >= 0; i--) if (LB_STEPS[i] < cur - 0.001) { lbSetZoom(LB_STEPS[i]); return; }
     lbSetZoom(0);
+  }
+  /* 원본이 작아서 ‘맞춤’이 이미 100%인 사진은 첫 확대를 200%로 — 눌렀는데 그대로인 일이 없게 */
+  function lbFirstStep(){
+    var img = $('lbImg');
+    if (!img || !img.naturalWidth) return 2;
+    var shown = img.getBoundingClientRect().width || 0;
+    return (shown && shown < img.naturalWidth * 0.8) ? 1 : 2;
   }
   function applyLbZoom(){
     var img = $('lbImg'), stage = $('lbStage'), val = $('lbZoomVal'), fit = $('lbFit');
@@ -1652,10 +1659,11 @@
     var wide = false;
     try { wide = window.matchMedia('(min-width:760px)').matches; } catch (e) {}
     var dim = (img && img.naturalWidth) ? ' · ' + img.naturalWidth + '×' + img.naturalHeight + 'px' : '';
+    var small = (img && img.naturalWidth && img.naturalWidth < 700) ? ' (작은 사진)' : '';
     var hint = wide ? ' · 휠·더블클릭 확대, 드래그로 이동' : ' · ＋ 버튼으로 확대';
     cnt.textContent = (pids.length > 1
       ? ((i + 1) + ' / ' + pids.length + ' · 좌우로 넘기기')
-      : '사진 1장 · 배경을 누르면 닫기') + dim + hint;
+      : '사진 1장 · 배경을 누르면 닫기') + dim + small + hint;
   }
   function renderLightbox(){
     if (!ui.lb) return;
@@ -3144,8 +3152,10 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
       return '<button type="button" class="chip sm' + (t.cat === c ? ' on' : '') + '" data-act="tipFormCat" data-v="' + esc(c) + '">' + esc(c) + '</button>';
     }).join('');
     var catHint = (!editing && activeCat)
-      ? '지금 보던 「' + esc(activeCat) + '」 분류로 저장돼요 · 다른 분류를 고르려면 눌러서 바꾸세요'
-      : '칩을 눌러 분류를 바꿀 수 있어요';
+      ? (t.cat === activeCat
+          ? '지금 보던 「' + esc(activeCat) + '」 분류로 저장돼요 · 다른 분류로 바꾸려면 칩을 누르세요'
+          : '「' + esc(t.cat) + '」 분류로 저장돼요 · 다른 분류로 바꾸려면 칩을 누르세요')
+      : '「' + esc(t.cat) + '」 분류로 저장해요 · 칩을 눌러 바꿀 수 있어요';
     host.innerHTML = '' +
       '<div class="form-panel">' +
         '<div class="form-title">' + (editing ? '✏️ 팁 수정' : '＋ 새 팁·메모') + '</div>' +
@@ -3503,7 +3513,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
       e.preventDefault();
       var z = ui.lb.zoom || 0;
       if (!z) {
-        if (e.deltaY < 0) lbSetZoom(1);
+        if (e.deltaY < 0) lbSetZoom(lbFirstStep());
         return;
       }
       var factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
@@ -3532,7 +3542,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     stage.addEventListener('dblclick', function(e){
       if (!ui.lb) return;
       e.preventDefault();
-      lbSetZoom((ui.lb.zoom || 0) > 0 ? 0 : 1);
+      lbSetZoom((ui.lb.zoom || 0) > 0 ? 0 : lbFirstStep());
     });
     /* 배경·사진을 누르면 닫기 — 더블클릭 확대와 겹치지 않게 잠깐 기다렸다 닫는다 */
     stage.addEventListener('click', function(e){
