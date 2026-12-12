@@ -3631,7 +3631,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     if (d.cur && ti !== maxI && ti !== minI) {
       var cy = Y(days[ti].avg);
       var canchor = todayX > W - 110 ? 'end' : 'middle';
-      curLbl = '<text class="tc-lbl" x="' + (canchor === 'end' ? todayX - 6 : todayX).toFixed(1) + '" y="' + (cy - 9).toFixed(1) + '" text-anchor="' + canchor + '">현재 ' + d.cur.v.toFixed(1) + '℃</text>';
+      curLbl = '<text class="tc-lbl" x="' + (canchor === 'end' ? todayX - 6 : todayX).toFixed(1) + '" y="' + (T + 21) + '" text-anchor="' + canchor + '">현재 ' + d.cur.v.toFixed(1) + '℃</text>';
     }
     return '<svg class="temp-chart" viewBox="0 0 560 210" role="img" aria-label="' + esc(d.station.label) + ' 표층 수온 67일 추이 그래프">' +
       '<defs><linearGradient id="tempGrad" x1="0" y1="0" x2="0" y2="1">' +
