@@ -455,6 +455,15 @@
     .tab{min-width:0;padding:7px 7px;font-size:10.5px}
     .tab em{font-size:14px}
   }
+  /* 좀은 화면에서는 탭 이름을 짧게 (가로 스크롤 없이 6개가 한 줄에) */
+  .tab .lb2{display:none}
+  @media (max-width:430px){
+    .tab .lb1{display:none}
+    .tab .lb2{display:inline}
+    .tabbar-in{gap:3px;padding:5px}
+    .tab{min-width:0;padding:7px 5px;gap:2px;font-size:10.5px}
+    .tab em{font-size:14px}
+  }
 
   /* ---------- 물때달력 (2027 9~11월 보령권) ---------- */
   .tcal-legend{display:grid;gap:6px;margin:0 0 10px}
@@ -805,12 +814,12 @@
 
   <nav class="tabbar" aria-label="화면 선택">
     <div class="tabbar-in" id="tabbar">
-      <button class="tab" data-act="tab" data-tab="open" aria-selected="true"><em>📅</em><span>오픈일정</span></button>
-      <button class="tab" data-act="tab" data-tab="fleet" aria-selected="false"><em>🚢</em><span>선사도감</span></button>
-      <button class="tab" data-act="tab" data-tab="trips" aria-selected="false"><em>🗓️</em><span>출조계획</span></button>
-      <button class="tab" data-act="tab" data-tab="tidecal" aria-selected="false"><em>🌊</em><span>물때달력</span></button>
-      <button class="tab" data-act="tab" data-tab="gear" aria-selected="false"><em>🎒</em><span>채비·체크</span></button>
-      <button class="tab" data-act="tab" data-tab="tips" aria-selected="false"><em>💡</em><span>팁·메모</span></button>
+      <button class="tab" data-act="tab" data-tab="open" aria-selected="true"><em>📅</em><span class="lb"><span class="lb1">오픈일정</span><span class="lb2">오픈</span></span></button>
+      <button class="tab" data-act="tab" data-tab="fleet" aria-selected="false"><em>🚢</em><span class="lb"><span class="lb1">선사도감</span><span class="lb2">선사</span></span></button>
+      <button class="tab" data-act="tab" data-tab="trips" aria-selected="false"><em>🗓️</em><span class="lb"><span class="lb1">출조계획</span><span class="lb2">출조</span></span></button>
+      <button class="tab" data-act="tab" data-tab="tidecal" aria-selected="false"><em>🌊</em><span class="lb"><span class="lb1">물때달력</span><span class="lb2">물때</span></span></button>
+      <button class="tab" data-act="tab" data-tab="gear" aria-selected="false"><em>🎒</em><span class="lb"><span class="lb1">채비·체크</span><span class="lb2">채비</span></span></button>
+      <button class="tab" data-act="tab" data-tab="tips" aria-selected="false"><em>💡</em><span class="lb"><span class="lb1">팁·메모</span><span class="lb2">팁</span></span></button>
     </div>
   </nav>
 
@@ -2888,6 +2897,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     }
     if (act === 'tcMonth') {
       ui.tcMonth = el.getAttribute('data-v') || '9';
+      ui.tcSel = null;
       renderTideCal(); return;
     }
     if (act === 'tcFilter') {
