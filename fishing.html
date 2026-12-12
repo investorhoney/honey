@@ -451,6 +451,87 @@
   @media (max-width:400px){
     .tab{min-width:0;padding:7px 6px;font-size:10.5px}
   }
+  @media (min-width:401px) and (max-width:520px){
+    .tab{min-width:0;padding:7px 7px;font-size:10.5px}
+    .tab em{font-size:14px}
+  }
+
+  /* ---------- 물때달력 (2027 9~11월 보령권) ---------- */
+  .tcal-legend{display:grid;gap:6px;margin:0 0 10px}
+  .tcal-lg{display:flex;gap:8px;align-items:flex-start;border-radius:12px;padding:8px 10px;border:1px solid}
+  .tcal-lg i{flex:0 0 10px;width:10px;height:10px;border-radius:3px;margin-top:4px}
+  .tcal-lg b{display:block;font-size:12px;font-weight:800;letter-spacing:-.01em}
+  .tcal-lg em{display:block;font-style:normal;font-size:10.5px;line-height:1.45;color:var(--muted);margin-top:2px}
+  .tcal-lg.mint{border-color:rgba(45,212,191,.30);background:rgba(45,212,191,.09)}
+  .tcal-lg.mint i{background:#2dd4bf;box-shadow:0 0 8px rgba(45,212,191,.7)}
+  .tcal-lg.grape{border-color:rgba(167,139,250,.34);background:rgba(167,139,250,.10)}
+  .tcal-lg.grape i{background:#a78bfa;box-shadow:0 0 8px rgba(167,139,250,.65)}
+  .tcal-lg.orange{border-color:rgba(251,146,60,.34);background:rgba(251,146,60,.10)}
+  .tcal-lg.orange i{background:#fb923c;box-shadow:0 0 8px rgba(251,146,60,.6)}
+  .tcal-wrap{border:1px solid var(--line);border-radius:16px;padding:10px 8px 9px;background:rgba(255,255,255,.026)}
+  .tcal-head{display:flex;align-items:baseline;gap:6px 8px;flex-wrap:wrap;margin:0 3px 9px}
+  .tcal-head b{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .tcal-head .hint{font-size:10.5px;line-height:1.4;color:var(--muted-2)}
+  .tcal-head .rng{margin-left:auto;font-size:10.5px;font-weight:800;color:#8ef4e3;
+    background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.3);border-radius:8px;padding:1px 7px;white-space:nowrap}
+  .tcal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 0 4px}
+  .tcal-dow span{text-align:center;font-size:10px;font-weight:800;color:var(--muted)}
+  .tcal-dow span:first-child{color:#ff9db1}
+  .tcal-dow span:last-child{color:#8ed8ff}
+  .tcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .tcal-day{
+    position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:64px;
+    padding:4px 1px 4px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.035);
+    font-family:inherit;color:var(--text);cursor:pointer;transition:transform .12s,border-color .16s,opacity .16s;
+  }
+  .tcal-day:active{transform:scale(.97)}
+  .tcal-day.empty{border:0;background:transparent;cursor:default;min-height:64px}
+  .tcal-day .tc-d{font-size:11.5px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+  .tcal-day .tc-t{font-size:8.5px;line-height:1.15;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tcal-day .tc-k{font-size:8.5px;font-weight:800;line-height:1.15;padding:1px 3px;border-radius:4px;white-space:nowrap}
+  .tcal-day .tc-m{font-size:9px;font-weight:800;line-height:1.1;color:#dceffa;font-variant-numeric:tabular-nums}
+  .tcal-day .tc-star{position:absolute;top:1px;right:2px;font-size:7.5px;line-height:1;color:#7ef7e0}
+  .tcal-day .tc-h{font-size:7px;line-height:1.1;color:#ffd77a;font-weight:800;letter-spacing:-.04em}
+  .tcal-day.mint{border-color:rgba(45,212,191,.34);background:linear-gradient(160deg,rgba(45,212,191,.20),rgba(45,212,191,.06))}
+  .tcal-day.mint .tc-k{background:rgba(45,212,191,.24);color:#a9fff1}
+  .tcal-day.grape{border-color:rgba(167,139,250,.34);background:linear-gradient(160deg,rgba(167,139,250,.20),rgba(167,139,250,.06))}
+  .tcal-day.grape .tc-k{background:rgba(167,139,250,.24);color:#ddd0ff}
+  .tcal-day.orange{border-color:rgba(251,146,60,.34);background:linear-gradient(160deg,rgba(251,146,60,.20),rgba(251,146,60,.06))}
+  .tcal-day.orange .tc-k{background:rgba(251,146,60,.24);color:#ffd9b8}
+  .tcal-day.sun .tc-d{color:#ff9db1}
+  .tcal-day.sat .tc-d{color:#8ed8ff}
+  .tcal-day.hol .tc-d{color:#ffd77a}
+  .tcal-day.sel{border-color:#8ef4e3;box-shadow:0 0 0 2px rgba(45,212,191,.45)}
+  .tcal-day.dim{opacity:.20;filter:saturate(.35)}
+  .tcal-count{margin:8px 3px 0;font-size:10.5px;color:var(--muted-2);line-height:1.5}
+  .tcal-detail{margin-top:11px;border-radius:15px;border:1px solid var(--line-2);padding:12px 13px;
+    background:linear-gradient(155deg,rgba(56,189,248,.11),rgba(255,255,255,.028))}
+  .tcal-detail.mint{border-color:rgba(45,212,191,.42);background:linear-gradient(155deg,rgba(45,212,191,.16),rgba(255,255,255,.026))}
+  .tcal-detail.grape{border-color:rgba(167,139,250,.42);background:linear-gradient(155deg,rgba(167,139,250,.16),rgba(255,255,255,.026))}
+  .tcal-detail.orange{border-color:rgba(251,146,60,.42);background:linear-gradient(155deg,rgba(251,146,60,.16),rgba(255,255,255,.026))}
+  .tcal-dtl-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .tcal-dtl-d{font-size:15px;font-weight:800;letter-spacing:-.025em}
+  .tcal-kv{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:8px;color:#cfe6f4;
+    background:rgba(255,255,255,.07);border:1px solid rgba(125,211,252,.2);font-variant-numeric:tabular-nums}
+  .tcal-dtl-p{margin:9px 0 0;font-size:12px;line-height:1.62;color:#cfe4f2}
+  .tcal-dtl-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .tcal-foot{margin:11px 0 0;font-size:10.5px;line-height:1.7;color:var(--muted-2)}
+  .tcal-foot b{color:var(--muted);font-weight:800}
+
+  /* ---------- 팁·메모: 랑스알리 공략 카드(정적) ---------- */
+  .ref-card{border-radius:16px;border:1px solid rgba(45,212,191,.30);padding:12px 13px;margin-bottom:12px;
+    background:linear-gradient(160deg,rgba(45,212,191,.10),rgba(56,189,248,.06) 60%,rgba(255,255,255,.02))}
+  .ref-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+  .ref-head b{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  .ref-src{margin-left:auto;font-size:10.5px;color:var(--muted-2)}
+  .ref-note{margin:0 0 8px;font-size:10.5px;line-height:1.55;color:var(--muted-2)}
+  .ref-item{display:flex;gap:9px;padding:8px 0;border-top:1px dashed rgba(125,211,252,.14)}
+  .ref-item:first-of-type{border-top:0;padding-top:2px}
+  .ref-k{flex:0 0 18px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
+    font-size:10px;font-weight:800;color:#8ef4e3;background:rgba(45,212,191,.18);border:1px solid rgba(45,212,191,.34);margin-top:1px}
+  .ref-body b{display:block;font-size:12.5px;font-weight:800;line-height:1.4}
+  .ref-body span{display:block;font-size:11.5px;line-height:1.62;color:#c3dcea;margin-top:3px}
+
   /* ---------- tips ---------- */
   .tip-card{
     border-radius:16px;border:1px solid var(--line);padding:12px 13px;margin-bottom:9px;
@@ -594,11 +675,24 @@
     .topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0 12px}
     .head-row{margin-top:0;gap:12px}
 
-    /* capsule tab bar: 중앙 정렬 · 최대 680px */
+    /* capsule tab bar: 중앙 정렬 · 최대 720px */
     .tabbar{margin:0 -24px;padding:10px 24px 12px}
-    .tabbar-in{max-width:680px;margin:0 auto;justify-content:center;gap:5px}
-    .tab{flex:0 1 auto;flex-direction:row;min-width:0;padding:8px 18px;gap:7px;font-size:12.5px}
+    .tabbar-in{max-width:720px;margin:0 auto;justify-content:center;gap:5px}
+    .tab{flex:0 1 auto;flex-direction:row;min-width:0;padding:8px 15px;gap:7px;font-size:12.5px}
     .tab em{font-size:16px}
+
+    /* 물때달력: PC에서는 칸을 넓게 */
+    .tcal-day{min-height:88px;gap:2px;padding:7px 4px 6px}
+    .tcal-day.empty{min-height:88px}
+    .tcal-day .tc-d{font-size:13.5px}
+    .tcal-day .tc-t{font-size:10.5px}
+    .tcal-day .tc-k{font-size:11px;padding:2px 5px}
+    .tcal-day .tc-m{font-size:11px}
+    .tcal-day .tc-star{font-size:9px;top:3px;right:4px}
+    .tcal-day .tc-h{font-size:9px}
+    .tcal-dow span{font-size:11.5px}
+    .tcal-head b{font-size:16px}
+    .tcal-dtl-d{font-size:17px}
 
     .view{padding-top:18px}
     .sec-head{margin:22px 2px 10px}
@@ -714,6 +808,7 @@
       <button class="tab" data-act="tab" data-tab="open" aria-selected="true"><em>📅</em><span>오픈일정</span></button>
       <button class="tab" data-act="tab" data-tab="fleet" aria-selected="false"><em>🚢</em><span>선사도감</span></button>
       <button class="tab" data-act="tab" data-tab="trips" aria-selected="false"><em>🗓️</em><span>출조계획</span></button>
+      <button class="tab" data-act="tab" data-tab="tidecal" aria-selected="false"><em>🌊</em><span>물때달력</span></button>
       <button class="tab" data-act="tab" data-tab="gear" aria-selected="false"><em>🎒</em><span>채비·체크</span></button>
       <button class="tab" data-act="tab" data-tab="tips" aria-selected="false"><em>💡</em><span>팁·메모</span></button>
     </div>
@@ -838,6 +933,44 @@
       </div>
     </section>
 
+    <!-- ================= 물때달력 (2027 9~11월 보령권) ================= -->
+    <section class="view" id="view-tidecal">
+      <div class="hero slim">
+        <div class="hero-k">2027 TIDE CALENDAR</div>
+        <div class="hero-main">2027년 9~11월 보령권 물때달력</div>
+        <div class="hero-sub">랑스알리 달력 그대로 — 날짜별 물때·어종 구분·일 고저차. 날짜를 누르면 그날 공략이 보여요.</div>
+      </div>
+      <div class="chips" id="tcMonthChips"></div>
+      <div class="tcal-legend">
+        <div class="tcal-lg mint"><i></i><div><b>🟢 쭈꾸미 우선 · 4.70m 이하</b><em>바닥 읽기 편한 낮은 구간 · 채비가 덜 밀려 쭈꾸미 마릿수에 유리 (갑오징어도 가능)</em></div></div>
+        <div class="tcal-lg grape"><i></i><div><b>🟣 쭈갑 병행 · 4.70m 초과 ~ 6.41m</b><em>포인트·시간대에 맞춰 선택 · 같은 '쭈갑'도 배마다 비중이 달라요</em></div></div>
+        <div class="tcal-lg orange"><i></i><div><b>🟠 갑△ 조건부 · 6.41m 초과</b><em>큰 조차의 대안 · 선사·포인트 확인 필요 (9월 전반은 '쭈갑△')</em></div></div>
+      </div>
+      <div class="chips" id="tcFilterChips"></div>
+      <div class="tcal-wrap">
+        <div class="tcal-head">
+          <b id="tcMonthTitle">2027년 9월</b>
+          <span class="rng" id="tcMonthRange"></span>
+          <span class="hint" id="tcMonthHint"></span>
+        </div>
+        <div class="tcal-dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        <div class="tcal-grid" id="tcGrid"></div>
+        <div class="tcal-count" id="tcCount"></div>
+      </div>
+      <div id="tcDetail"></div>
+      <div class="manage-card" style="margin-top:12px">
+        <p class="tcal-foot" style="margin:0">
+          <b>달력 읽는 법</b><br>
+          · 고저차 = 당일 최고 만조 − 최저 간조(m), <b>야간 포함</b> 값이에요. 실제 출조 시간대의 주간 조차·유속과는 다를 수 있으니 날짜별 수위 변화 크기를 비교하는 숫자로 보세요.<br>
+          · 어종 구분은 랑스알리 원문 표기 그대로 — 쭈·갑 모두 약한 흐름이 유리할 수 있고, △는 선사·포인트 확인이 필요하다는 뜻이에요.<br>
+          · 색 경계 4.70m·6.41m는 이번 세 달 수치를 나누기 위한 임의 경계이고, 숫자 몇 cm로 대상 어종이 바뀌는 기준은 아니에요. 경계에 걸린 날은 선사 조황과 출조 여건을 함께 보세요.<br>
+          · 조석: 국립해양조사원 스마트 조석예보 · 보령 DT_0025 | 물때: 7물때식(보령 표기) · KST<br>
+          · 수치 확인 2026-12-07 · 91일/552개 만·간조 검증 | 어종 참고: 낚시춤추 · 오천 선사 조황<br>
+          · 물때 이름은 원문 표기를 그대로 옮겼고, 이 기간은 고저차만 담았어요. 앱의 물때 위젯(실제 만조·간조 시각)은 2027-03까지 내장돼 있어요.
+        </p>
+      </div>
+    </section>
+
     <!-- ================= 채비·체크 ================= -->
     <section class="view" id="view-gear">
       <div class="sec-head"><h2>🎣 내 장비</h2><span class="count" id="gearCount"></span></div>
@@ -854,6 +987,28 @@
         <div class="hero-k">MY TIPS</div>
         <div class="hero-main" id="tipsSummary">팁을 불러오는 중…</div>
         <div class="hero-sub">출조 뒤 남는 노하우를 여기에 모아두면 다음 출조가 편해져요.</div>
+      </div>
+      <!-- 랑스알리 2027 쭈갑 공략 — 원문 요약(정적 표시, 저장 데이터와 분리) -->
+      <div class="ref-card">
+        <div class="ref-head"><b>🌊 물때·고저차 공략</b><span class="ref-src">랑스알리 2027 쭈갑</span></div>
+        <p class="ref-note">랑스알리 글이 2027년 9~11월 보령권 달력에 붙인 설명을 요약했어요. 아래 내 실전 팁·메모와 별도로 늘 고정 표시됩니다.</p>
+        <div class="ref-item">
+          <span class="ref-k">1</span>
+          <div class="ref-body"><b>민트(4.70m 이하) — 바닥 읽기가 최우선</b><span>봉돌이 바닥에 닿은 감각과 쭈꾸미가 올라탄 무게를 구별해야 하는데, 채비가 계속 밀리면 그 감각부터 흐려져요. 채비가 덜 밀리는 날이 쭈꾸미 마릿수·입문자에 유리하고, 갑오징어도 함께 노릴 수 있어요.</span></div>
+        </div>
+        <div class="ref-item">
+          <span class="ref-k">2</span>
+          <div class="ref-body"><b>보라(4.70~6.41m) · 주황(6.41m 초과) — 선사 운영 확인 필수</b><span>예약창에 '쭈갑'이라고 적혀 있어도 배마다 쭈꾸미 위주인지, 여밭·갑오징어 비중을 두는지가 달라요. 큰 물때의 '갑△'와 9월 초 '쭈갑△'는 확정 표시가 아니라 어떤 포인트를 언제 공략하는지 선사에 확인하라는 뜻이에요.</span></div>
+        </div>
+        <div class="ref-item">
+          <span class="ref-k">3</span>
+          <div class="ref-body"><b>시기별 전략 9→10→11월</b><span>9월 상순은 쭈꾸미 중심으로 보며 갑 씨알·조황이 어떻게 올라오는지 확인 → 중순 이후 병행 출조 살펴보기 → 10월은 갑오징어를 주력으로 노리는 출조도 선택지 → 11월은 대왕 갑오징어 씨알이 굵지만 한파·수온 하락·바람·너울과 최근 조황의 연속성을 먼저 챙겨요. 그래도 달력 색보다 그 배가 실제로 어떤 낚시를 하는지 확인하는 게 먼저예요.</span></div>
+        </div>
+        <div class="ref-item">
+          <span class="ref-k">4</span>
+          <div class="ref-body"><b>현장 채비 원칙</b><span>달력의 고저차는 야간까지 포함한 하루 최대치예요. 출조가 가까워지면 주간 물돌이·바람·선사 공지를 다시 보고, 배에 올라서는 미리 정한 생각보다 그날 수심과 흐름에 맞춰 봉돌·채비를 조정하세요.</span></div>
+        </div>
+        <button type="button" class="btn ghost sm" data-act="tab" data-tab="tidecal" style="margin-top:10px">🌊 물때달력 탭에서 날짜 색으로 보기</button>
       </div>
       <div class="chips" id="tipCatChips"></div>
       <button class="btn solid wide" data-act="tipAddToggle" id="tipAddBtn">＋ 팁·메모 추가</button>
@@ -1147,7 +1302,7 @@
 
   /* ============================ 상태 ============================ */
   var state = { fleetNotes:{}, trips:null, customFleets:{}, checks:{}, tips:[], tipsAt:0, seededAt:0, checksAt:0 };
-  var ui = { tab:'open', tipCat:'all', tipForm:null, openPort:'all', openMonth:'all', fleetPort:'all', fleetQ:'', fleetStar:false, fleetNb:false, fleetNbv:false, fleetRecorded:false, tripForm:null, addFleet:false, tideDate:'', tideStation:'namdang', gearSeason:'all',
+  var ui = { tab:'open', tipCat:'all', tipForm:null, openPort:'all', openMonth:'all', fleetPort:'all', fleetQ:'', fleetStar:false, fleetNb:false, fleetNbv:false, fleetRecorded:false, tripForm:null, addFleet:false, tideDate:'', tideStation:'namdang', gearSeason:'all', tcMonth:'9', tcFilter:'all', tcSel:null, tripPrefill:null,
     sheet:{ id:null, draftStatus:'none', draftRating:0, memo:'', memoDirty:false, histForm:null, histDate:'', histSp:'', histCatch:'', histMemo:'' } };
   var boatsCache = null;
 
@@ -2137,6 +2292,166 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     if (el) el.innerHTML = tideInlineHtml(iso, port);
   }
 
+  /* ============================ 물때달력 (2027 9~11월 보령권) ============================ */
+  /* 랑스알리 2027 쭈갑 물때달력 스크린샷(국립해양조사원 스마트 조석예보 · 보령 DT_0025 / 7물때식)을
+     날짜·물때·어종 구분·일 고저차까지 그대로 옮긴 정적 데이터입니다. 화면에서 저장·수정되지 않고
+     Firebase 기록(출조·팁·메모)과도 완전히 분리돼 있습니다. */
+  var TCAL_MONTHS = [
+    { m:9, range:'1.87~7.75 m', note:'상순은 쭈꾸미 중심 · 중순부터 쭈갑 병행 검토', days:[
+      [1,'7물','쭈갑△',7.68],[2,'8물','쭈갑△',7.75],[3,'9물','쭈갑△',7.75],[4,'10물','쭈갑△',7.19],
+      [5,'11물','쭈갑△',6.53],[6,'12물','쭈갑',5.70],[7,'13물','쭈갑',4.72],[8,'조금','쭈꾸미',3.69],
+      [9,'무시','쭈꾸미',2.89],[10,'1물','쭈꾸미',1.87],[11,'2물','쭈꾸미',3.11],[12,'3물','쭈꾸미',3.94],
+      [13,'4물','쭈갑',4.73],[14,'5물','쭈갑',5.36],[15,'6물','쭈갑',5.82],[16,'7물','쭈갑',6.11],
+      [17,'8물','쭈갑',6.23],[18,'9물','쭈갑',6.41],[19,'10물','갑△',6.43],[20,'11물','쭈갑',6.24],
+      [21,'12물','쭈갑',5.85],[22,'13물','쭈갑',5.23],[23,'조금','쭈꾸미',4.44],[24,'무시','쭈꾸미',3.73],
+      [25,'1물','쭈꾸미',3.64],[26,'2물','쭈꾸미',3.27],[27,'3물','쭈갑',5.01],[28,'4물','쭈갑',6.07],
+      [29,'5물','갑△',6.84],[30,'7물','갑△',7.26]
+    ]},
+    { m:10, range:'2.12~7.60 m', note:'쭈꾸미·갑오징어 병행 · 갑 전용 출조도 선택지', days:[
+      [1,'8물','갑△',7.60],[2,'9물','갑△',7.55],[3,'10물','갑△',7.16],[4,'11물','갑△',6.53],
+      [5,'12물','쭈갑',5.72],[6,'13물','쭈갑',4.78],[7,'조금','쭈꾸미',3.76],[8,'무시','쭈꾸미',2.87],
+      [9,'1물','쭈꾸미',2.49],[10,'2물','쭈꾸미',2.12],[11,'3물','쭈꾸미',3.39],[12,'4물','쭈꾸미',4.14],
+      [13,'5물','쭈갑',4.91],[14,'6물','쭈갑',5.59],[15,'7물','쭈갑',6.20],[16,'8물','갑△',6.64],
+      [17,'9물','갑△',6.85],[18,'10물','갑△',6.84],[19,'11물','갑△',6.60],[20,'12물','쭈갑',6.12],
+      [21,'13물','쭈갑',5.44],[22,'조금','쭈꾸미',4.62],[23,'무시','쭈꾸미',3.92],[24,'1물','쭈꾸미',3.74],
+      [25,'2물','쭈꾸미',3.49],[26,'3물','쭈꾸미',4.70],[27,'4물','쭈갑',5.60],[28,'5물','갑△',6.56],
+      [29,'7물','갑△',7.15],[30,'8물','갑△',7.36],[31,'9물','갑△',7.24]
+    ]},
+    { m:11, range:'2.53~7.03 m', note:'큰 씨알을 노리는 시기 · 수온과 바람 먼저 확인', days:[
+      [1,'10물','갑△',6.88],[2,'11물','쭈갑',6.36],[3,'12물','쭈갑',5.70],[4,'13물','쭈갑',4.94],
+      [5,'조금','쭈꾸미',4.09],[6,'무시','쭈꾸미',3.26],[7,'1물','쭈꾸미',2.64],[8,'2물','쭈꾸미',2.53],
+      [9,'3물','쭈꾸미',2.60],[10,'4물','쭈꾸미',3.54],[11,'5물','쭈꾸미',4.54],[12,'6물','쭈갑',5.46],
+      [13,'7물','쭈갑',6.19],[14,'8물','갑△',6.70],[15,'9물','갑△',6.99],[16,'10물','갑△',7.03],
+      [17,'11물','갑△',6.84],[18,'12물','갑△',6.42],[19,'13물','쭈갑',5.82],[20,'조금','쭈갑',5.07],
+      [21,'무시','쭈꾸미',4.34],[22,'1물','쭈꾸미',3.87],[23,'2물','쭈꾸미',3.99],[24,'3물','쭈꾸미',4.46],
+      [25,'4물','쭈갑',5.32],[26,'5물','쭈갑',6.03],[27,'6물','갑△',6.49],[28,'7물','갑△',6.68],
+      [29,'8물','갑△',6.65],[30,'9물','갑△',6.45]
+    ]}
+  ];
+  var TCAL_HOLIDAY = { '2027-09-15':'추석', '2027-10-03':'개천절', '2027-10-04':'대체휴일', '2027-10-09':'한글날', '2027-10-11':'대체휴일' };
+  var TCAL_KIND = {
+    '쭈꾸미': { g:'mint',   head:'쭈꾸미 우선 · 4.70m 이하',
+      tip:'봉돌이 바닥에 닿은 감각과 쭈꾸미가 올라탄 무게를 구별하기 좋은 낮은 구간이에요. 채비가 덜 밀려 쭈꾸미 마릿수를 노리거나 처음 가는 날에 유리하고, 갑오징어도 함께 노릴 수 있어요. 물이 약한 날이라고 하루 종일 입질이 이어지는 건 아니니 물이 움직이는 시간과 포인트는 따로 보세요.' },
+    '쭈갑':   { g:'grape',  head:'쭈갑 병행 · 4.70m 초과 ~ 6.41m',
+      tip:'두 어종을 함께 놓고 보는 구간이에요. 같은 “쭈갑”이라도 배마다 쭈꾸미 위주인지, 여밭·갑오징어 포인트를 같이 공략하는지가 달라서 예약 전에 선사 운영 방식을 확인하는 게 좋아요. 쭈꾸미 마릿수가 목적이면 민트 날짜부터, 두 어종을 같이 노리고 싶다면 이 구간부터 살펴보세요.' },
+    '쭈갑△': { g:'orange',  head:'조건부 · 9월 상순 큰 고저차',
+      tip:'시즌 초반부터 갑오징어 쪽으로만 기대를 걸기보다 쭈꾸미 중심으로 보면서 갑 씨알·조황이 어떻게 올라오는지 함께 보자는 표시예요. 확정된 갑오징어 날짜가 아니니 선사·포인트·시간대 확인이 필요하고, 경계에 걸린 날짜는 선사 조황과 출조 여건을 같이 보세요.' },
+    '갑△':   { g:'orange',  head:'갑△ 조건부 · 6.41m 초과',
+      tip:'큰 조차의 조건부 대안이에요. 큰 물때 쭈꾸미 낚시가 까다로워지면 갑오징어로 비중을 옮기는 선택지가 되지만, 갑오징어도 채비가 떠밀리고 바닥을 놓치면 낚기 어려워요. 물이 많이 가는 날은 선장이 어느 포인트를 언제 공략하는지가 더 중요하니 예약 전에 확인하세요.' }
+  };
+  function tcalMonthData(){
+    var m = parseInt(ui.tcMonth || '9', 10);
+    for (var i = 0; i < TCAL_MONTHS.length; i++) if (TCAL_MONTHS[i].m === m) return TCAL_MONTHS[i];
+    return TCAL_MONTHS[0];
+  }
+  function tcalIso(m, d){ return '2027-' + pad(m) + '-' + pad(d); }
+  function tcalWeekday(m, d){ return new Date(2027, m - 1, d).getDay(); }
+  function tcalLookup(iso){
+    var p = String(iso || '').split('-');
+    if (p.length !== 3) return null;
+    var m = parseInt(p[1], 10), d = parseInt(p[2], 10), data = null;
+    for (var i = 0; i < TCAL_MONTHS.length; i++) if (TCAL_MONTHS[i].m === m) data = TCAL_MONTHS[i];
+    if (!data) return null;
+    for (var j = 0; j < data.days.length; j++) {
+      if (data.days[j][0] === d) {
+        var row = data.days[j];
+        return { iso:iso, m:m, d:d, tw:row[1], kind:row[2], mtr:row[3],
+          hol:TCAL_HOLIDAY[iso] || '', wd:tcalWeekday(m, d), detail:TCAL_KIND[row[2]] || TCAL_KIND['쭈갑'] };
+      }
+    }
+    return null;
+  }
+  function tcalMatch(row, m){
+    var f = ui.tcFilter || 'all';
+    if (f === 'all') return true;
+    var iso = tcalIso(m, row[0]);
+    if (f === 'low') return row[3] <= 4.00;
+    if (f === 'mint') return row[2] === '쭈꾸미';
+    if (f === 'week') { var wd = tcalWeekday(m, row[0]); return wd === 0 || wd === 6 || !!TCAL_HOLIDAY[iso]; }
+    return true;
+  }
+  var WD_LABEL = ['일','월','화','수','목','금','토'];
+  function renderTideCal(){
+    var data = tcalMonthData();
+    var mc = $('tcMonthChips');
+    if (mc) {
+      mc.innerHTML = TCAL_MONTHS.map(function(x){
+        return '<button class="chip' + (x.m === data.m ? ' on' : '') + '" data-act="tcMonth" data-v="' + x.m + '">' + x.m + '월</button>';
+      }).join('');
+    }
+    var fc = $('tcFilterChips');
+    if (fc) {
+      var fl = [['all','전체'],['low','4.00m 이하 (고수형 기준)'],['mint','쭈꾸미 우선 (민트)'],['week','주말·공휴일만']];
+      fc.innerHTML = fl.map(function(o){
+        return '<button class="chip sm' + ((ui.tcFilter || 'all') === o[0] ? ' on' : '') + '" data-act="tcFilter" data-v="' + o[0] + '">' + o[1] + '</button>';
+      }).join('');
+    }
+    var ttl = $('tcMonthTitle');
+    if (ttl) ttl.textContent = '2027년 ' + data.m + '월';
+    var rng = $('tcMonthRange');
+    if (rng) rng.textContent = '일 고저차 ' + data.range;
+    var nt = $('tcMonthHint');
+    if (nt) nt.textContent = data.note;
+
+    var cells = [], shown = 0, lowCount = 0;
+    for (var b = 0; b < tcalWeekday(data.m, 1); b++) cells.push('<div class="tcal-day empty"></div>');
+    data.days.forEach(function(row){
+      var iso = tcalIso(data.m, row[0]), wd = tcalWeekday(data.m, row[0]);
+      var hol = TCAL_HOLIDAY[iso] || '', kind = TCAL_KIND[row[2]] || TCAL_KIND['쭈갑'];
+      var ok = tcalMatch(row, data.m);
+      if (ok) shown++;
+      if (row[3] <= 4.00) lowCount++;
+      cells.push('' +
+        '<button type="button" class="tcal-day ' + kind.g + (ok ? '' : ' dim') +
+          (wd === 0 ? ' sun' : wd === 6 ? ' sat' : '') + (hol ? ' hol' : '') +
+          (ui.tcSel === iso ? ' sel' : '') + '" data-act="tcDay" data-v="' + iso + '"' +
+          ' aria-label="' + row[0] + '일 ' + esc(row[1]) + ' ' + esc(row[2]) + ' 고저차 ' + row[3].toFixed(2) + 'm' + (hol ? ' ' + esc(hol) : '') + '">' +
+          '<span class="tc-d">' + row[0] + '</span>' +
+          '<span class="tc-t">' + esc(row[1]) + '</span>' +
+          '<span class="tc-k">' + esc(row[2]) + '</span>' +
+          '<span class="tc-m">' + row[3].toFixed(2) + 'm</span>' +
+          (row[3] <= 4.00 ? '<span class="tc-star" aria-hidden="true">★</span>' : '') +
+          (hol ? '<span class="tc-h">' + esc(hol) + '</span>' : '') +
+        '</button>');
+    });
+    var grid = $('tcGrid');
+    if (grid) grid.innerHTML = cells.join('');
+    var cnt = $('tcCount');
+    if (cnt) {
+      var ftxt = (ui.tcFilter || 'all') === 'all' ? '' : ' · 조건에 맞는 ' + shown + '/' + data.days.length + '일';
+      cnt.innerHTML = '★ 4.00m 이하 ' + lowCount + '일' + ftxt + ' · 날짜를 누르면 그날 공략이 아래에 보여요.';
+    }
+    renderTideCalDetail();
+  }
+  function renderTideCalDetail(){
+    var host = $('tcDetail');
+    if (!host) return;
+    var dt = ui.tcSel ? tcalLookup(ui.tcSel) : null;
+    if (!dt) {
+      host.innerHTML = '<div class="tide-empty">날짜를 누르면 그날의 물때·어종 구분·일 고저차와 추천 공략이 여기에 보여요.</div>';
+      return;
+    }
+    var lowTag = dt.mtr <= 4.00 ? '<span class="tcal-kv" style="color:#8ef4e3;border-color:rgba(45,212,191,.36);background:rgba(45,212,191,.14)">★ 고수형 4.00m 이하</span>' : '';
+    host.innerHTML = '' +
+      '<div class="tcal-detail ' + dt.detail.g + '">' +
+        '<div class="tcal-dtl-h">' +
+          '<span class="tcal-dtl-d">2027년 ' + dt.m + '월 ' + dt.d + '일 (' + WD_LABEL[dt.wd] + ')</span>' +
+          (dt.hol ? '<span class="tcal-kv" style="color:#ffd77a;border-color:rgba(251,191,36,.36);background:rgba(251,191,36,.13)">' + esc(dt.hol) + '</span>' : '') +
+        '</div>' +
+        '<div class="tcal-dtl-h" style="margin-top:7px">' +
+          '<span class="tcal-kv">' + esc(dt.tw) + '</span>' +
+          '<span class="tcal-kv">' + esc(dt.kind) + '</span>' +
+          '<span class="tcal-kv">일 고저차 ' + dt.mtr.toFixed(2) + 'm</span>' +
+          lowTag +
+        '</div>' +
+        '<p class="tcal-dtl-p"><b>' + esc(dt.detail.head) + '</b><br>' + esc(dt.detail.tip) + '</p>' +
+        '<div class="tcal-dtl-act">' +
+          '<button type="button" class="btn solid sm" data-act="tcTrip" data-v="' + dt.iso + '">＋ 이 날 출조계획에</button>' +
+          '<button type="button" class="btn ghost sm" data-act="tcClose">닫기</button>' +
+        '</div>' +
+      '</div>';
+  }
+
   /* ============================ 출조계획 ============================ */
   function renderTrips(){
     var list = trips().slice().sort(function(a,b){ return String(a.date||'').localeCompare(String(b.date||'')); });
@@ -2200,7 +2515,11 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     var host = $('tripFormPanel');
     if (!ui.tripForm) { host.innerHTML = ''; return; }
     var editing = ui.tripForm === 'new' ? null : trips().filter(function(t){ return t.id === ui.tripForm; })[0];
-    var t = editing || { date:'', port:'', boat:'', species:'', status:'planned', catchCount:'', memo:'' };
+    var t = editing || (ui.tripPrefill ?
+      { date: ui.tripPrefill.date || '', port: ui.tripPrefill.port || '', boat: '',
+        species: ui.tripPrefill.species || '', status: ui.tripPrefill.status || 'planned',
+        catchCount: '', memo: ui.tripPrefill.memo || '' } :
+      { date:'', port:'', boat:'', species:'', status:'planned', catchCount:'', memo:'' });
     if (!t.date) {
       var now = new Date();
       t.date = now.getFullYear() + '-' + pad(now.getMonth()+1) + '-' + pad(now.getDate());
@@ -2523,12 +2842,13 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     if (ui.tab === 'open') renderOpen();
     else if (ui.tab === 'fleet') renderFleet();
     else if (ui.tab === 'trips') renderTrips();
+    else if (ui.tab === 'tidecal') renderTideCal();
     else if (ui.tab === 'tips') renderTips();
     else renderGear();
   }
   function setTab(name, skipScroll){
     ui.tab = name;
-    ['open','fleet','trips','gear','tips'].forEach(function(k){
+    ['open','fleet','trips','tidecal','gear','tips'].forEach(function(k){
       var v = $('view-' + k);
       if (v) v.classList.toggle('active', k === name);
     });
@@ -2565,6 +2885,35 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     if (act === 'gearSeason') {
       ui.gearSeason = el.getAttribute('data-v') || 'all';
       renderGear(); return;
+    }
+    if (act === 'tcMonth') {
+      ui.tcMonth = el.getAttribute('data-v') || '9';
+      renderTideCal(); return;
+    }
+    if (act === 'tcFilter') {
+      ui.tcFilter = el.getAttribute('data-v') || 'all';
+      renderTideCal(); return;
+    }
+    if (act === 'tcDay') {
+      var tcIso = el.getAttribute('data-v');
+      ui.tcSel = (ui.tcSel === tcIso) ? null : tcIso;
+      renderTideCal(); return;
+    }
+    if (act === 'tcClose') { ui.tcSel = null; renderTideCal(); return; }
+    if (act === 'tcTrip') {
+      var tcD = tcalLookup(el.getAttribute('data-v'));
+      if (!tcD) return;
+      ui.tripPrefill = {
+        date: tcD.iso,
+        port: '오천항',
+        species: tcD.kind === '쭈꾸미' ? '쭈꾸미' : '쭈갑(쭈꾸미·갑오징어)',
+        status: 'planned',
+        memo: '랑스알리 물때달력 · ' + tcD.tw + ' · 일 고저차 ' + tcD.mtr.toFixed(2) + 'm · ' + tcD.kind
+      };
+      ui.tripForm = 'new';
+      setTab('trips');
+      toast('출조계획에 ' + tcD.m + '/' + tcD.d + '일을 넣었어요 · 저장을 눌러 마무리하세요');
+      return;
     }
     if (act === 'backupExport') { backupExport(); return; }
     if (act === 'backupImport') {
@@ -2782,6 +3131,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     }
     if (act === 'tripAddToggle') {
       ui.tripForm = ui.tripForm ? null : 'new';
+      ui.tripPrefill = null;
       renderTrips();
       var f = $('tfDate'); if (f && ui.tripForm) f.focus();
       return;
@@ -2819,6 +3169,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
         if (!matchBoat && bb.port === rec.port && (bb.n === rec.boat || (bb.alias && bb.alias === rec.boat))) matchBoat = bb;
       });
       if (matchBoat) rec.fleetId = matchBoat.id; else delete rec.fleetId;
+      ui.tripPrefill = null;
       state.trips = arr;
       saveLocal();
       push('trips', state.trips);
@@ -2977,7 +3328,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
 
   var savedTab = null;
   try { savedTab = localStorage.getItem(STORE_KEY + '-tab'); } catch (err) {}
-  if (savedTab && ['open','fleet','trips','gear','tips'].indexOf(savedTab) >= 0) ui.tab = savedTab;
+  if (savedTab && ['open','fleet','trips','tidecal','gear','tips'].indexOf(savedTab) >= 0) ui.tab = savedTab;
 
   renderLock();
   setTab(ui.tab, true);
