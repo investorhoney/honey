@@ -338,6 +338,40 @@
   .trip-more:active{opacity:.7}
   .trip-actions{display:flex;gap:6px;margin-top:9px}
 
+  /* ---------- 출조 카드 안: 외연도권 해상 예보 ---------- */
+  .trip-wx{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+  .wx-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .wx-title{font-size:11.5px;font-weight:900;color:#cbeaf7;letter-spacing:-.01em}
+  .wx-badge{font-size:10px;font-weight:900;padding:2px 7px;border-radius:7px;border:1px solid transparent;white-space:nowrap}
+  .wx-badge.good{color:#8ef4e3;background:rgba(45,212,191,.14);border-color:rgba(45,212,191,.34)}
+  .wx-badge.mid{color:#ffd77a;background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.34)}
+  .wx-badge.bad{color:#ffb8a8;background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.4)}
+  .wx-link{margin-left:auto;font-size:10px;font-weight:800;color:#8fd7f2;text-decoration:none;white-space:nowrap;opacity:.92}
+  .wx-link:active,.wx-inline:active{opacity:.6}
+  .wx-sum{margin-top:5px;font-size:10.5px;line-height:1.5;color:var(--muted);letter-spacing:-.01em}
+  .wx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:7px}
+  table.wx-tbl{border-collapse:collapse;width:100%;min-width:322px;font-variant-numeric:tabular-nums}
+  .wx-tbl th{font-size:9.5px;font-weight:900;color:var(--muted);letter-spacing:-.02em;padding:0 2px 4px;text-align:center;white-space:nowrap}
+  .wx-tbl th:first-child,.wx-tbl td:first-child{text-align:left;padding-left:0}
+  .wx-tbl td{font-size:11px;padding:4px 2px;text-align:center;border-top:1px solid rgba(255,255,255,.07);white-space:nowrap;color:#d6ecf6}
+  .wx-tbl td.wx-h{font-weight:900;color:#9fd8ef}
+  .wx-tbl td.wx-ws{font-weight:800;color:#eafcff}
+  .wx-tbl td.wx-ws i{font-style:normal;font-weight:600;font-size:9.5px;color:var(--muted);margin-left:2px}
+  .wx-tbl td.wx-ic{font-size:12px;line-height:1}
+  .wx-tbl td.wx-wv.hi{color:#ffb8a8}
+  .wx-arw{display:inline-block;font-size:12px;line-height:1;color:#8fd7f2}
+  .wx-dir{display:inline-block;font-size:10px;color:#c3dcea;margin-left:1px;min-width:1.9em}
+  .wx-wait{margin-top:6px;font-size:11px;line-height:1.55;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+  .wx-inline{color:#8fd7f2;font-weight:800;text-decoration:none}
+  .wx-foot{margin-top:5px;font-size:9.5px;color:var(--muted-2);letter-spacing:-.01em}
+  .wx-spin{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.6px solid rgba(143,215,242,.3);border-top-color:#8fd7f2;animation:wxs .8s linear infinite}
+  @keyframes wxs{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.wx-spin{animation:none}}
+  @media (max-width:400px){
+    .wx-tbl td{font-size:10.5px}
+    .wx-link{margin-left:0}
+  }
+
   /* ---------- 물때 · 물빠르기 ---------- */
   .tide-widget{
     border-radius:16px;border:1px solid var(--line);padding:12px 13px;margin-bottom:12px;
@@ -1469,6 +1503,7 @@
       ["kh-2026-09-07", "2026-09-07", "오천항", "", "쭈꾸미·갑오징어", "127", "done", "킹피싱 엑셀 [쭈꾸미260907] — 2시 기상, 3시30분 출발해 5시 오천항 도착.\n· 5시반쯤 30분 이동 후 시작. 바람이 터지고 너울이 심해 잘하는 팀 대비 조과 50%.\n· 전날 막걸리로 11시까지 못 자고 2시 기상 → 낚시 전날 술은 금지.\n· 오전 조황에서 끝내야 함(100자리 불가능). 2시 이후 20마리 추가해 127마리 마감.\n· 3시25분 철수 → 버스 4시 → 5시30분 도착. 아이스박스는 작게(40마리 한 봉지)."],
       ["kh-2026-09-10", "2026-09-10", "오천항", "", "쭈꾸미·갑오징어", "71", "done", "킹피싱 엑셀 [쭈꾸미260910] — 2시 기상 3시 출발, 5시 오천항. 5시반 도착해 1시간 반 이동.\n· 7시쯤 시작했는데 쭈꾸미·갑 모두 잘 안 나옴. 크기는 좀 큰데 잡다 보면 또 이동.\n· 어장줄에 채비 5번 이상 털림. 허기자 낚시대 또 부러짐(2.5만원) — 출조마다 부러질 거면 다른 걸 사는 게 나을 듯.\n· 선미 우현에 자리잡았지만 이번엔 선수가 잘 나옴. 선미에서는 조용하지만 널찍.\n· 갑오징어는 키링 수준(손바닥 2개). 9월 초라 작고 10월 중반엔 커졌을 듯.\n· 3시까지 하고 끝, 복귀 2시간 → 5시 도착. 총 낚시 6시간. 쭈꾸미 54 + 갑오징어 17 = 71마리."],
       ["t1796885301194", "2026-12-05", "남당항", "워너비호", "우럭", "8", "done", "날씨는10시부터비옴11시엔엄청옴. 오전5-7사이에만 잘나오고 그뒤로는 거의전무함.", "ft5frx"],
+      ["seed-2026-12-19", "2026-12-19", "남당항", "워너비호", "우럭 라이트지깅", "", "planned", "남당피싱 워너비호 출조 예정", "ft5frx"],
       ["seed-2027-01-16", "2027-01-16", "남당항", "워너비호", "먼바다 우럭 라이트지깅", "", "booked", "예약·입금 완료 · 1명 110,000원 · 물때 무시 · 남당피싱 막내선장"],
       ["seed-2027-01-30", "2027-01-30", "남당항", "워너비호", "먼바다 우럭 라이트지깅", "", "booked", "예약·입금 완료 · 1명 110,000원 · 물때 조금 · 남당피싱 막내선장"],
   ];
@@ -3208,6 +3243,206 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
       '</div>';
   }
 
+  /* ============================ 외연도권 해상 예보 (Open-Meteo) ============================ */
+  /* 출조예정 카드에 그날 외연도권(먼바다) 시간대별 바람·물결·기온을 Windfinder처럼 붙인다. */
+  var WX = {
+    lat: 36.225, lng: 126.077, label: '외연도권',
+    wf: 'https://www.windfinder.com/forecast/boryeong',
+    hours: [6, 9, 12, 15, 18],
+    cache: null, loading: null, fail: '', failAt: 0,
+    TTL: 30 * 60 * 1000
+  };
+  var WX_DIRS = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'];
+  var WX_CODES = [
+    [0, '☀️', '맑음'], [1, '🌤️', '대체로 맑음'], [2, '⛅', '구름 조금'], [3, '☁️', '흐림'],
+    [45, '🌫️', '안개'], [48, '🌫️', '상고대 안개'],
+    [51, '🌦️', '약한 이슬비'], [53, '🌦️', '이슬비'], [55, '🌦️', '강한 이슬비'],
+    [56, '🌧️', '어는 이슬비'], [57, '🌧️', '어는 이슬비'],
+    [61, '🌦️', '약한 비'], [63, '🌧️', '비'], [65, '🌧️', '강한 비'],
+    [66, '🌧️', '어는 비'], [67, '🌧️', '어는 비'],
+    [71, '🌨️', '약한 눈'], [73, '🌨️', '눈'], [75, '❄️', '강한 눈'], [77, '🌨️', '싸락눈'],
+    [80, '🌦️', '약한 소나기'], [81, '🌧️', '소나기'], [82, '⛈️', '강한 소나기'],
+    [85, '🌨️', '눈 소나기'], [86, '❄️', '강한 눈 소나기'],
+    [95, '⛈️', '뇌우'], [96, '⛈️', '뇌우·우박'], [99, '⛈️', '뇌우·우박']
+  ];
+
+  function wxCached(){
+    return WX.cache && (Date.now() - WX.cache.at) < WX.TTL ? WX.cache : null;
+  }
+  function wxNum(v){ return (v === null || v === undefined || isNaN(v)) ? null : Number(v); }
+  function wxGet(url){
+    return fetch(url, { cache: 'no-store' }).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  /* 한 번만 호출해 메모리 캐시 — 예약완료 카드들이 같이 쓴다 */
+  function wxFetch(){
+    var c = wxCached();
+    if (c) return Promise.resolve(c);
+    if (WX.loading) return WX.loading;
+    if (typeof fetch !== 'function') { WX.fail = '이 브라우저에서는 예보를 불러올 수 없어요'; WX.failAt = Date.now(); return Promise.resolve(null); }
+    var base = 'https://api.open-meteo.com/v1/forecast?latitude=' + WX.lat + '&longitude=' + WX.lng;
+    var u1 = base + '&hourly=temperature_2m,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=ms&timezone=Asia%2FSeoul&forecast_days=16';
+    var u2 = 'https://marine-api.open-meteo.com/v1/marine?latitude=' + WX.lat + '&longitude=' + WX.lng + '&hourly=wave_height,wave_period,wave_direction&timezone=Asia%2FSeoul&forecast_days=16';
+    WX.loading = Promise.all([
+      wxGet(u1).then(function(j){ return j; }, function(){ return null; }),
+      wxGet(u2).then(function(j){ return j; }, function(){ return null; })
+    ]).then(function(res){
+      WX.loading = null;
+      if (!res[0] && !res[1]) { WX.fail = '예보를 불러오지 못했어요'; WX.failAt = Date.now(); return null; }
+      WX.fail = '';
+      WX.cache = { fc: res[0], marine: res[1], at: Date.now(), map: null };
+      return WX.cache;
+    }, function(){
+      WX.loading = null; WX.fail = '예보를 불러오지 못했어요'; WX.failAt = Date.now(); return null;
+    });
+    return WX.loading;
+  }
+  function wxMap(cache){
+    if (cache.map) return cache.map;
+    var m = { fc: {}, marine: {} };
+    var ft = (cache.fc && cache.fc.hourly && cache.fc.hourly.time) || [];
+    for (var i = 0; i < ft.length; i++) m.fc[ft[i]] = i;
+    var mt = (cache.marine && cache.marine.hourly && cache.marine.hourly.time) || [];
+    for (var j = 0; j < mt.length; j++) m.marine[mt[j]] = j;
+    cache.map = m;
+    return m;
+  }
+  function wxDirName(deg){
+    if (deg === null) return '';
+    return WX_DIRS[Math.round((deg % 360) / 45) % 8];
+  }
+  function wxArrow(deg){
+    if (deg === null) return '<span class="wx-dir">–</span>';
+    /* API의 풍향은 바람이 불어오는 방향 → 화살표는 바람이 가는 쪽(반대)을 가리킨다 */
+    var rot = (Math.round(deg) + 180) % 360;
+    return '<span class="wx-arw" style="transform:rotate(' + rot + 'deg)" aria-hidden="true">↑</span>' +
+           '<span class="wx-dir">' + wxDirName(deg) + '</span>';
+  }
+  function wxIcon(code){
+    var c = wxNum(code);
+    if (c === null) return { i: '·', l: '' };
+    var hit = null;
+    for (var i = 0; i < WX_CODES.length; i++) if (WX_CODES[i][0] === c) { hit = WX_CODES[i]; break; }
+    if (!hit) {
+      if (c >= 95) hit = [c, '⛈️', '뇌우'];
+      else if (c >= 80) hit = [c, '🌧️', '소나기'];
+      else if (c >= 61) hit = [c, '🌧️', '비'];
+      else if (c >= 51) hit = [c, '🌦️', '이슬비'];
+      else if (c >= 45) hit = [c, '🌫️', '안개'];
+      else hit = [c, '☁️', '흐림'];
+    }
+    return { i: hit[1], l: hit[2] };
+  }
+  function wxDaysAhead(date){
+    var t = new Date(date + 'T00:00:00'), n = new Date();
+    if (isNaN(t.getTime())) return 0;
+    return Math.round((t - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 86400000);
+  }
+  function wxBadge(wind, wave){
+    if (wind === null && wave === null) return { l: '예보 없음', c: '', t: '해당 시각 예보 자료가 없어요' };
+    var w = wind === null ? 0 : wind, s = wave === null ? 0 : wave;
+    if (w < 5 && s <= 0.5) return { l: '장판 · 양호', c: 'good', t: '주간 최대 풍속 5m/s 미만 · 파고 0.5m 이하' };
+    if (w <= 9 && s <= 1.0) return { l: '보통', c: 'mid', t: '주간 최대 풍속 9m/s 이하 · 파고 1.0m 이하' };
+    return { l: '주의', c: 'bad', t: '주간 최대 풍속 9m/s 초과 또는 파고 1.0m 초과' };
+  }
+  function wxDay(cache, date){
+    if (!cache || !date) return null;
+    var map = wxMap(cache);
+    var fh = (cache.fc && cache.fc.hourly) || {};
+    var mh = (cache.marine && cache.marine.hourly) || {};
+    var hours = [], maxWind = null, maxGust = null, maxWave = null, pres = null;
+    for (var k = 0; k < WX.hours.length; k++) {
+      var hh = WX.hours[k], key = date + 'T' + pad(hh) + ':00';
+      var fi = map.fc[key], mi = map.marine[key];
+      if (fi === undefined && mi === undefined) continue;
+      var o = {
+        hh: hh,
+        wind: fi === undefined ? null : wxNum(fh.wind_speed_10m[fi]),
+        gust: fi === undefined ? null : wxNum(fh.wind_gusts_10m[fi]),
+        dir:  fi === undefined ? null : wxNum(fh.wind_direction_10m[fi]),
+        temp: fi === undefined ? null : wxNum(fh.temperature_2m[fi]),
+        code: fi === undefined ? null : fh.weather_code[fi],
+        prem: fi === undefined ? null : wxNum(fh.surface_pressure[fi]),
+        wave: mi === undefined ? null : wxNum(mh.wave_height[mi]),
+        per:  mi === undefined ? null : wxNum(mh.wave_period[mi])
+      };
+      hours.push(o);
+      if (o.wind !== null && (maxWind === null || o.wind > maxWind)) maxWind = o.wind;
+      if (o.gust !== null && (maxGust === null || o.gust > maxGust)) maxGust = o.gust;
+      if (o.wave !== null && (maxWave === null || o.wave > maxWave)) maxWave = o.wave;
+      if (o.prem !== null && pres === null) pres = o.prem;
+    }
+    if (!hours.length) return null;
+    return { hours: hours, maxWind: maxWind, maxGust: maxGust, maxWave: maxWave, pres: pres, badge: wxBadge(maxWind, maxWave) };
+  }
+  function wxStamp(at){
+    var d = new Date(at);
+    return pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function wxTableHtml(day){
+    var rows = '';
+    for (var k = 0; k < day.hours.length; k++) {
+      var h = day.hours[k], ic = wxIcon(h.code);
+      rows += '<tr>' +
+        '<td class="wx-h">' + pad(h.hh) + '시</td>' +
+        '<td>' + wxArrow(h.dir) + '</td>' +
+        '<td class="wx-ws">' + (h.wind === null ? '–' : h.wind.toFixed(1)) +
+          (h.gust === null ? '' : '<i>(' + h.gust.toFixed(1) + ')</i>') + '</td>' +
+        '<td class="wx-ic"' + (ic.l ? ' title="' + esc(ic.l) + '"' : '') + '>' + ic.i + '</td>' +
+        '<td>' + (h.temp === null ? '–' : Math.round(h.temp) + '°') + '</td>' +
+        '<td class="wx-wv' + (h.wave !== null && h.wave > 1.0 ? ' hi' : '') + '">' + (h.wave === null ? '–' : h.wave.toFixed(1)) + '</td>' +
+        '<td>' + (h.per === null ? '–' : h.per.toFixed(1)) + '</td>' +
+        '</tr>';
+    }
+    return '<div class="wx-scroll"><table class="wx-tbl"><thead><tr>' +
+      '<th>시각</th><th>풍향</th><th>풍속<span style="font-weight:700">(돌풍)</span></th><th>날씨</th><th>기온</th><th>파고</th><th>주기</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+  function wxHead(badge){
+    return '<div class="wx-head">' +
+      '<span class="wx-title">🌊 ' + WX.label + ' 해상 예보</span>' +
+      (badge || '') +
+      '<a class="wx-link" href="' + WX.wf + '" target="_blank" rel="noopener noreferrer">Windfinder 보령 ↗</a>' +
+      '</div>';
+  }
+  /* 카드 안에 들어갈 해상 예보 블록 (로딩 / 16일 밖 / 실제 표) */
+  function wxInner(date){
+    var cache = wxCached();
+    if (!cache) {
+      if (WX.fail) return wxHead('') + '<div class="wx-wait">' + esc(WX.fail) + ' · <a class="wx-inline" href="' + WX.wf + '" target="_blank" rel="noopener noreferrer">Windfinder 보령 ↗</a></div>';
+      return wxHead('') + '<div class="wx-wait"><span class="wx-spin"></span>예보 불러오는 중…</div>';
+    }
+    var day = wxDay(cache, date);
+    if (!day) {
+      var dd = wxDaysAhead(date);
+      return wxHead('') + '<div class="wx-wait">예보 16일 전부터 자동 표시 (현재 D-' + (dd > 0 ? dd : 0) + ') · ' +
+        '<a class="wx-inline" href="' + WX.wf + '" target="_blank" rel="noopener noreferrer">Windfinder 보령 ↗</a></div>';
+    }
+    var sum = '주간(06~18시) 최대 ' + (day.maxWind === null ? '–' : day.maxWind.toFixed(1) + 'm/s') +
+      (day.maxGust === null ? '' : ' · 돌풍 ' + day.maxGust.toFixed(1) + 'm/s') +
+      (day.maxWave === null ? '' : ' · 파고 ' + day.maxWave.toFixed(1) + 'm') +
+      (day.pres === null ? '' : ' · 기압 ' + Math.round(day.pres) + 'hPa');
+    return wxHead('<span class="wx-badge ' + day.badge.c + '" title="' + esc(day.badge.t) + '">' + day.badge.l + '</span>') +
+      '<div class="wx-sum">' + sum + '</div>' +
+      wxTableHtml(day) +
+      '<div class="wx-foot">Open-Meteo 예보 · 외연도권 ' + WX.lat.toFixed(3) + 'N ' + WX.lng.toFixed(3) + 'E · ' + wxStamp(cache.at) + ' 불러옴</div>';
+  }
+  /* 카드가 그려진 뒤 예보를 한 번 불러 와 모든 카드의 예보 칸을 채운다 */
+  function wxLoad(){
+    if (wxCached()) return;
+    if (!document.querySelectorAll('[data-wxdate]').length) return;
+    if (WX.fail && WX.failAt && (Date.now() - WX.failAt) < 120000) return;
+    wxFetch().then(function(){
+      var slots = document.querySelectorAll('[data-wxdate]');
+      for (var i = 0; i < slots.length; i++) {
+        var html = wxInner(slots[i].getAttribute('data-wxdate'));
+        if (slots[i].innerHTML !== html) slots[i].innerHTML = html;
+      }
+    });
+  }
+
   /* ============================ 출조계획 ============================ */
   function renderTrips(){
     var list = trips().slice().sort(function(a,b){ return String(a.date||'').localeCompare(String(b.date||'')); });
@@ -3240,6 +3475,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     $('tripPastCount').textContent = past.length + '건';
     $('tripUpList').innerHTML = up.length ? up.map(tripCard).join('') : '<div class="empty"><em>🗓️</em>다가오는 출조가 없어요.</div>';
     $('tripPastList').innerHTML = past.length ? past.map(tripCard).join('') : '<div class="empty"><em>📖</em>지난 조행 기록이 아직 없어요.</div>';
+    wxLoad();
     renderTideWidget();
     renderTripForm();
     renderBackup();
@@ -3270,6 +3506,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
           (t.catchCount !== '' && t.catchCount != null ? '<span>🐟 ' + esc(t.catchCount) + '마리</span>' : '') +
         '</div>' +
         memoHtml +
+        ((!isDone && !isCancel && t.date) ? '<div class="trip-wx" data-wxdate="' + esc(t.date) + '">' + wxInner(t.date) + '</div>' : '') +
         '<div class="trip-actions">' +
           '<button class="btn sm ghost" data-act="tripEdit" data-id="' + esc(t.id) + '">수정</button>' +
           '<button class="btn sm danger" data-act="tripDelete" data-id="' + esc(t.id) + '">삭제</button>' +
