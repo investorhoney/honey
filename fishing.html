@@ -513,6 +513,19 @@
     .tab{min-width:0;padding:7px 5px;gap:2px;font-size:10.5px}
     .tab em{font-size:14px}
   }
+  /* 겨울침선 탭까지 7개: 430px 이하에서도 한 줄에 들어가게 */
+  @media (max-width:430px){
+    .tabbar-in{gap:2px;padding:5px 4px}
+    .tab{padding:6px 3px;gap:1px;font-size:10px;letter-spacing:-.05em}
+    .tab em{font-size:13px}
+  }
+  @media (max-width:360px){
+    .tab{font-size:9.5px;padding:6px 2px}
+    .tab em{font-size:12.5px}
+  }
+  .winter-card .note{margin-top:6px}
+  .winter-card .note.muted-note{font-size:11px;color:var(--muted-2)}
+  .winter-card .card-foot{margin-top:auto}
 
   /* ---------- 물때달력 (2027 9~11월 보령권) ---------- */
   .tcal-legend{display:grid;gap:6px;margin:0 0 10px}
@@ -1011,6 +1024,7 @@
     <div class="tabbar-in" id="tabbar">
       <button class="tab" data-act="tab" data-tab="open" aria-selected="true"><em>📅</em><span class="lb"><span class="lb1">오픈일정</span><span class="lb2">오픈</span></span></button>
       <button class="tab" data-act="tab" data-tab="fleet" aria-selected="false"><em>🚢</em><span class="lb"><span class="lb1">선사도감</span><span class="lb2">선사</span></span></button>
+      <button class="tab" data-act="tab" data-tab="winter" aria-selected="false"><em>❄️</em><span class="lb"><span class="lb1">겨울침선</span><span class="lb2">침선</span></span></button>
       <button class="tab" data-act="tab" data-tab="trips" aria-selected="false"><em>🗓️</em><span class="lb"><span class="lb1">출조계획</span><span class="lb2">출조</span></span></button>
       <button class="tab" data-act="tab" data-tab="tidecal" aria-selected="false"><em>🌊</em><span class="lb"><span class="lb1">물때달력</span><span class="lb2">물때</span></span></button>
       <button class="tab" data-act="tab" data-tab="gear" aria-selected="false"><em>🎒</em><span class="lb"><span class="lb1">채비·체크</span><span class="lb2">채비</span></span></button>
@@ -1078,6 +1092,35 @@
       <div id="fleetList"></div>
       <button class="btn wide ghost" data-act="fleetAddToggle" id="fleetAddBtn" style="margin-top:12px;border-style:dashed">＋ 선사 직접 추가</button>
       <div id="fleetAddPanel"></div>
+    </section>
+
+    <!-- ================= 겨울침선 ================= -->
+    <section class="view" id="view-winter">
+      <div class="hero slim">
+        <div class="hero-k">WINTER · 침선 우럭</div>
+        <div class="hero-main" id="winterMain">겨울 먼바다 우럭 · 침선 라이트지깅</div>
+        <div class="hero-sub" id="winterSub">11~3월 · 어초 위에 배를 세우고 바닥을 훑는 겨울 출조</div>
+        <div class="hero-stats">
+          <div class="hstat"><b id="winterStatBoats">0</b><span>겨울침선 선사</span></div>
+          <div class="hstat"><b id="winterStatPorts">0</b><span>항구</span></div>
+          <div class="hstat warn"><b>11~3월</b><span>시즌</span></div>
+        </div>
+      </div>
+
+      <div class="sec-head"><h2>❄️ 겨울침선 선사</h2><span class="count" id="winterCount"></span></div>
+      <div id="winterList"></div>
+
+      <div class="sec-head"><h2>🎒 겨울침선 채비 · 주의</h2></div>
+      <div class="card">
+        <div class="note"><b>채비</b> · 봉돌 40~50호(조류 세면 50호)·합사 2.5~3호, 어초 밑걸림이 많아 유동봉돌·가지채비를 기본으로 챙깁니다. 물이 서면 한 단계 무겁게.</div>
+        <div class="note"><b>출조</b> · 새벽 04~05시 집결·출항이 많아 전날 승선 준비를 끝내 두고, 승선 30분 전 도착·신분증 원본 지참(남당피싱 기준).</div>
+        <div class="note"><b>조황</b> · 배가 멈추면 바로 바닥까지 내리고, 정조·물때가 바뀔 때 집중. 선수·선미 자리 차이가 커서 자리추첨 결과도 중요합니다.</div>
+        <div class="note"><b>주의</b> · 선사마다 금지·제한 채비(봉돌 호수·가지 수·집어등)가 다르니 예약 전 공지를 꼭 확인하세요. 선상음주는 금지입니다.</div>
+        <div class="card-foot">
+          <button class="btn ghost sm" data-act="tab" data-tab="gear">🎒 채비·체크 탭으로 이동</button>
+          <button class="btn ghost sm" data-act="tab" data-tab="fleet">🚢 선사도감에서 더 보기</button>
+        </div>
+      </div>
     </section>
 
     <!-- ================= 출조계획 ================= -->
@@ -1347,21 +1390,21 @@
     { dt:'2027-01-01T12:00', port:'영흥도', boat:'짱구피싱', alias:'짱구피싱호' },
     { dt:'2027-01-01T14:00', port:'홍원항', boat:'피싱매니아호' },
     { dt:'2027-01-03T09:00', port:'홍원항', boat:'레드펄호' },
-    { dt:'2027-01-04T12:00', port:'마검포항', boat:'뉴패밀리호' },
+    { dt:'2027-01-04T12:00', port:'마검포항', boat:'뉴패밀리호' , plat:'선상24', url:'http://cjh.sunsang24.com'},
     { dt:'2027-01-04T19:00', port:'삼길포항', boat:'천마호', plat:'선상24', url:'https://metafishingclub.sunsang24.com' },
     { dt:'2027-01-04T19:00', port:'방포항', boat:'헬로우피싱' },
     { dt:'2027-01-05T20:00', port:'오천항', boat:'금땡이호', plat:'더피싱', url:'http://xn--jj0bj3lvmq92n.kr' },
-    { dt:'2027-01-10T12:00', port:'구매항', boat:'아라온피싱호' },
-    { dt:'2027-01-31T21:00', port:'구매항', boat:'악바리호' },
+    { dt:'2027-01-10T12:00', port:'구매항', boat:'아라온피싱호' , plat:'선상24', url:'https://araon.sunsang24.com'},
+    { dt:'2027-01-31T21:00', port:'구매항', boat:'악바리호' , plat:'선상24', url:'https://akbari.sunsang24.com'},
     { dt:'2027-02-01T09:00', port:'남당항', boat:'거북선호' },
-    { dt:'2027-02-01T10:00', port:'홍원항', boat:'뉴해양호' },
+    { dt:'2027-02-01T10:00', port:'홍원항', boat:'뉴해양호' , plat:'선상24', url:'https://newhaeyang.sunsang24.com'},
     { dt:'2027-02-01T10:00', port:'장고항', boat:'해안선호', note:'※ 오픈 예정' },
-    { dt:'2027-02-01T21:00', port:'영목항', boat:'맥가이버호' },
+    { dt:'2027-02-01T21:00', port:'영목항', boat:'맥가이버호' , plat:'선상24', url:'https://macgyver.sunsang24.com'},
     { dt:'2027-02-01T00:00', port:'마량항', boat:'파워피싱호' },
     { dt:'2027-02-05T17:00', port:'영종도', boat:'뉴바다로호' },
     { dt:'2027-03-01T09:00', port:'오천항', boat:'해모수호', plat:'선상24', url:'https://haemosoo.sunsang24.com' },
     { dt:'2027-03-01T09:00', port:'오천항', boat:'동문낚시', plat:'선상24', url:'https://dongmun.sunsang24.com' },
-    { dt:'2027-03-01T14:00', port:'남당항', boat:'유니콘호' }
+    { dt:'2027-03-01T14:00', port:'남당항', boat:'유니콘호' , plat:'선상24', url:'https://unicorn.sunsang24.com'}
   ];
 
   /* --- 지금 바로 예약 가능한 곳(2026-12-12 직접 확인) · 오픈 대기 일정과 따로 표시 --- */
@@ -1373,16 +1416,25 @@
       plat:'선상24', url:'https://no1.sunsang24.com/ship/schedule_fleet', tel:'010-2838-3671', checked:'2026-12-12' }
   ];
 
+  /* --- ❄️ 겨울침선: 11~3월 먼바다 우럭·침선 출조 선사 --- */
+  var WINTER = [
+    { port:'신진도항', n:'태풍호', tag:'대표', desc:'11~3월 먼바다 침선 우럭 · 18인승 · 04:00 집결(신진부두길 118) / 05:00 출항 · 자리 추첨제', tel:'010-5404-9992' },
+    { port:'남당항', n:'워너비호', tag:'막내선장', desc:'남당피싱 겨울 우럭·열기 · 좌석지정 · 예약은 더피싱에서' },
+    { port:'남당항', n:'장현호', tag:'캡틴블랙', desc:'남당피싱 겨울 우럭·열기 · 사무장 탑승 · 예약은 더피싱에서' },
+    { port:'삼길포항', n:'넘버원호', tag:'겨울 우럭', desc:'12월 겨울 우럭·광어 예약 중 · 9.77톤 21인승 · 좌석지정 · 사무장 · 도시락 제공' },
+    { port:'비응항', n:'아시아호', tag:'먼바다', desc:'군산 비응항 · 먼바다 열기·우럭 출조 · 참돔 타이라바 병행' }
+  ];
+
   /* --- 선사 도감: 네이버 블로그 20개 권역 + 오픈일정 선사 --- */
   var REGIONS = [
     { name:'인천권', port:'인천 남항·연안부두', sub:'남항·연안부두' , boats:[
-      {n:'보스호', sp:'쭈/갑'}, {n:'루키나2호', sp:'갑'}, {n:'시크릿호', sp:'갑'},
-      {n:'슈퍼노바호', sp:'갑', star:true}, {n:'모비딕호', sp:'갑'}, {n:'테슬란호', sp:'갑'},
+      {n:'보스호', sp:'쭈/갑'}, {n:'루키나2호', sp:'갑', plat:'선상24', url:'http://lukina.sunsang24.com'}, {n:'시크릿호', sp:'갑'},
+      {n:'슈퍼노바호', sp:'갑', star:true}, {n:'모비딕호', sp:'갑'}, {n:'테슬란호', sp:'갑', plat:'선상24', url:'https://tsl.sunsang24.com'},
       {n:'스모키호', sp:'갑'}, {n:'청마호', sp:'쭈/갑', loc:'영종도'},
       {n:'뉴바다로호', sp:'쭈/갑', loc:'영종도', add:true}
     ]},
     { name:'안산권', port:'오이도', sub:'오이도', boats:[
-      {n:'안산호', sp:'쭈'}, {n:'재벌호', sp:'쭈'}
+      {n:'안산호', sp:'쭈', plat:'선상24', url:'http://ansan.sunsang24.com'}, {n:'재벌호', sp:'쭈'}
     ]},
     { name:'영흥도', port:'영흥도', sub:'진두', boats:[
       {n:'만수1호', sp:'갑'}, {n:'명성호', sp:'갑', star:true}, {n:'금강7호', sp:'갑'},
@@ -1390,11 +1442,11 @@
       {n:'은하1호', sp:'쭈/갑', add:true}, {n:'영석호', sp:'쭈/갑', add:true}
     ]},
     { name:'전곡항', port:'전곡항', boats:[
-      {n:'왕선장호', sp:'갑', nb:true}, {n:'예지퀸호', sp:'쭈/갑', alias:'예지킴', nb:true}, {n:'엠퍼러호', sp:'갑', nb:true}
+      {n:'왕선장호', sp:'갑', nb:true, plat:'선상24', url:'https://king.sunsang24.com'}, {n:'예지퀸호', sp:'쭈/갑', alias:'예지킴', nb:true}, {n:'엠퍼러호', sp:'갑', nb:true}
     ]},
     { name:'삼길포항', port:'삼길포항', boats:[
       {n:'만석호', sp:'쭈/갑'}, {n:'헤르메스호', sp:'쭈/갑'}, {n:'동성호', sp:'쭈/갑'},
-      {n:'뉴항구호', sp:'쭈/갑'}, {n:'천마호', sp:'쭈/갑', add:true},
+      {n:'뉴항구호', sp:'쭈/갑', plat:'선상24', url:'https://daebak.sunsang24.com'}, {n:'천마호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://metafishingclub.sunsang24.com'},
       /* 2026-12-12 추가: 로기랜드 유튜브 소개 · 선상24 예약 */
       {n:'넘버원호', sp:'광어·우럭', loc:'GS25 앞', addr:'충남 서산시 대산읍 삼길포1로 57',
        plat:'선상24', tel:'010-2838-3671', url:'https://no1.sunsang24.com/ship/schedule_fleet',
@@ -1406,21 +1458,28 @@
     { name:'천리포항', port:'천리포항', boats:[
       {n:'팀스카이 선단', sp:'갑'}
     ]},
-    { name:'신진도항', port:'신진도항', note:'다운샷·외수질 위주라 두족류 선사는 따로 없어요.', boats:[] },
+    { name:'신진도항', port:'신진도항', note:'다운샷·외수질 위주 항구 — 겨울 먼바다 침선 우럭은 태풍호가 대표적이에요.', boats:[
+      {n:'태풍호', sp:'우럭·침선', star:true,
+       addr:'충남 태안군 소원면 신진부두길 118', tel:'010-5404-9992', plat:'자체 홈페이지',
+       url:'http://www.taepungho.com/',
+       spec:'18인승 · 11~3월 먼바다 침선 우럭 · 04:00 집결 / 05:00 출항 · 자리 추첨제',
+       op:'겨울 먼바다 우럭 라이트지깅 주력 · 출조점 바다낚시여행 010-5404-9992 · 선장 010-2570-2525',
+       sched:'11~3월 겨울 우럭·침선 예약 문의', schedTag:'11~3월 침선 우럭'}
+    ]},
     { name:'당암포구', port:'당암포구', boats:[
       {n:'하와이호', sp:'갑'}
     ]},
     { name:'마검포항', port:'마검포항', boats:[
-      {n:'뉴미르호', sp:'갑'}, {n:'뉴패밀리호', sp:'갑', add:true}
+      {n:'뉴미르호', sp:'갑'}, {n:'뉴패밀리호', sp:'갑', add:true, plat:'선상24', url:'http://cjh.sunsang24.com'}
     ]},
     { name:'백사장항', port:'백사장항', boats:[
       {n:'천일호', sp:'갑'}, {n:'해신1호', sp:'쭈'}
     ]},
     { name:'남당항', port:'남당항', boats:[
-      {n:'라마르호', sp:'쭈', star:true}, {n:'워너비호', sp:'쭈', star:true, nb:true}, {n:'장현호', sp:'쭈', nb:true},
+      {n:'라마르호', sp:'쭈', star:true}, {n:'워너비호', sp:'쭈', star:true, nb:true, plat:'더피싱', url:'http://www.namdangfishing.com'}, {n:'장현호', sp:'쭈', nb:true, plat:'더피싱', url:'http://www.namdangfishing.com'},
       {n:'뉴대성호', sp:'쭈'}, {n:'대성호', sp:'쭈', nb:true}, {n:'해성호', sp:'쭈/갑'}, {n:'동백호', sp:'갑', nb:true},
       {n:'태성호', sp:'쭈', nb:true},
-      {n:'거북선호', sp:'쭈/갑', add:true}, {n:'유니콘호', sp:'쭈/갑', add:true}
+      {n:'거북선호', sp:'쭈/갑', add:true}, {n:'유니콘호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://unicorn.sunsang24.com'}
     ]},
     { name:'대야도항', port:'대야도항', boats:[
       {n:'아일랜드호', sp:'갑', star:true}, {n:'복성호', sp:'갑', star:true}
@@ -1430,20 +1489,20 @@
     ]},
     { name:'영목항', port:'영목항', boats:[
       {n:'청광호', sp:'갑', star:true, nb:true}, {n:'청남호', sp:'갑', nb:true}, {n:'구라미끼호', sp:'갑', nb:true},
-      {n:'해성2호', sp:'갑', nb:true}, {n:'해복호', sp:'갑', nb:true}, {n:'맥가이버호', sp:'쭈/갑', add:true}
+      {n:'해성2호', sp:'갑', nb:true}, {n:'해복호', sp:'갑', nb:true}, {n:'맥가이버호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://macgyver.sunsang24.com'}
     ]},
     { name:'오천항', port:'오천항', boats:[
       {n:'나폴리호', sp:'갑', star:true, nbv:true}, {n:'뉴나폴리호', sp:'갑'}, {n:'샤크호', sp:'갑', star:true, nbv:true},
       {n:'범블비호', sp:'갑', star:true, nb:true}, {n:'한프로호', sp:'갑', nbv:true}, {n:'씨빙이호', sp:'갑'},
       {n:'바이트호', sp:'쭈/갑'}, {n:'야무진호', sp:'갑', alias:'야무진피싱', nb:true},
-      {n:'유진호', sp:'쭈/갑', nb:true}, {n:'물돌이호', sp:'쭈', nb:true}, {n:'자이언트호', sp:'쭈/갑'},
+      {n:'유진호', sp:'쭈/갑', nb:true}, {n:'물돌이호', sp:'쭈', nb:true, plat:'선상24', url:'https://muldori.sunsang24.com'}, {n:'자이언트호', sp:'쭈/갑'},
       {n:'성령5호', sp:'쭈'}, {n:'프랜드호', sp:'갑', alias:'프랜즈', nb:true}, {n:'발키리호', sp:'쭈/갑', nbv:true},
-      {n:'꽃돼지호', sp:'쭈', star:true, nb:true}, {n:'호랭이호', sp:'쭈', nb:true},
-      {n:'도지호', sp:'쭈/갑', add:true, nb:true}, {n:'금땡이호', sp:'쭈/갑', add:true, nb:true},
-      {n:'해모수호', sp:'쭈/갑', add:true}, {n:'동문낚시', sp:'쭈/갑', add:true},
+      {n:'꽃돼지호', sp:'쭈', star:true, nb:true, plat:'선상24', url:'https://pigho.sunsang24.com'}, {n:'호랭이호', sp:'쭈', nb:true, plat:'선상24', url:'http://horeng2.sunsang24.com'},
+      {n:'도지호', sp:'쭈/갑', add:true, nb:true, plat:'선상24', url:'https://doji.sunsang24.com'}, {n:'금땡이호', sp:'쭈/갑', add:true, nb:true},
+      {n:'해모수호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://haemosoo.sunsang24.com'}, {n:'동문낚시', sp:'쭈/갑', add:true, plat:'선상24', url:'https://dongmun.sunsang24.com'},
       /* 수첩에서 새로 추가 */
       {n:'카즈미호', sp:'갑', nbv:true}, {n:'썬가드호', sp:'갑', nb:true, memo:'스피드선단'},
-      {n:'빅보스호', sp:'갑', nb:true}, {n:'메가호', sp:'갑', nb:true}, {n:'프린스호', sp:'갑', nb:true},
+      {n:'빅보스호', sp:'갑', nb:true}, {n:'메가호', sp:'갑', nb:true}, {n:'프린스호', sp:'갑', nb:true, plat:'선상24', url:'https://princeho.sunsang24.com'},
       {n:'바이킹2호', sp:'갑', nb:true}, {n:'가즈아호', sp:'갑', nb:true}, {n:'독수리호', sp:'갑', nb:true},
       {n:'캡틴호', sp:'갑', nb:true}, {n:'카이만호', sp:'갑', nb:true},
       /* 2026-12-12 추가: 지난 출조 이력에 있던 배 */
@@ -1459,7 +1518,7 @@
     ]},
     /* 수첩에서 군산으로 적힌 똥까호 (앱에서는 원래 오천항에 있었다) */
     { name:'군산', port:'군산항', boats:[
-      {n:'똥까호', sp:'갑', nbv:true, memo:'수첩 군산 항목에 다녀온 표시'}
+      {n:'똥까호', sp:'갑', nbv:true, memo:'수첩 군산 항목에 다녀온 표시', plat:'선상24', url:'http://ddonggga.sunsang24.com'}
     ]},
     { name:'무창포항', port:'무창포항', boats:[
       {n:'글로리호', sp:'갑', star:true}, {n:'지니피싱호', sp:'갑'}, {n:'배짱호', sp:'갑', star:true},
@@ -1469,14 +1528,14 @@
     { name:'홍원항', port:'홍원항', boats:[
       {n:'비너스마린호', sp:'문어', star:true, nb:true}, {n:'뉴카니발호', sp:'쭈', star:true, nb:true},
       {n:'도깨비호', sp:'쭈/갑', nb:true}, {n:'타이탄호', sp:'쭈/갑'}, {n:'제이티호', sp:'쭈', alias:'캡틴제이티', nb:true},
-      {n:'피싱매니아호', sp:'쭈/갑', add:true}, {n:'레드펄호', sp:'쭈/갑', add:true}, {n:'뉴해양호', sp:'쭈/갑', add:true}
+      {n:'피싱매니아호', sp:'쭈/갑', add:true}, {n:'레드펄호', sp:'쭈/갑', add:true}, {n:'뉴해양호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://newhaeyang.sunsang24.com'}
     ]},
     { name:'비응항', port:'비응항', boats:[
       {n:'이글스호', sp:'갑', star:true, nb:true}, {n:'블랙이글스호', sp:'문어', star:true, nb:true}, {n:'갈매기호', sp:'문어', star:true},
       {n:'샤크호', sp:'쭈/갑', nb:true}, {n:'슈퍼마린호', sp:'갑', star:true, nb:true}, {n:'닥스호', sp:'갑', star:true, nb:true},
-      {n:'뚱스호', sp:'갑', star:true, alias:'상스', nb:true}, {n:'먹깨비호', sp:'갑', nb:true}, {n:'임마누엘호', sp:'문어/갑', star:true, nb:true},
-      {n:'바다하리호', sp:'갑', nb:true}, {n:'포세이돈호', sp:'문어/갑', nb:true}, {n:'아시아호', sp:'문어/갑', nb:true},
-      {n:'다온호', sp:'문어', star:true, alias:'다은', nb:true}, {n:'오드리호', sp:'갑', nb:true}, {n:'고수호', sp:'문어/갑', nb:true}, {n:'365호', sp:'문어'}
+      {n:'뚱스호', sp:'갑', star:true, alias:'상스', nb:true}, {n:'먹깨비호', sp:'갑', nb:true}, {n:'임마누엘호', sp:'문어/갑', star:true, nb:true, plat:'선상24', url:'http://gunsannaksi.sunsang24.com'},
+      {n:'바다하리호', sp:'갑', nb:true}, {n:'포세이돈호', sp:'문어/갑', nb:true, plat:'선상24', url:'http://gunsannaksi.sunsang24.com'}, {n:'아시아호', sp:'문어/갑', nb:true, plat:'선상24', url:'https://asiaho.sunsang24.com'},
+      {n:'다온호', sp:'문어', star:true, alias:'다은', nb:true}, {n:'오드리호', sp:'갑', nb:true, plat:'선상24', url:'http://af.sunsang24.com'}, {n:'고수호', sp:'문어/갑', nb:true, plat:'선상24', url:'https://daeil.sunsang24.com'}, {n:'365호', sp:'문어'}
     ]},
     { name:'격포항', port:'격포항', boats:[
       {n:'새천년호', sp:'외수질'}, {n:'럭키스타호', sp:'외수질'}, {n:'넘버원1호', sp:'갑'},
@@ -1485,7 +1544,7 @@
     /* 오픈일정에만 있던 항구 */
     { name:'방포항', port:'방포항', boats:[ {n:'헬로우피싱', sp:'쭈/갑', add:true} ]},
     { name:'구매항', port:'구매항', boats:[
-      {n:'아라온피싱호', sp:'쭈/갑', add:true}, {n:'악바리호', sp:'쭈/갑', add:true}
+      {n:'아라온피싱호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://araon.sunsang24.com'}, {n:'악바리호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://akbari.sunsang24.com'}
     ]},
     { name:'장고항', port:'장고항', boats:[ {n:'해안선호', sp:'쭈/갑', add:true} ]},
     { name:'마량항', port:'마량항', boats:[ {n:'파워피싱호', sp:'쭈/갑', add:true} ]},
@@ -2259,6 +2318,15 @@
 
   /* ============================ 유틸 ============================ */
   function $(id){ return document.getElementById(id); }
+  /* --- 선사 홈페이지 바로가기: 확인된 주소가 없으면 네이버 검색으로 연결 --- */
+  function homeSearchUrl(port, name){
+    return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(String(port || '') + ' ' + String(name || '') + ' 배낚시');
+  }
+  function homeBtn(url, port, name, cls){
+    var c = cls || 'sm';
+    if (url) return '<a class="btn solid ' + c + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" title="선사 홈페이지">🏠 홈페이지 ↗</a>';
+    return '<a class="btn ghost ' + c + '" href="' + esc(homeSearchUrl(port, name)) + '" target="_blank" rel="noopener noreferrer" title="확인된 홈페이지가 없어 검색으로 연결합니다">🔍 홈페이지 검색 ↗</a>';
+  }
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
@@ -2656,8 +2724,49 @@
           (x.spec ? '<div class="note">' + esc(x.spec) + '</div>' : '') +
           (x.note ? '<div class="note">' + esc(x.note) + '</div>' : '') +
           '<div class="card-foot">' +
-            (x.url ? '<a class="btn solid sm" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">예약 페이지 ↗</a>' : '') +
+            homeBtn(x.url, x.port, x.boat) +
             (x.tel ? '<a class="btn ghost sm" href="tel:' + esc(String(x.tel).replace(/[^0-9+]/g, '')) + '">☎ ' + esc(x.tel) + '</a>' : '') +
+          '</div>' +
+        '</article>';
+    }).join('');
+  }
+  function renderWinter(){
+    var host = $('winterList');
+    if (!host) return;
+    var rows = WINTER.map(function(w){
+      var b = null;
+      boats().forEach(function(x){ if (!b && x.port === w.port && x.n === w.n) b = x; });
+      var url = (b && b.url) || '';
+      var tel = w.tel || (b && b.tel) || '';
+      return { w:w, b:b, url:url, tel:tel };
+    });
+    if ($('winterStatBoats')) $('winterStatBoats').textContent = rows.length;
+    if ($('winterStatPorts')) $('winterStatPorts').textContent = rows.reduce(function(a, r){ return a.indexOf(r.w.port) < 0 ? a.concat(r.w.port) : a; }, []).length;
+    if ($('winterCount')) $('winterCount').textContent = rows.length + '곳';
+    host.innerHTML = rows.map(function(r){
+      var w = r.w, b = r.b;
+      var isMine = INTEREST.indexOf(w.port) >= 0;
+      var tags = '<span class="tag port">' + esc(w.port) + '</span>';
+      if (isMine) tags += '<span class="tag mine">관심 항구</span>';
+      if (w.tag) tags += '<span class="tag sched">' + esc(w.tag) + '</span>';
+      if (b && b.plat) tags += '<span class="tag plat">' + esc(b.plat) + '</span>';
+      var id = b ? b.id : hashId(w.port + '|' + w.n);
+      return '' +
+        '<article class="card winter-card">' +
+          '<div class="card-top">' +
+            '<div class="grow">' +
+              '<div class="when">❄️ 겨울침선 · 11~3월</div>' +
+              '<div class="who">' + esc(w.n) + (b && b.alias ? '<span class="alias">(' + esc(b.alias) + ')</span>' : '') + '</div>' +
+              '<div class="meta">' + tags + '</div>' +
+            '</div>' +
+            (b && b.star ? '<span class="dd soon">⭐ 추천</span>' : '') +
+          '</div>' +
+          '<div class="note">' + esc(w.desc) + '</div>' +
+          (b && b.spec ? '<div class="note muted-note">' + esc(b.spec) + '</div>' : '') +
+          '<div class="card-foot">' +
+            homeBtn(r.url, w.port, w.n) +
+            (r.tel ? '<a class="btn ghost sm" href="tel:' + esc(String(r.tel).replace(/[^0-9+]/g, '')) + '">☎ ' + esc(r.tel) + '</a>' : '') +
+            '<span class="chev" data-act="winterOpen" data-id="' + esc(id) + '">상세 · 기록 ›</span>' +
           '</div>' +
         '</article>';
     }).join('');
@@ -2671,11 +2780,9 @@
     tags += '<span class="tag port">' + esc(x.port) + '</span>';
     if (isMine) tags += '<span class="tag mine">관심 항구</span>';
     if (x.plat) tags += '<span class="tag plat">' + esc(x.plat) + '</span>';
-    var foot = '';
-    if (x.url) {
-      foot = '<a class="btn solid sm" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">예약 페이지 ↗</a>' +
-             '<span class="muted-note">' + esc(x.plat || '') + '에서 오픈</span>';
-    }
+    var foot = homeBtn(x.url, x.port, x.boat) +
+               (x.url ? '<span class="muted-note">' + esc(x.plat || '') + '에서 오픈</span>'
+                      : '<span class="muted-note">홈페이지 미확인 · 검색으로 이동</span>');
     return '' +
       '<article class="card ' + d.c + '">' +
         '<div class="card-top">' +
@@ -2687,7 +2794,7 @@
           '<span class="dd ' + d.c + '">' + d.l + '</span>' +
         '</div>' +
         (x.note ? '<div class="note">' + esc(x.note) + '</div>' : '') +
-        (foot ? '<div class="card-foot">' + foot + '</div>' : '') +
+        '<div class="card-foot">' + foot + '</div>' +
       '</article>';
   }
 
@@ -2838,13 +2945,11 @@
           (b.sched ? '<div><span class="k">예약</span>' + esc(b.sched) + '</div>' : '') +
         '</div>'
       : '';
-    var footHtml = (b.url || b.tel)
-      ? '<div class="fleet-foot">' +
-          (b.url ? '<a class="btn solid sm" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">예약 페이지 ↗</a>' : '') +
+    var footHtml = '<div class="fleet-foot">' +
+          homeBtn(b.url, b.port, b.n) +
           (b.tel ? '<a class="btn ghost sm" href="tel:' + esc(String(b.tel).replace(/[^0-9+]/g, '')) + '">☎ ' + esc(b.tel) + '</a>' : '') +
           '<span class="chev" data-act="fleetOpen">상세 ›</span>' +
-        '</div>'
-      : '';
+        '</div>';
 
     return '' +
       '<div class="fleet-card' + (recorded ? ' recorded' : '') + '" data-id="' + esc(b.id) + '">' +
@@ -2861,7 +2966,7 @@
         '</div>' +
         '<div class="fleet-memo' + (nt.memo ? '' : ' empty') + '">' + esc(nt.memo || '') + '</div>' +
         infoHtml +
-        (footHtml || '<div class="fleet-foot"><span class="chev" data-act="fleetOpen">상세 · 다녀온 이력 ›</span></div>') +
+        footHtml +
       '</div>';
   }
 
@@ -3002,7 +3107,7 @@
     var body = '' +
       '<div class="sh-cols">' +
       '<div class="sh-col">' +
-      ((b.spec || b.op || b.addr || b.url || b.tel || b.sched) ? '<div class="sh-sec">' +
+      (true ? '<div class="sh-sec">' +
         '<div class="sh-sec-h"><b>🚢 선사 기본 정보</b>' + (b.plat ? '<span class="hint">' + esc(b.plat) + ' 예약</span>' : '') + '</div>' +
         '<div class="sh-basic">' +
           (b.addr ? '<div class="row"><span class="k">주소</span><span>' + esc(b.addr) + (b.loc ? ' (' + esc(b.loc) + ')' : '') + '</span></div>' : '') +
@@ -3010,10 +3115,10 @@
           (b.spec ? '<div class="row"><span class="k">제원·편의</span><span>' + esc(b.spec) + '</span></div>' : '') +
           (b.op ? '<div class="row"><span class="k">어종·운영</span><span>' + esc(b.op) + '</span></div>' : '') +
           (b.sched ? '<div class="row"><span class="k">예약 일정</span><span>' + esc(b.sched) + '</span></div>' : '') +
-          ((b.url || b.tel) ? '<div class="row-btns">' +
-            (b.url ? '<a class="btn solid sm" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">예약 페이지 ↗</a>' : '') +
+          '<div class="row-btns">' +
+            homeBtn(b.url, b.port, b.n) +
             (b.tel ? '<a class="btn ghost sm" href="tel:' + esc(String(b.tel).replace(/[^0-9+]/g, '')) + '">☎ 전화 걸기</a>' : '') +
-          '</div>' : '') +
+          '</div>' +
         '</div>' +
       '</div>' : '') +
       '<div class="sh-sec">' +
@@ -4299,6 +4404,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
   /* ============================ 렌더/탭 ============================ */
   function renderAll(){
     if (ui.tab === 'open') renderOpen();
+    else if (ui.tab === 'winter') renderWinter();
     else if (ui.tab === 'fleet') renderFleet();
     else if (ui.tab === 'trips') renderTrips();
     else if (ui.tab === 'tidecal') renderTideCal();
@@ -4307,7 +4413,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
   }
   function setTab(name, skipScroll){
     ui.tab = name;
-    ['open','fleet','trips','tidecal','gear','tips'].forEach(function(k){
+    ['open','winter','fleet','trips','tidecal','gear','tips'].forEach(function(k){
       var v = $('view-' + k);
       if (v) v.classList.toggle('active', k === name);
     });
@@ -4440,6 +4546,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
       return;
     }
 
+    if (act === 'winterOpen') { openSheet(el.getAttribute('data-id')); return; }
     if (act === 'tab') { setTab(el.getAttribute('data-tab')); return; }
     if (act === 'tideStation') {
       ui.tideStation = el.getAttribute('data-v') || 'namdang';
@@ -5284,7 +5391,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
 
   var savedTab = null;
   try { savedTab = localStorage.getItem(STORE_KEY + '-tab'); } catch (err) {}
-  if (savedTab && ['open','fleet','trips','tidecal','gear','tips'].indexOf(savedTab) >= 0) ui.tab = savedTab;
+  if (savedTab && ['open','winter','fleet','trips','tidecal','gear','tips'].indexOf(savedTab) >= 0) ui.tab = savedTab;
 
   renderLock();
   setTab(ui.tab, true);
