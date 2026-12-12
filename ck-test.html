@@ -4165,7 +4165,6 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     if (act === 'checkAdd') {
       var addG = el.getAttribute('data-g');
       if (!checkGroupOf(addG)) return;
-      ui.checkEdit[addG] = true;
       ui.checkForm = { g: addG, id: null, t: '', sub: '' };
       renderGear();
       setTimeout(function(){
