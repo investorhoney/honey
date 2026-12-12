@@ -720,6 +720,35 @@
   .check-item.checked .txt{color:var(--muted-2);text-decoration:line-through}
   .check-item .sub{display:block;font-size:10.5px;color:var(--muted-2);margin-top:2px;text-decoration:none}
 
+  /* 체크리스트 항목 직접 편집(추가·수정·삭제) */
+  .check-row{display:flex;align-items:flex-start;gap:5px;border-bottom:1px solid rgba(125,211,252,.07);padding:1px 0}
+  .check-row:last-of-type{border-bottom:0}
+  .check-row.last{border-bottom:0}
+  .check-row > .check-item{flex:1 1 auto;min-width:0;border-bottom:0;padding:6px 0}
+  .ci-tools{display:flex;gap:4px;align-items:center;flex:0 0 auto;padding-top:6px}
+  .ci-tools button{font-family:inherit;font-size:11px;font-weight:800;line-height:1;padding:7px 8px;min-height:28px;border-radius:8px;
+    border:1px solid rgba(125,211,252,.28);background:rgba(125,211,252,.08);color:#bfe6fa;cursor:pointer}
+  .ci-tools button:active{transform:scale(.96)}
+  .ci-tools button.del{border-color:rgba(248,113,113,.34);background:rgba(248,113,113,.1);color:#ffc9c9}
+  .ck-toggle{margin-left:2px;font-family:inherit;font-size:10.5px;font-weight:800;line-height:1;padding:6px 9px;min-height:26px;border-radius:999px;
+    border:1px solid rgba(125,211,252,.24);background:rgba(125,211,252,.06);color:#9ec8de;cursor:pointer}
+  .ck-toggle.on{border-color:rgba(45,212,191,.55);background:rgba(45,212,191,.14);color:#c8fff6}
+  .ck-form{display:grid;gap:6px;margin:6px 0 2px;padding:9px 10px;border-radius:12px;
+    border:1px dashed rgba(125,211,252,.3);background:rgba(125,211,252,.05)}
+  .ck-form .ck-lbl{font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+  .ck-inp{width:100%;box-sizing:border-box;font-family:inherit;font-size:12.5px;line-height:1.35;padding:8px 10px;border-radius:9px;
+    border:1px solid rgba(125,211,252,.22);background:rgba(2,15,25,.55);color:#e7f6ff}
+  .ck-inp::placeholder{color:#6d8ea4}
+  .ck-inp:focus{outline:none;border-color:rgba(45,212,191,.6);box-shadow:0 0 0 2px rgba(45,212,191,.14)}
+  .ck-form .ck-actions{display:flex;gap:6px;justify-content:flex-end}
+  .ck-add-row{display:block;width:100%;margin-top:8px;padding:7px 0;border-radius:10px;
+    border:1px dashed rgba(125,211,252,.24);background:transparent;color:#8fc4dd;
+    font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+  .ck-add-row:hover,.ck-add-row:focus-visible{border-color:rgba(45,212,191,.55);color:#c8fff6}
+  .ck-add-row:active{transform:scale(.99)}
+  .ck-empty{font-size:11px;color:var(--muted-2);padding:7px 0 2px}
+  .ck-note{margin:7px 2px 0;font-size:10.5px;line-height:1.5;color:var(--muted-2)}
+
   .empty{
     text-align:center;padding:34px 16px;border:1px dashed rgba(125,211,252,.2);border-radius:16px;
     color:var(--muted);font-size:12.5px;
@@ -1132,10 +1161,11 @@
     <section class="view" id="view-gear">
       <div class="sec-head"><h2>🎣 내 장비</h2><span class="count" id="gearCount"></span></div>
       <div class="gear-grid" id="gearList"></div>
-      <div class="sec-head"><h2>🎒 시즌 체크리스트</h2><span class="right">체크는 자동 저장</span></div>
+      <div class="sec-head"><h2>🎒 시즌 체크리스트</h2><span class="right">체크·항목 자동 저장</span></div>
       <div class="chips" id="gearSeasonChips"></div>
       <div id="checkList"></div>
-      <button class="btn ghost wide" data-act="checkReset" style="margin-top:4px">체크 모두 지우기</button>
+      <p class="ck-note">각 섹션의 <b>＋ 항목 추가</b>로 준비물을 넣고, <b>편집</b>을 누르면 항목을 수정·삭제할 수 있어요. 체크 표시와 항목 목록은 PC·모바일에 함께 저장돼요.</p>
+      <button class="btn ghost wide" data-act="checkReset" style="margin-top:4px">체크 표시만 모두 지우기</button>
     </section>
 
     <!-- ================= 팁·메모 ================= -->
@@ -2023,9 +2053,45 @@
     ]}
   ];
 
+  /* 체크리스트 항목: 기본 목록(CHECKS)을 그대로 두고, 사용자가 고친 목록만 state.checkItems에 그룹별로 저장한다.
+     저장된 그룹이 없으면 기본 목록을 쓴다 → 기존 체크 상태(id)와 100% 호환. */
+  function checkBaseItems(g){
+    return (g.items || []).map(function(it){ return { id: it.id, t: it.t || '', sub: it.sub || '' }; });
+  }
+  function checkItemsOf(g){
+    var st = state.checkItems;
+    if (st && typeof st === 'object' && Array.isArray(st[g.id])) {
+      return st[g.id].filter(function(it){ return it && typeof it === 'object' && it.id; })
+        .map(function(it){ return { id: String(it.id), t: it.t || '', sub: it.sub || '' }; });
+    }
+    return checkBaseItems(g);
+  }
+  /* 손본 그룹만 목록으로 고정한다 — 손대지 않은 그룹은 기본 목록(CHECKS)을 그대로 따라간다. */
+  function checkGroupStore(gid){
+    if (!state.checkItems || typeof state.checkItems !== 'object') state.checkItems = {};
+    var g = checkGroupOf(gid);
+    if (g && !Array.isArray(state.checkItems[gid])) state.checkItems[gid] = checkBaseItems(g);
+    return state.checkItems;
+  }
+  function checkGroupOf(id){
+    for (var i = 0; i < CHECKS.length; i++) if (CHECKS[i].id === id) return CHECKS[i];
+    return null;
+  }
+  function newCheckId(){
+    return 'cx' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+  }
+  /* 항목 목록을 바꾸고(저장) 화면을 다시 그린다. 체크 상태(checks)는 건드리지 않는다. */
+  function saveCheckItems(){
+    state.checkItemsAt = Date.now();
+    saveLocal();
+    push('checkItems', state.checkItems);
+    push('checkItemsAt', state.checkItemsAt);
+    renderGear();
+  }
+
   /* ============================ 상태 ============================ */
-  var state = { fleetNotes:{}, trips:null, customFleets:{}, checks:{}, tips:[], tipsAt:0, seededAt:0, checksAt:0 };
-  var ui = { tab:'open', tipCat:'all', tipForm:null, tipDraft:null, tipPhotos:[], tipBusy:0, lb:null, openPort:'all', openMonth:'all', fleetPort:'all', fleetQ:'', fleetStar:false, fleetNb:false, fleetNbv:false, fleetRecorded:false, tripForm:null, addFleet:false, tideDate:'', tideStation:'namdang', gearSeason:'all', tcMonth:'9', tcFilter:'all', tcSel:null, tripPrefill:null,
+  var state = { fleetNotes:{}, trips:null, customFleets:{}, checks:{}, tips:[], tipsAt:0, seededAt:0, checksAt:0, checkItems:null, checkItemsAt:0 };
+  var ui = { tab:'open', tipCat:'all', tipForm:null, tipDraft:null, tipPhotos:[], tipBusy:0, lb:null, openPort:'all', openMonth:'all', fleetPort:'all', fleetQ:'', fleetStar:false, fleetNb:false, fleetNbv:false, fleetRecorded:false, tripForm:null, addFleet:false, tideDate:'', tideStation:'namdang', gearSeason:'all', checkEdit:{}, checkForm:null, tcMonth:'9', tcFilter:'all', tcSel:null, tripPrefill:null,
     sheet:{ id:null, draftStatus:'none', draftRating:0, memo:'', memoDirty:false, histForm:null, histDate:'', histSp:'', histCatch:'', histMemo:'' } };
   var boatsCache = null;
 
@@ -2165,7 +2231,8 @@
       localStorage.setItem(STORE_KEY, JSON.stringify({
         fleetNotes: state.fleetNotes, trips: state.trips, customFleets: state.customFleets,
         checks: state.checks, tips: state.tips, tipsAt: state.tipsAt,
-        seededAt: state.seededAt, checksAt: state.checksAt, lock: LOCK
+        seededAt: state.seededAt, checksAt: state.checksAt, lock: LOCK,
+        checkItems: state.checkItems, checkItemsAt: state.checkItemsAt
       }));
     } catch (e) {}
   }
@@ -2183,6 +2250,8 @@
         if (o.tipsAt) state.tipsAt = o.tipsAt;
         if (o.seededAt) state.seededAt = o.seededAt;
         if (o.checksAt) state.checksAt = o.checksAt;
+        if (o.checkItems && typeof o.checkItems === 'object') state.checkItems = o.checkItems;
+        if (o.checkItemsAt) state.checkItemsAt = o.checkItemsAt;
         if (o.lock && typeof o.lock === 'object') LOCK = o.lock;
       }
     } catch (e) {}
@@ -2270,6 +2339,12 @@
     if (remote.checks && typeof remote.checks === 'object' && (remote.checksAt || 0) > (state.checksAt || 0)) {
       if (JSON.stringify(remote.checks) !== JSON.stringify(state.checks)) {
         state.checks = remote.checks; state.checksAt = remote.checksAt; changed = true;
+      }
+    }
+
+    if (remote.checkItems && typeof remote.checkItems === 'object' && (remote.checkItemsAt || 0) > (state.checkItemsAt || 0)) {
+      if (JSON.stringify(remote.checkItems) !== JSON.stringify(state.checkItems)) {
+        state.checkItems = remote.checkItems; state.checkItemsAt = remote.checkItemsAt; changed = true;
       }
     }
 
@@ -3670,6 +3745,55 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
         '" data-act="gearSeason" data-v="' + o[0] + '">' + o[1] + '</button>';
     }).join('');
   }
+  function renderGearItem(g, it, edit, isLast){
+    var on = !!state.checks[it.id];
+    var f = ui.checkForm;
+    if (f && f.g === g.id && f.id === it.id) return checkFormHTML(g);
+    return '<div class="check-row' + (isLast ? ' last' : '') + '">' +
+      '<label class="check-item' + (on ? ' checked' : '') + '">' +
+        '<input type="checkbox" data-act="check" data-id="' + esc(it.id) + '"' + (on ? ' checked' : '') + '>' +
+        '<span class="box">✓</span>' +
+        '<span class="txt">' + esc(it.t) + (it.sub ? '<span class="sub">' + esc(it.sub) + '</span>' : '') + '</span>' +
+      '</label>' +
+      (edit ? '<span class="ci-tools">' +
+        '<button type="button" data-act="checkItemEdit" data-g="' + esc(g.id) + '" data-id="' + esc(it.id) + '" title="이 항목 수정" aria-label="이 항목 수정">수정</button>' +
+        '<button type="button" class="del" data-act="checkItemDel" data-g="' + esc(g.id) + '" data-id="' + esc(it.id) + '" title="이 항목 삭제" aria-label="이 항목 삭제">삭제</button>' +
+        '</span>' : '') +
+    '</div>';
+  }
+  function checkFormHTML(g){
+    var f = ui.checkForm || {};
+    var isEdit = !!(f.id);
+    return '<div class="ck-form" data-g="' + esc(g.id) + '">' +
+      '<span class="ck-lbl">' + (isEdit ? '항목 수정' : '새 항목') + '</span>' +
+      '<input class="ck-inp" id="ckItemTitle" type="text" maxlength="120" autocomplete="off" value="' + esc(f.t || '') + '" placeholder="항목 이름 (예: 구명조끼·방한 장갑)" aria-label="항목 이름">' +
+      '<input class="ck-inp" id="ckItemSub" type="text" maxlength="160" autocomplete="off" value="' + esc(f.sub || '') + '" placeholder="부연설명 (선택) — 예: 적발 시 예약 불가" aria-label="부연설명">' +
+      '<div class="ck-actions">' +
+        '<button type="button" class="btn sm ghost" data-act="checkItemCancel">취소</button>' +
+        '<button type="button" class="btn sm solid" data-act="checkItemSave" data-g="' + esc(g.id) + '">' + (isEdit ? '저장' : '추가') + '</button>' +
+      '</div>' +
+    '</div>';
+  }
+  function renderCheckGroup(g){
+    var items = checkItemsOf(g);
+    var done = items.filter(function(it){ return state.checks[it.id]; }).length;
+    var pct = items.length ? Math.round(done / items.length * 100) : 0;
+    var edit = !!ui.checkEdit[g.id];
+    var f = ui.checkForm;
+    var rows = items.map(function(it, ii){ return renderGearItem(g, it, edit, ii === items.length - 1); }).join('');
+    if (!items.length) rows = '<div class="ck-empty">항목이 없어요 — 아래에서 추가해 보세요.</div>';
+    var adding = !!(f && f.g === g.id && !f.id);
+    return '<div class="check-group" data-g="' + esc(g.id) + '">' +
+      '<div class="check-head"><b>' + esc(g.title) + '</b><span class="prog">' + done + '/' + items.length + '</span>' +
+        '<button type="button" class="ck-toggle' + (edit ? ' on' : '') + '" data-act="checkEditToggle" data-g="' + esc(g.id) + '"' +
+          ' title="항목 수정·삭제" aria-pressed="' + (edit ? 'true' : 'false') + '">' + (edit ? '편집 완료' : '편집') + '</button>' +
+      '</div>' +
+      (g.warn ? '<p class="ch-warn">' + esc(g.warn) + '</p>' : '') +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' + rows +
+      (adding ? checkFormHTML(g) : '') +
+      (adding ? '' : '<button type="button" class="ck-add-row" data-act="checkAdd" data-g="' + esc(g.id) + '">＋ 항목 추가</button>') +
+    '</div>';
+  }
   function renderGear(){
     $('gearCount').textContent = GEAR.length + '점';
     $('gearList').innerHTML = GEAR.map(function(g){
@@ -3679,22 +3803,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     renderGearSeason();
 
     var groups = CHECKS.filter(function(g){ return ui.gearSeason === 'all' || g.season === ui.gearSeason; });
-    $('checkList').innerHTML = groups.map(function(g){
-      var done = g.items.filter(function(it){ return state.checks[it.id]; }).length;
-      var pct = Math.round(done / g.items.length * 100);
-      var items = g.items.map(function(it){
-        var on = !!state.checks[it.id];
-        return '<label class="check-item' + (on ? ' checked' : '') + '">' +
-          '<input type="checkbox" data-act="check" data-id="' + it.id + '"' + (on ? ' checked' : '') + '>' +
-          '<span class="box">✓</span>' +
-          '<span class="txt">' + esc(it.t) + (it.sub ? '<span class="sub">' + esc(it.sub) + '</span>' : '') + '</span>' +
-        '</label>';
-      }).join('');
-      return '<div class="check-group">' +
-        '<div class="check-head"><b>' + esc(g.title) + '</b><span class="prog">' + done + '/' + g.items.length + '</span></div>' +
-        (g.warn ? '<p class="ch-warn">' + esc(g.warn) + '</p>' : '') +
-        '<div class="bar"><i style="width:' + pct + '%"></i></div>' + items + '</div>';
-    }).join('');
+    $('checkList').innerHTML = groups.map(renderCheckGroup).join('');
   }
 
   /* ============================ 백업 · 복원 ============================ */
@@ -3713,7 +3822,8 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
       fleetNotes: state.fleetNotes || {},
       customFleets: state.customFleets || {},
       checks: state.checks || {},
-      seededAt: state.seededAt || 0, tipsAt: state.tipsAt || 0, checksAt: state.checksAt || 0
+      seededAt: state.seededAt || 0, tipsAt: state.tipsAt || 0, checksAt: state.checksAt || 0,
+      checkItems: state.checkItems || null, checkItemsAt: state.checkItemsAt || 0
     };
   }
   function renderBackup(){
@@ -3771,6 +3881,8 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
       if (cfIn) { state.customFleets = cfIn; boatsCache = null; push('customFleets', state.customFleets); }
       var ckIn = (o.checks && typeof o.checks === 'object') ? o.checks : null;
       if (ckIn) { state.checks = ckIn; state.checksAt = Date.now(); push('checks', state.checks); push('checksAt', state.checksAt); }
+      var ciIn = (o.checkItems && typeof o.checkItems === 'object') ? o.checkItems : null;
+      if (ciIn) { state.checkItems = ciIn; state.checkItemsAt = Date.now(); push('checkItems', state.checkItems); push('checkItemsAt', state.checkItemsAt); }
       saveLocal();
       renderAll();
       if (ui.sheet && ui.sheet.id) renderSheet();
@@ -4018,7 +4130,8 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
   });
   var WRITE_ACTS = {
     sheetSave:1, histSave:1, histDelete:1, fleetDelete:1, fleetAddSave:1,
-    tripSave:1, tripDelete:1, tipSave:1, tipPin:1, tipDel:1, checkReset:1, backupImport:1
+    tripSave:1, tripDelete:1, tipSave:1, tipPin:1, tipDel:1, checkReset:1, backupImport:1,
+    checkItemSave:1, checkItemDel:1
   };
   document.addEventListener('click', function(e){
     var el = e.target.closest('[data-act]');
@@ -4040,6 +4153,100 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     if (act === 'gearSeason') {
       ui.gearSeason = el.getAttribute('data-v') || 'all';
       renderGear(); return;
+    }
+    if (act === 'checkEditToggle') {
+      var tglG = el.getAttribute('data-g');
+      ui.checkEdit[tglG] = !ui.checkEdit[tglG];
+      if (!ui.checkEdit[tglG] && ui.checkForm && ui.checkForm.g === tglG) ui.checkForm = null;
+      renderGear();
+      return;
+    }
+    if (act === 'checkAdd') {
+      var addG = el.getAttribute('data-g');
+      if (!checkGroupOf(addG)) return;
+      ui.checkEdit[addG] = true;
+      ui.checkForm = { g: addG, id: null, t: '', sub: '' };
+      renderGear();
+      setTimeout(function(){
+        var inp = $('ckItemTitle');
+        if (!inp) return;
+        try { inp.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) { inp.scrollIntoView(); }
+        inp.focus();
+      }, 40);
+      return;
+    }
+    if (act === 'checkItemEdit') {
+      var edG = el.getAttribute('data-g'), edId = el.getAttribute('data-id');
+      var edGroup = checkGroupOf(edG);
+      if (!edGroup) return;
+      var edItem = checkItemsOf(edGroup).filter(function(x){ return x.id === edId; })[0];
+      if (!edItem) return;
+      ui.checkEdit[edG] = true;
+      ui.checkForm = { g: edG, id: edId, t: edItem.t || '', sub: edItem.sub || '' };
+      renderGear();
+      setTimeout(function(){
+        var inp2 = $('ckItemTitle');
+        if (!inp2) return;
+        try { inp2.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) { inp2.scrollIntoView(); }
+        inp2.focus();
+        try { inp2.setSelectionRange(inp2.value.length, inp2.value.length); } catch (err) {}
+      }, 40);
+      return;
+    }
+    if (act === 'checkItemCancel') {
+      ui.checkForm = null;
+      renderGear();
+      return;
+    }
+    if (act === 'checkItemSave') {
+      var svG = el.getAttribute('data-g');
+      var draft = ui.checkForm;
+      if (!draft || draft.g !== svG) return;
+      var svGroup = checkGroupOf(svG);
+      if (!svGroup) return;
+      var nTitle = ($('ckItemTitle') && $('ckItemTitle').value || '').trim();
+      var nSub = ($('ckItemSub') && $('ckItemSub').value || '').trim();
+      if (!nTitle) {
+        toast('항목 이름을 적어 주세요');
+        if ($('ckItemTitle')) $('ckItemTitle').focus();
+        return;
+      }
+      var store = checkGroupStore(svG);
+      var isEdit = !!draft.id;
+      if (isEdit) {
+        var hitIdx = -1;
+        store[svG] = store[svG].map(function(x, xi){
+          if (x.id === draft.id) { hitIdx = xi; return { id: x.id, t: nTitle, sub: nSub }; }
+          return x;
+        });
+        if (hitIdx < 0) { toast('수정할 항목을 찾지 못했어요'); return; }
+      } else {
+        store[svG] = store[svG].concat([{ id: newCheckId(), t: nTitle, sub: nSub }]);
+      }
+      ui.checkForm = null;
+      saveCheckItems();
+      toast(isEdit ? '항목을 수정했어요' : '항목을 추가했어요 · ' + nTitle);
+      return;
+    }
+    if (act === 'checkItemDel') {
+      var dlG = el.getAttribute('data-g'), dlId = el.getAttribute('data-id');
+      var dlGroup = checkGroupOf(dlG);
+      if (!dlGroup) return;
+      var dlItem = checkItemsOf(dlGroup).filter(function(x){ return x.id === dlId; })[0];
+      if (!dlItem) return;
+      if (!confirm('「' + dlItem.t + '」 항목을 목록에서 지울까요?\n체크 표시도 함께 사라지고, PC·모바일에 같이 반영돼요.')) return;
+      var dlStore = checkGroupStore(dlG);
+      dlStore[dlG] = dlStore[dlG].filter(function(x){ return x.id !== dlId; });
+      if (ui.checkForm && ui.checkForm.id === dlId) ui.checkForm = null;
+      if (state.checks[dlId]) {
+        delete state.checks[dlId];
+        state.checksAt = Date.now();
+        push('checks', state.checks);
+        push('checksAt', state.checksAt);
+      }
+      saveCheckItems();
+      toast('항목을 삭제했어요');
+      return;
     }
     if (act === 'tcMonth') {
       ui.tcMonth = el.getAttribute('data-v') || '9';
@@ -4473,14 +4680,14 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     }
 
     if (act === 'checkReset') {
-      if (!confirm('체크한 항목을 모두 지울까요?')) return;
+      if (!confirm('체크한 표시만 모두 지울까요?\n준비물 항목과 목록은 그대로 남아요.')) return;
       state.checks = {};
       state.checksAt = Date.now();
       saveLocal();
       push('checks', {});
       push('checksAt', state.checksAt);
       renderGear();
-      toast('체크를 모두 지웠어요');
+      toast('체크 표시만 지웠어요 · 항목은 그대로');
       return;
     }
   });
@@ -4533,6 +4740,8 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
   document.addEventListener('input', function(e){
     if (e.target.id === 'tipTitle' && ui.tipDraft) { ui.tipDraft.title = e.target.value; }
     if (e.target.id === 'tipBody' && ui.tipDraft) { ui.tipDraft.body = e.target.value; }
+    if (e.target.id === 'ckItemTitle' && ui.checkForm) { ui.checkForm.t = e.target.value; }
+    if (e.target.id === 'ckItemSub' && ui.checkForm) { ui.checkForm.sub = e.target.value; }
     if (e.target.id === 'fleetSearch') {
       ui.fleetQ = e.target.value;
       renderFleetList();
@@ -4553,6 +4762,13 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     }
     if (e.key === 'Escape' && $('pinModal') && $('pinModal').classList.contains('open')) { closePin(); return; }
     if (e.key === 'Enter' && e.target && (e.target.id === 'pinA' || e.target.id === 'pinB')) { e.preventDefault(); pinSubmit(); return; }
+    if (e.key === 'Enter' && e.target && (e.target.id === 'ckItemTitle' || e.target.id === 'ckItemSub')) {
+      e.preventDefault();
+      var ckSaveBtn = document.querySelector('[data-act="checkItemSave"]');
+      if (ckSaveBtn) ckSaveBtn.click();
+      return;
+    }
+    if (e.key === 'Escape' && ui.checkForm) { ui.checkForm = null; renderGear(); return; }
     if (e.key === 'Escape' && ui.sheet && ui.sheet.id) { closeSheet(); return; }
     var ae = document.activeElement;
     if (ae && (e.key === 'Enter' || e.key === ' ') && ae.getAttribute && ae.getAttribute('data-act') === 'fleetOpen') {
