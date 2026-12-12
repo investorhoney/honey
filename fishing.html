@@ -350,10 +350,10 @@
   .wx-link:active{opacity:.6}
   .wx-sum{margin-top:5px;font-size:10.5px;line-height:1.5;color:var(--muted);letter-spacing:-.01em}
   .wx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:7px}
-  table.wx-tbl{border-collapse:collapse;width:100%;min-width:322px;font-variant-numeric:tabular-nums}
-  .wx-tbl th{font-size:9.5px;font-weight:900;color:var(--muted);letter-spacing:-.02em;padding:0 2px 4px;text-align:center;white-space:nowrap}
+  table.wx-tbl{border-collapse:collapse;width:100%;min-width:298px;table-layout:fixed;font-variant-numeric:tabular-nums}
+  .wx-tbl th{font-size:9.5px;font-weight:900;color:var(--muted);letter-spacing:-.02em;padding:0 3px 4px;text-align:center;line-height:1.25;white-space:normal}
   .wx-tbl th:first-child,.wx-tbl td:first-child{text-align:left;padding-left:0}
-  .wx-tbl td{font-size:11px;padding:4px 2px;text-align:center;border-top:1px solid rgba(255,255,255,.07);white-space:nowrap;color:#d6ecf6}
+  .wx-tbl td{font-size:11px;padding:4px 3px;text-align:center;border-top:1px solid rgba(255,255,255,.07);white-space:nowrap;overflow:hidden;color:#d6ecf6}
   .wx-tbl td.wx-h{font-weight:900;color:#9fd8ef}
   .wx-tbl td.wx-ws{font-weight:800;color:#eafcff}
   .wx-tbl td.wx-ws i{font-style:normal;font-weight:600;font-size:9.5px;color:var(--muted);margin-left:2px}
@@ -368,6 +368,7 @@
   @media (prefers-reduced-motion:reduce){.wx-spin{animation:none}}
   @media (max-width:400px){
     .wx-tbl td{font-size:10.5px}
+    .wx-tbl th{font-size:9px}
     .wx-link{margin-left:0}
   }
 
@@ -3395,8 +3396,10 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
         '<td>' + (h.per === null ? '–' : h.per.toFixed(1)) + '</td>' +
         '</tr>';
     }
-    return '<div class="wx-scroll"><table class="wx-tbl"><thead><tr>' +
-      '<th>시각</th><th>풍향</th><th>풍속<span style="font-weight:700">(돌풍)</span></th><th>날씨</th><th>기온</th><th>파고</th><th>주기</th>' +
+    return '<div class="wx-scroll"><table class="wx-tbl">' +
+      '<colgroup><col style="width:16%"><col style="width:16%"><col style="width:21%"><col style="width:11%"><col style="width:11%"><col style="width:12%"><col style="width:13%"></colgroup>' +
+      '<thead><tr>' +
+      '<th>시각</th><th>풍향</th><th>풍속<br>(돌풍)</th><th>날씨</th><th>기온</th><th>파고</th><th>주기</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
   function wxHead(badge){
