@@ -3620,7 +3620,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     [[maxI, '최고', '', -1], [minI, '최저', 'sm', 1]].forEach(function(o){
       var x = X(o[0]), y = Y(days[o[0]].avg);
       var anchor = x < 86 ? 'start' : (x > W - 86 ? 'end' : 'middle');
-      var lx = anchor === 'start' ? x - 2 : (anchor === 'end' ? x + 2 : x);
+      var lx = anchor === 'start' ? x + 4 : (anchor === 'end' ? x - 4 : x);
       mk += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.2" fill="#8ef4e3"/>' +
         '<text class="tc-lbl ' + o[2] + '" x="' + lx.toFixed(1) + '" y="' + (y + (o[3] < 0 ? -9 : 17)).toFixed(1) + '" text-anchor="' + anchor + '">' + o[1] + ' ' + days[o[0]].avg.toFixed(1) + '℃</text>';
     });
@@ -3631,7 +3631,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     if (d.cur && ti !== maxI && ti !== minI) {
       var cy = Y(days[ti].avg);
       var canchor = todayX > W - 110 ? 'end' : 'middle';
-      curLbl = '<text class="tc-lbl" x="' + (canchor === 'end' ? todayX - 6 : todayX).toFixed(1) + '" y="' + (cy + 17).toFixed(1) + '" text-anchor="' + canchor + '">현재 ' + d.cur.v.toFixed(1) + '℃</text>';
+      curLbl = '<text class="tc-lbl" x="' + (canchor === 'end' ? todayX - 6 : todayX).toFixed(1) + '" y="' + (cy - 9).toFixed(1) + '" text-anchor="' + canchor + '">현재 ' + d.cur.v.toFixed(1) + '℃</text>';
     }
     return '<svg class="temp-chart" viewBox="0 0 560 210" role="img" aria-label="' + esc(d.station.label) + ' 표층 수온 67일 추이 그래프">' +
       '<defs><linearGradient id="tempGrad" x1="0" y1="0" x2="0" y2="1">' +
