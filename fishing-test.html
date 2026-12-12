@@ -2946,7 +2946,7 @@
       ? list.map(openCard).join('')
       : '<div class="empty"><em>🌊</em>조건에 맞는 오픈 일정이 없어요.<br>필터를 바꿔 보세요.</div>';
     if (past.length) {
-      html += '<details class="open-past"><summary>지난 오픈일정 ' + past.length + '건 보기 ▾</summary>' + past.map(openCard).join('') + '</details>';
+      html += '<details class="open-past"><summary>지난 오픈일정 ' + past.length + '건 보기</summary>' + past.map(openCard).join('') + '</details>';
     }
     host.innerHTML = html;
   }
