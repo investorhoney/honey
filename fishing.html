@@ -2058,20 +2058,27 @@
   function checkBaseItems(g){
     return (g.items || []).map(function(it){ return { id: it.id, t: it.t || '', sub: it.sub || '' }; });
   }
+  function checkNorm(it){
+    return { id: String(it.id), t: it.t || '', sub: it.sub || '' };
+  }
+  /* 저장 모양: checkItems[그룹id] = { at: 시각, items: [...] }
+     - 그룹 키가 없으면 기본 목록(CHECKS)을 쓴다(손대지 않은 그룹).
+     - items가 비면 Firebase가 배열을 지워버리므로 at을 남겨 '빈 목록'을 구분한다. */
   function checkItemsOf(g){
     var st = state.checkItems;
-    if (st && typeof st === 'object' && Array.isArray(st[g.id])) {
-      return st[g.id].filter(function(it){ return it && typeof it === 'object' && it.id; })
-        .map(function(it){ return { id: String(it.id), t: it.t || '', sub: it.sub || '' }; });
+    var rec = (st && typeof st === 'object') ? st[g.id] : null;
+    if (rec && typeof rec === 'object') {
+      var arr = Array.isArray(rec) ? rec : (Array.isArray(rec.items) ? rec.items : null);
+      if (arr) {
+        return arr.filter(function(it){ return it && typeof it === 'object' && it.id; }).map(checkNorm);
+      }
+      if (!Array.isArray(rec) && rec.at) return [];
     }
     return checkBaseItems(g);
   }
-  /* 손본 그룹만 목록으로 고정한다 — 손대지 않은 그룹은 기본 목록(CHECKS)을 그대로 따라간다. */
-  function checkGroupStore(gid){
+  function setCheckItems(gid, items){
     if (!state.checkItems || typeof state.checkItems !== 'object') state.checkItems = {};
-    var g = checkGroupOf(gid);
-    if (g && !Array.isArray(state.checkItems[gid])) state.checkItems[gid] = checkBaseItems(g);
-    return state.checkItems;
+    state.checkItems[gid] = { at: Date.now(), items: (items || []).filter(function(it){ return it && it.id; }).map(checkNorm) };
   }
   function checkGroupOf(id){
     for (var i = 0; i < CHECKS.length; i++) if (CHECKS[i].id === id) return CHECKS[i];
@@ -4210,18 +4217,19 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
         if ($('ckItemTitle')) $('ckItemTitle').focus();
         return;
       }
-      var store = checkGroupStore(svG);
+      var svItems = checkItemsOf(svGroup);
       var isEdit = !!draft.id;
       if (isEdit) {
         var hitIdx = -1;
-        store[svG] = store[svG].map(function(x, xi){
-          if (x.id === draft.id) { hitIdx = xi; return { id: x.id, t: nTitle, sub: nSub }; }
-          return x;
-        });
+        for (var si = 0; si < svItems.length; si++) {
+          if (svItems[si].id === draft.id) { hitIdx = si; break; }
+        }
         if (hitIdx < 0) { toast('수정할 항목을 찾지 못했어요'); return; }
+        svItems[hitIdx] = { id: draft.id, t: nTitle, sub: nSub };
       } else {
-        store[svG] = store[svG].concat([{ id: newCheckId(), t: nTitle, sub: nSub }]);
+        svItems.push({ id: newCheckId(), t: nTitle, sub: nSub });
       }
+      setCheckItems(svG, svItems);
       ui.checkForm = null;
       saveCheckItems();
       toast(isEdit ? '항목을 수정했어요' : '항목을 추가했어요 · ' + nTitle);
@@ -4234,8 +4242,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
       var dlItem = checkItemsOf(dlGroup).filter(function(x){ return x.id === dlId; })[0];
       if (!dlItem) return;
       if (!confirm('「' + dlItem.t + '」 항목을 목록에서 지울까요?\n체크 표시도 함께 사라지고, PC·모바일에 같이 반영돼요.')) return;
-      var dlStore = checkGroupStore(dlG);
-      dlStore[dlG] = dlStore[dlG].filter(function(x){ return x.id !== dlId; });
+      setCheckItems(dlG, checkItemsOf(dlGroup).filter(function(x){ return x.id !== dlId; }));
       if (ui.checkForm && ui.checkForm.id === dlId) ui.checkForm = null;
       if (state.checks[dlId]) {
         delete state.checks[dlId];
