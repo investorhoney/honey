@@ -1384,27 +1384,27 @@
 
   /* --- 2027 쭈꾸미·갑오징어 예약 오픈 일정 24건 --- */
   var OPEN = [
-    { dt:'2026-12-12T12:00', port:'영흥도', boat:'은하1호' },
+    { dt:'2026-12-12T12:00', port:'영흥도', boat:'은하1호' , plat:'자체 홈페이지', url:'http://gilfish.co.kr/'},
     { dt:'2026-12-13T20:00', port:'오천항', boat:'도지호', plat:'선상24', url:'https://doji.sunsang24.com' },
-    { dt:'2026-12-15T19:00', port:'영흥도', boat:'영석호' },
-    { dt:'2026-12-30T12:00', port:'영흥도', boat:'명성호' },
+    { dt:'2026-12-15T19:00', port:'영흥도', boat:'영석호' , plat:'더피싱', url:'http://youngsuk.thefishing.kr/'},
+    { dt:'2026-12-30T12:00', port:'영흥도', boat:'명성호' , plat:'자체 홈페이지', url:'http://xn--hq1b31ko5fzpfdsxrtb.com/'},
     { dt:'2026-12-31T12:00', port:'오천항', boat:'야무진피싱', plat:'더피싱', url:'http://www.yamujinfishing.com', alias:'야무진호' },
     { dt:'2027-01-01T00:00', port:'오천항', boat:'나폴리호', plat:'더피싱', url:'http://napoliho.thefishing.kr', midnight:'12/31 자정' },
-    { dt:'2027-01-01T12:00', port:'영흥도', boat:'짱구피싱', alias:'짱구피싱호' },
-    { dt:'2027-01-01T14:00', port:'홍원항', boat:'피싱매니아호' },
-    { dt:'2027-01-03T09:00', port:'홍원항', boat:'레드펄호' },
+    { dt:'2027-01-01T12:00', port:'영흥도', boat:'짱구피싱', alias:'짱구피싱호' , plat:'자체 홈페이지', url:'http://www.ybada.com/'},
+    { dt:'2027-01-01T14:00', port:'홍원항', boat:'피싱매니아호' , plat:'더피싱', url:'http://hangu.thefishing.kr/'},
+    { dt:'2027-01-03T09:00', port:'홍원항', boat:'레드펄호' , plat:'자체 홈페이지', url:'http://www.hongwonhang.co.kr/'},
     { dt:'2027-01-04T12:00', port:'마검포항', boat:'뉴패밀리호' , plat:'선상24', url:'http://cjh.sunsang24.com'},
     { dt:'2027-01-04T19:00', port:'삼길포항', boat:'천마호', plat:'선상24', url:'https://metafishingclub.sunsang24.com' },
-    { dt:'2027-01-04T19:00', port:'방포항', boat:'헬로우피싱' },
+    { dt:'2027-01-04T19:00', port:'방포항', boat:'헬로우피싱' , plat:'선상24', url:'https://hello.sunsang24.com/'},
     { dt:'2027-01-05T20:00', port:'오천항', boat:'금땡이호', plat:'더피싱', url:'http://xn--jj0bj3lvmq92n.kr' },
     { dt:'2027-01-10T12:00', port:'구매항', boat:'아라온피싱호' , plat:'선상24', url:'https://araon.sunsang24.com'},
     { dt:'2027-01-31T21:00', port:'구매항', boat:'악바리호' , plat:'선상24', url:'https://akbari.sunsang24.com'},
-    { dt:'2027-02-01T09:00', port:'남당항', boat:'거북선호' },
+    { dt:'2027-02-01T09:00', port:'남당항', boat:'거북선호' , plat:'더피싱', url:'http://turtleship.thefishing.kr/'},
     { dt:'2027-02-01T10:00', port:'홍원항', boat:'뉴해양호' , plat:'선상24', url:'https://newhaeyang.sunsang24.com'},
-    { dt:'2027-02-01T10:00', port:'장고항', boat:'해안선호', note:'※ 오픈 예정' },
+    { dt:'2027-02-01T10:00', port:'장고항', boat:'해안선호', note:'※ 오픈 예정' , plat:'선상24', url:'https://coastline.sunsang24.com/'},
     { dt:'2027-02-01T21:00', port:'영목항', boat:'맥가이버호' , plat:'선상24', url:'https://macgyver.sunsang24.com'},
-    { dt:'2027-02-01T00:00', port:'마량항', boat:'파워피싱호' },
-    { dt:'2027-02-05T17:00', port:'영종도', boat:'뉴바다로호' },
+    { dt:'2027-02-01T00:00', port:'마량항', boat:'파워피싱호' , plat:'자체 홈페이지', url:'http://mrpfishing.com/'},
+    { dt:'2027-02-05T17:00', port:'영종도', boat:'뉴바다로호' , plat:'자체 홈페이지', url:'http://www.badaroho.com/'},
     { dt:'2027-03-01T09:00', port:'오천항', boat:'해모수호', plat:'선상24', url:'https://haemosoo.sunsang24.com' },
     { dt:'2027-03-01T09:00', port:'오천항', boat:'동문낚시', plat:'선상24', url:'https://dongmun.sunsang24.com' },
     { dt:'2027-03-01T14:00', port:'남당항', boat:'유니콘호' , plat:'선상24', url:'https://unicorn.sunsang24.com'}
@@ -1439,24 +1439,24 @@
   /* --- 선사 도감: 네이버 블로그 20개 권역 + 오픈일정 선사 --- */
   var REGIONS = [
     { name:'인천권', port:'인천 남항·연안부두', sub:'남항·연안부두' , boats:[
-      {n:'보스호', sp:'쭈/갑'}, {n:'루키나2호', sp:'갑', plat:'선상24', url:'http://lukina.sunsang24.com'}, {n:'시크릿호', sp:'갑'},
-      {n:'슈퍼노바호', sp:'갑', star:true}, {n:'모비딕호', sp:'갑'}, {n:'테슬란호', sp:'갑', plat:'선상24', url:'https://tsl.sunsang24.com'},
-      {n:'스모키호', sp:'갑'}, {n:'청마호', sp:'쭈/갑', loc:'영종도'},
-      {n:'뉴바다로호', sp:'쭈/갑', loc:'영종도', add:true}
+      {n:'보스호', sp:'쭈/갑', plat:'더피싱', url:'http://bossfishing.thefishing.kr/'}, {n:'루키나2호', sp:'갑', plat:'선상24', url:'http://lukina.sunsang24.com'}, {n:'시크릿호', sp:'갑', plat:'자체 홈페이지', url:'http://khanfishing.com/'},
+      {n:'슈퍼노바호', sp:'갑', star:true, plat:'선상24', url:'https://supernova.sunsang24.com/'}, {n:'모비딕호', sp:'갑', plat:'자체 홈페이지', url:'http://www.jnaksi.com/'}, {n:'테슬란호', sp:'갑', plat:'선상24', url:'https://tsl.sunsang24.com'},
+      {n:'스모키호', sp:'갑', plat:'자체 홈페이지', url:'http://sharkfishing.kr/'}, {n:'청마호', sp:'쭈/갑', loc:'영종도', plat:'자체 홈페이지', url:'http://chungmafishing.com/'},
+      {n:'뉴바다로호', sp:'쭈/갑', loc:'영종도', add:true, plat:'자체 홈페이지', url:'http://www.badaroho.com/'}
     ]},
     { name:'안산권', port:'오이도', sub:'오이도', boats:[
-      {n:'안산호', sp:'쭈', plat:'선상24', url:'http://ansan.sunsang24.com'}, {n:'재벌호', sp:'쭈'}
+      {n:'안산호', sp:'쭈', plat:'선상24', url:'http://ansan.sunsang24.com'}, {n:'재벌호', sp:'쭈', plat:'자체 홈페이지', url:'http://www.jaebul1ho.com/'}
     ]},
     { name:'영흥도', port:'영흥도', sub:'진두', boats:[
-      {n:'만수1호', sp:'갑'}, {n:'명성호', sp:'갑', star:true}, {n:'금강7호', sp:'갑'},
-      {n:'짱구피싱호', sp:'갑', alias:'짱구피싱'}, {n:'페라리호', sp:'갑'},
-      {n:'은하1호', sp:'쭈/갑', add:true}, {n:'영석호', sp:'쭈/갑', add:true}
+      {n:'만수1호', sp:'갑', plat:'자체 홈페이지', url:'http://xn--lz2bu5mvsau18c.kr/'}, {n:'명성호', sp:'갑', star:true, plat:'자체 홈페이지', url:'http://영흥도명성호.com/'}, {n:'금강7호', sp:'갑', plat:'자체 홈페이지', url:'http://www.kumkangho.co.kr/'},
+      {n:'짱구피싱호', sp:'갑', alias:'짱구피싱', plat:'자체 홈페이지', url:'http://www.ybada.com/'}, {n:'페라리호', sp:'갑', plat:'자체 홈페이지', url:'http://www.페라리호.com/'},
+      {n:'은하1호', sp:'쭈/갑', add:true, plat:'자체 홈페이지', url:'http://gilfish.co.kr/'}, {n:'영석호', sp:'쭈/갑', add:true, plat:'더피싱', url:'http://youngsuk.thefishing.kr/'}
     ]},
     { name:'전곡항', port:'전곡항', boats:[
-      {n:'왕선장호', sp:'갑', nb:true, plat:'선상24', url:'https://king.sunsang24.com'}, {n:'예지퀸호', sp:'쭈/갑', alias:'예지킴', nb:true}, {n:'엠퍼러호', sp:'갑', nb:true}
+      {n:'왕선장호', sp:'갑', nb:true, plat:'선상24', url:'https://king.sunsang24.com'}, {n:'예지퀸호', sp:'쭈/갑', alias:'예지킴', nb:true, plat:'선상24', url:'https://yejiqueen.sunsang24.com/'}, {n:'엠퍼러호', sp:'갑', nb:true, plat:'자체 홈페이지', url:'http://www.emperorfishing.com/'}
     ]},
     { name:'삼길포항', port:'삼길포항', boats:[
-      {n:'만석호', sp:'쭈/갑'}, {n:'헤르메스호', sp:'쭈/갑'}, {n:'동성호', sp:'쭈/갑'},
+      {n:'만석호', sp:'쭈/갑', plat:'자체 홈페이지', url:'http://mscufishing.com/'}, {n:'헤르메스호', sp:'쭈/갑', plat:'더피싱', url:'http://hermes.thefishing.kr/'}, {n:'동성호', sp:'쭈/갑', plat:'선상24', url:'http://daebak.sunsang24.com/'},
       {n:'뉴항구호', sp:'쭈/갑', plat:'선상24', url:'https://daebak.sunsang24.com'}, {n:'천마호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://metafishingclub.sunsang24.com'},
       /* 2026-12-12 추가: 로기랜드 유튜브 소개 · 선상24 예약 */
       {n:'넘버원호', sp:'광어·우럭', loc:'GS25 앞', addr:'충남 서산시 대산읍 삼길포1로 57',
@@ -1467,7 +1467,7 @@
        schedTag:'12월 우럭·광어 예약중 · 5월 광어 미오픈'}
     ]},
     { name:'천리포항', port:'천리포항', boats:[
-      {n:'팀스카이 선단', sp:'갑'}
+      {n:'팀스카이 선단', sp:'갑', plat:'자체 홈페이지', url:'http://xn--2s2b21pgpc0m80y16e.com/'}
     ]},
     { name:'신진도항', port:'신진도항', note:'다운샷·외수질 위주 항구 — 겨울 먼바다 침선 우럭은 태풍호가 대표적이에요.', boats:[
       {n:'태풍호', sp:'우럭·침선', star:true,
@@ -1519,59 +1519,59 @@
        sched:'2026년 12월 우럭·침선 예약 — 주말 조기 마감, 평일은 여유 · 예약문의 010-9446-9305', schedTag:'12월 우럭·침선 예약중'}
     ]},
     { name:'당암포구', port:'당암포구', boats:[
-      {n:'하와이호', sp:'갑'}
+      {n:'하와이호', sp:'갑', plat:'더피싱', url:'http://hawaii.thefishing.kr/'}
     ]},
     { name:'마검포항', port:'마검포항', boats:[
       {n:'뉴미르호', sp:'갑'}, {n:'뉴패밀리호', sp:'갑', add:true, plat:'선상24', url:'http://cjh.sunsang24.com'}
     ]},
     { name:'백사장항', port:'백사장항', boats:[
-      {n:'천일호', sp:'갑'}, {n:'해신1호', sp:'쭈'}
+      {n:'천일호', sp:'갑', plat:'자체 홈페이지', url:'http://fishing1001.com/'}, {n:'해신1호', sp:'쭈', plat:'자체 홈페이지', url:'http://haesin.net/'}
     ]},
     { name:'남당항', port:'남당항', boats:[
-      {n:'라마르호', sp:'쭈', star:true}, {n:'워너비호', sp:'쭈', star:true, nb:true, plat:'더피싱', url:'http://www.namdangfishing.com'}, {n:'장현호', sp:'쭈', nb:true, plat:'더피싱', url:'http://www.namdangfishing.com'},
-      {n:'뉴대성호', sp:'쭈'}, {n:'대성호', sp:'쭈', nb:true}, {n:'해성호', sp:'쭈/갑'}, {n:'동백호', sp:'갑', nb:true},
+      {n:'라마르호', sp:'쭈', star:true, plat:'자체 홈페이지', url:'http://www.agamifishing.co.kr/'}, {n:'워너비호', sp:'쭈', star:true, nb:true, plat:'더피싱', url:'http://www.namdangfishing.com'}, {n:'장현호', sp:'쭈', nb:true, plat:'더피싱', url:'http://www.namdangfishing.com'},
+      {n:'뉴대성호', sp:'쭈'}, {n:'대성호', sp:'쭈', nb:true, plat:'자체 홈페이지', url:'http://www.agamifishing.co.kr/'}, {n:'해성호', sp:'쭈/갑'}, {n:'동백호', sp:'갑', nb:true, plat:'더피싱', url:'http://hwgstar.thefishing.kr/'},
       {n:'태성호', sp:'쭈', nb:true},
-      {n:'거북선호', sp:'쭈/갑', add:true}, {n:'유니콘호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://unicorn.sunsang24.com'}
+      {n:'거북선호', sp:'쭈/갑', add:true, plat:'더피싱', url:'http://turtleship.thefishing.kr/'}, {n:'유니콘호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://unicorn.sunsang24.com'}
     ]},
     { name:'대야도항', port:'대야도항', boats:[
-      {n:'아일랜드호', sp:'갑', star:true}, {n:'복성호', sp:'갑', star:true}
+      {n:'아일랜드호', sp:'갑', star:true, plat:'자체 홈페이지', url:'http://www.fishingi.net/'}, {n:'복성호', sp:'갑', star:true, plat:'더피싱', url:'http://bokseong.thefishing.kr/'}
     ]},
     { name:'회변항', port:'회변항', boats:[
-      {n:'오성스타호', sp:'갑', nb:true}, {n:'몽스타호', sp:'쭈/갑', alias:'봉스타', nb:true}
+      {n:'오성스타호', sp:'갑', nb:true, plat:'자체 홈페이지', url:'http://스타낚시.com/'}, {n:'몽스타호', sp:'쭈/갑', alias:'봉스타', nb:true, plat:'더피싱', url:'http://starfishing.thefishing.kr/'}
     ]},
     { name:'영목항', port:'영목항', boats:[
-      {n:'청광호', sp:'갑', star:true, nb:true}, {n:'청남호', sp:'갑', nb:true}, {n:'구라미끼호', sp:'갑', nb:true},
-      {n:'해성2호', sp:'갑', nb:true}, {n:'해복호', sp:'갑', nb:true}, {n:'맥가이버호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://macgyver.sunsang24.com'}
+      {n:'청광호', sp:'갑', star:true, nb:true, plat:'자체 홈페이지', url:'http://haesung2ho.com/'}, {n:'청남호', sp:'갑', nb:true, plat:'자체 홈페이지', url:'http://chungnamho.com/'}, {n:'구라미끼호', sp:'갑', nb:true, plat:'자체 홈페이지', url:'http://gulamiki.com/'},
+      {n:'해성2호', sp:'갑', nb:true, plat:'자체 홈페이지', url:'http://www.haesungfishing.com/'}, {n:'해복호', sp:'갑', nb:true, plat:'자체 홈페이지', url:'http://haesung2ho.com/'}, {n:'맥가이버호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://macgyver.sunsang24.com'}
     ]},
     { name:'오천항', port:'오천항', boats:[
-      {n:'나폴리호', sp:'갑', star:true, nbv:true}, {n:'뉴나폴리호', sp:'갑'}, {n:'샤크호', sp:'갑', star:true, nbv:true},
-      {n:'범블비호', sp:'갑', star:true, nb:true}, {n:'한프로호', sp:'갑', nbv:true}, {n:'씨빙이호', sp:'갑'},
-      {n:'바이트호', sp:'쭈/갑'}, {n:'야무진호', sp:'갑', alias:'야무진피싱', nb:true},
-      {n:'유진호', sp:'쭈/갑', nb:true}, {n:'물돌이호', sp:'쭈', nb:true, plat:'선상24', url:'https://muldori.sunsang24.com'}, {n:'자이언트호', sp:'쭈/갑'},
-      {n:'성령5호', sp:'쭈'}, {n:'프랜드호', sp:'갑', alias:'프랜즈', nb:true}, {n:'발키리호', sp:'쭈/갑', nbv:true},
+      {n:'나폴리호', sp:'갑', star:true, nbv:true, plat:'자체 홈페이지', url:'http://www.napoliho.net/'}, {n:'뉴나폴리호', sp:'갑', plat:'자체 홈페이지', url:'http://ospeed.kr/'}, {n:'샤크호', sp:'갑', star:true, nbv:true, plat:'자체 홈페이지', url:'http://www.sharkho.com/'},
+      {n:'범블비호', sp:'갑', star:true, nb:true, plat:'자체 홈페이지', url:'http://범블비호.com/'}, {n:'한프로호', sp:'갑', nbv:true, plat:'자체 홈페이지', url:'http://xn--cg4bkiz07c.com/'}, {n:'씨빙이호', sp:'갑', plat:'더피싱', url:'http://spdman7.thefishing.kr/'},
+      {n:'바이트호', sp:'쭈/갑', plat:'자체 홈페이지', url:'http://www.biteho.kr/'}, {n:'야무진호', sp:'갑', alias:'야무진피싱', nb:true, plat:'자체 홈페이지', url:'http://yamujinfishing.com/'},
+      {n:'유진호', sp:'쭈/갑', nb:true, plat:'자체 홈페이지', url:'https://www.eugeneho.kr/'}, {n:'물돌이호', sp:'쭈', nb:true, plat:'선상24', url:'https://muldori.sunsang24.com'}, {n:'자이언트호', sp:'쭈/갑', plat:'선상24', url:'http://rkclgh.sunsang24.com/'},
+      {n:'성령5호', sp:'쭈', plat:'자체 홈페이지', url:'http://www.sungryungho.com/'}, {n:'프랜드호', sp:'갑', alias:'프랜즈', nb:true, plat:'자체 홈페이지', url:'http://ospeed.kr/'}, {n:'발키리호', sp:'쭈/갑', nbv:true, plat:'자체 홈페이지', url:'http://오천루어스쿨.com/'},
       {n:'꽃돼지호', sp:'쭈', star:true, nb:true, plat:'선상24', url:'https://pigho.sunsang24.com'}, {n:'호랭이호', sp:'쭈', nb:true, plat:'선상24', url:'http://horeng2.sunsang24.com'},
-      {n:'도지호', sp:'쭈/갑', add:true, nb:true, plat:'선상24', url:'https://doji.sunsang24.com'}, {n:'금땡이호', sp:'쭈/갑', add:true, nb:true},
+      {n:'도지호', sp:'쭈/갑', add:true, nb:true, plat:'선상24', url:'https://doji.sunsang24.com'}, {n:'금땡이호', sp:'쭈/갑', add:true, nb:true, plat:'자체 홈페이지', url:'http://금땡이호.kr/'},
       {n:'해모수호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://haemosoo.sunsang24.com'}, {n:'동문낚시', sp:'쭈/갑', add:true, plat:'선상24', url:'https://dongmun.sunsang24.com'},
       /* 수첩에서 새로 추가 */
-      {n:'카즈미호', sp:'갑', nbv:true}, {n:'썬가드호', sp:'갑', nb:true, memo:'스피드선단'},
-      {n:'빅보스호', sp:'갑', nb:true}, {n:'메가호', sp:'갑', nb:true}, {n:'프린스호', sp:'갑', nb:true, plat:'선상24', url:'https://princeho.sunsang24.com'},
-      {n:'바이킹2호', sp:'갑', nb:true}, {n:'가즈아호', sp:'갑', nb:true}, {n:'독수리호', sp:'갑', nb:true},
-      {n:'캡틴호', sp:'갑', nb:true}, {n:'카이만호', sp:'갑', nb:true},
+      {n:'카즈미호', sp:'갑', nbv:true, plat:'자체 홈페이지', url:'https://www.xn--hg3b11w8xdjuj.com/'}, {n:'썬가드호', sp:'갑', nb:true, memo:'스피드선단', plat:'더피싱', url:'http://sinju.thefishing.kr/'},
+      {n:'빅보스호', sp:'갑', nb:true, plat:'선상24', url:'https://bigboss24.sunsang24.com/'}, {n:'메가호', sp:'갑', nb:true, plat:'자체 홈페이지', url:'http://ospeed.kr/'}, {n:'프린스호', sp:'갑', nb:true, plat:'선상24', url:'https://princeho.sunsang24.com'},
+      {n:'바이킹2호', sp:'갑', nb:true, plat:'선상24', url:'https://viking.sunsang24.com/'}, {n:'가즈아호', sp:'갑', nb:true, plat:'선상24', url:'https://ocpro.sunsang24.com/'}, {n:'독수리호', sp:'갑', nb:true, plat:'자체 홈페이지', url:'http://eagleho.com/'},
+      {n:'캡틴호', sp:'갑', nb:true, plat:'자체 홈페이지', url:'http://www.captainfishing.net/'}, {n:'카이만호', sp:'갑', nb:true},
       /* 2026-12-12 추가: 지난 출조 이력에 있던 배 */
-      {n:'뉴청해호', sp:'쭈', alias:'오천배낚시'},
+      {n:'뉴청해호', sp:'쭈', alias:'오천배낚시', plat:'자체 홈페이지', url:'http://ospeed.kr/'},
       /* 2026-12-12 추가: 트렁크TV 우럭 라이트지깅 조행(2025-01-31) */
       {n:'라라호', sp:'우럭·광어',
        addr:'충남 보령시 오천면 소성안길 63', tel:'010-9008-7564', plat:'더피싱',
        spec:'9.77톤 · 정원 20명 · 좌석 지정 예약 · 카드 결제 가능 · 1층·지하 선실 · 한강라면·붕어빵 서비스',
        op:'광어다운샷·우럭 라이트지깅·생새우 외수질·쭈갑·백조기 · 사무장(사모장) 상주 · 부흥석유 선착장',
        memo:'트렁크TV 우럭 라이트지깅',
-       sched:'공식 홈페이지(raraho.kr) 응답 없음 — 더피싱에서 예약·조황 확인', schedTag:'좌석지정·카드결제'}
+       sched:'공식 홈페이지(raraho.kr) 응답 없음 — 더피싱에서 예약·조황 확인', schedTag:'좌석지정·카드결제', plat:'자체 홈페이지', url:'http://raraho.kr/'}
     ]},
     { name:'대천항', port:'대천항', boats:[
-      {n:'뉴아인스호', sp:'갑', nb:true}, {n:'아인스호', sp:'갑', nb:true}, {n:'제우스호', sp:'쭈', nb:true},
-      {n:'아크호', sp:'갑'}, {n:'스페이스호', sp:'쭈', nb:true}, {n:'금까마귀호', sp:'쭈/갑', nb:true},
-      {n:'팀루피', sp:'', nb:true}, {n:'수퍼맨호', sp:'', nb:true}, {n:'스파이더호', sp:'', nb:true},
-      {n:'까칠이호', sp:'', nb:true}, {n:'야야호', sp:'', nb:true},
+      {n:'뉴아인스호', sp:'갑', nb:true, plat:'자체 홈페이지', url:'http://www.einsho.com/'}, {n:'아인스호', sp:'갑', nb:true, plat:'자체 홈페이지', url:'http://www.einsho.com/'}, {n:'제우스호', sp:'쭈', nb:true, plat:'자체 홈페이지', url:'http://www.ochzeus.com/'},
+      {n:'아크호', sp:'갑', plat:'더피싱', url:'http://hifishing.thefishing.kr/'}, {n:'스페이스호', sp:'쭈', nb:true, plat:'선상24', url:'https://spaceho.sunsang24.com/'}, {n:'금까마귀호', sp:'쭈/갑', nb:true, plat:'자체 홈페이지', url:'http://www.ochzeus.com/'},
+      {n:'팀루피', sp:'', nb:true, plat:'자체 홈페이지', url:'http://www.masterfishing.kr/'}, {n:'수퍼맨호', sp:'', nb:true, plat:'자체 홈페이지', url:'http://www.masterfishing.kr/'}, {n:'스파이더호', sp:'', nb:true, plat:'자체 홈페이지', url:'http://www.ochzeus.com/'},
+      {n:'까칠이호', sp:'', nb:true, plat:'자체 홈페이지', url:'http://까칠이호.com/'}, {n:'야야호', sp:'', nb:true, plat:'자체 홈페이지', url:'http://yayaho.kr/'},
       /* 2026-12-12 추가: 지난 출조 이력에 있던 배 */
       {n:'일복호', sp:'광어·우럭'},
       /* 2026-12-12 추가: 트렁크TV 먼바다 침선우럭 입문 조행(2023-02-11) */
@@ -1588,39 +1588,39 @@
       {n:'똥까호', sp:'갑', nbv:true, memo:'수첩 군산 항목에 다녀온 표시', plat:'선상24', url:'http://ddonggga.sunsang24.com'}
     ]},
     { name:'무창포항', port:'무창포항', boats:[
-      {n:'글로리호', sp:'갑', star:true}, {n:'지니피싱호', sp:'갑'}, {n:'배짱호', sp:'갑', star:true},
-      {n:'청춘호', sp:'갑'}, {n:'뉴체이스호', sp:'갑'}, {n:'히트호', sp:'갑'},
-      {n:'킹피쉬호', sp:'갑'}, {n:'피싱마린호', sp:'갑'}, {n:'헤라호', sp:'', nb:true}
+      {n:'글로리호', sp:'갑', star:true, plat:'자체 홈페이지', url:'http://www.gloryho.kr/'}, {n:'지니피싱호', sp:'갑', plat:'자체 홈페이지', url:'http://www.mbadafish.com/'}, {n:'배짱호', sp:'갑', star:true, plat:'자체 홈페이지', url:'http://www.chongkakho.com/'},
+      {n:'청춘호', sp:'갑', plat:'더피싱', url:'http://chungchun.thefishing.kr/'}, {n:'뉴체이스호', sp:'갑', plat:'자체 홈페이지', url:'http://www.muchangpofishing.com/'}, {n:'히트호', sp:'갑', plat:'자체 홈페이지', url:'http://www.chongkakho.com/'},
+      {n:'킹피쉬호', sp:'갑', plat:'자체 홈페이지', url:'http://www.kingfishing.net/'}, {n:'피싱마린호', sp:'갑', plat:'자체 홈페이지', url:'http://www.ssfish.kr/'}, {n:'헤라호', sp:'', nb:true, plat:'자체 홈페이지', url:'http://www.ssfish.kr/'}
     ]},
     { name:'홍원항', port:'홍원항', boats:[
-      {n:'비너스마린호', sp:'문어', star:true, nb:true}, {n:'뉴카니발호', sp:'쭈', star:true, nb:true},
-      {n:'도깨비호', sp:'쭈/갑', nb:true}, {n:'타이탄호', sp:'쭈/갑'}, {n:'제이티호', sp:'쭈', alias:'캡틴제이티', nb:true},
-      {n:'피싱매니아호', sp:'쭈/갑', add:true}, {n:'레드펄호', sp:'쭈/갑', add:true}, {n:'뉴해양호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://newhaeyang.sunsang24.com'}
+      {n:'비너스마린호', sp:'문어', star:true, nb:true, plat:'더피싱', url:'http://acefish.thefishing.kr/'}, {n:'뉴카니발호', sp:'쭈', star:true, nb:true, plat:'자체 홈페이지', url:'http://www.carnivalho.com/'},
+      {n:'도깨비호', sp:'쭈/갑', nb:true, plat:'자체 홈페이지', url:'http://www.doggaebi.kr/'}, {n:'타이탄호', sp:'쭈/갑', plat:'자체 홈페이지', url:'https://www.titanho.com/'}, {n:'제이티호', sp:'쭈', alias:'캡틴제이티', nb:true, plat:'선상24', url:'https://jt.sunsang24.com/'},
+      {n:'피싱매니아호', sp:'쭈/갑', add:true, plat:'더피싱', url:'http://hangu.thefishing.kr/'}, {n:'레드펄호', sp:'쭈/갑', add:true, plat:'자체 홈페이지', url:'http://www.hongwonhang.co.kr/'}, {n:'뉴해양호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://newhaeyang.sunsang24.com'}
     ]},
     { name:'비응항', port:'비응항', boats:[
-      {n:'이글스호', sp:'갑', star:true, nb:true}, {n:'블랙이글스호', sp:'문어', star:true, nb:true}, {n:'갈매기호', sp:'문어', star:true},
-      {n:'샤크호', sp:'쭈/갑', nb:true}, {n:'슈퍼마린호', sp:'갑', star:true, nb:true}, {n:'닥스호', sp:'갑', star:true, nb:true},
-      {n:'뚱스호', sp:'갑', star:true, alias:'상스', nb:true}, {n:'먹깨비호', sp:'갑', nb:true}, {n:'임마누엘호', sp:'문어/갑', star:true, nb:true, plat:'선상24', url:'http://gunsannaksi.sunsang24.com'},
-      {n:'바다하리호', sp:'갑', nb:true}, {n:'포세이돈호', sp:'문어/갑', nb:true, plat:'선상24', url:'http://gunsannaksi.sunsang24.com'}, {n:'아시아호', sp:'문어/갑', nb:true, plat:'선상24', url:'https://asiaho.sunsang24.com'},
-      {n:'다온호', sp:'문어', star:true, alias:'다은', nb:true}, {n:'오드리호', sp:'갑', nb:true, plat:'선상24', url:'http://af.sunsang24.com'}, {n:'고수호', sp:'문어/갑', nb:true, plat:'선상24', url:'https://daeil.sunsang24.com'}, {n:'365호', sp:'문어'}
+      {n:'이글스호', sp:'갑', star:true, nb:true, plat:'자체 홈페이지', url:'http://eaglesfishing.com/'}, {n:'블랙이글스호', sp:'문어', star:true, nb:true, plat:'자체 홈페이지', url:'http://eaglesfishing.com/'}, {n:'갈매기호', sp:'문어', star:true, plat:'선상24', url:'http://gull.sunsang24.com/'},
+      {n:'샤크호', sp:'쭈/갑', nb:true, plat:'선상24', url:'http://sharkho.sunsang24.com/'}, {n:'슈퍼마린호', sp:'갑', star:true, nb:true, plat:'선상24', url:'http://supermarine.sunsang24.com/'}, {n:'닥스호', sp:'갑', star:true, nb:true, plat:'선상24', url:'https://seo.sunsang24.com/'},
+      {n:'뚱스호', sp:'갑', star:true, alias:'상스', nb:true, plat:'선상24', url:'https://seo.sunsang24.com/'}, {n:'먹깨비호', sp:'갑', nb:true, plat:'더피싱', url:'http://secretbus.thefishing.kr/'}, {n:'임마누엘호', sp:'문어/갑', star:true, nb:true, plat:'선상24', url:'http://gunsannaksi.sunsang24.com'},
+      {n:'바다하리호', sp:'갑', nb:true, plat:'선상24', url:'https://badahariho.sunsang24.com/'}, {n:'포세이돈호', sp:'문어/갑', nb:true, plat:'선상24', url:'http://gunsannaksi.sunsang24.com'}, {n:'아시아호', sp:'문어/갑', nb:true, plat:'선상24', url:'https://asiaho.sunsang24.com'},
+      {n:'다온호', sp:'문어', star:true, alias:'다은', nb:true, plat:'선상24', url:'http://af.sunsang24.com/'}, {n:'오드리호', sp:'갑', nb:true, plat:'선상24', url:'http://af.sunsang24.com'}, {n:'고수호', sp:'문어/갑', nb:true, plat:'선상24', url:'https://daeil.sunsang24.com'}, {n:'365호', sp:'문어', plat:'선상24', url:'http://365ho.sunsang24.com/'}
     ]},
     { name:'격포항', port:'격포항', boats:[
-      {n:'새천년호', sp:'외수질'}, {n:'럭키스타호', sp:'외수질'}, {n:'넘버원1호', sp:'갑'},
-      {n:'넘버원2호', sp:'문어/외수질'}, {n:'카이저2호', sp:'외수질'}
+      {n:'새천년호', sp:'외수질', plat:'더피싱', url:'http://gogobada.thefishing.kr/'}, {n:'럭키스타호', sp:'외수질', plat:'더피싱', url:'http://luckystar.thefishing.kr/'}, {n:'넘버원1호', sp:'갑', plat:'자체 홈페이지', url:'http://격포프로낚시.kr/'},
+      {n:'넘버원2호', sp:'문어/외수질', plat:'자체 홈페이지', url:'http://격포프로낚시.kr/'}, {n:'카이저2호', sp:'외수질', plat:'자체 홈페이지', url:'http://www.banak24.com/'}
     ]},
     /* 오픈일정에만 있던 항구 */
-    { name:'방포항', port:'방포항', boats:[ {n:'헬로우피싱', sp:'쭈/갑', add:true} ]},
+    { name:'방포항', port:'방포항', boats:[ {n:'헬로우피싱', sp:'쭈/갑', add:true, plat:'선상24', url:'https://hello.sunsang24.com/'} ]},
     { name:'구매항', port:'구매항', boats:[
       {n:'아라온피싱호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://araon.sunsang24.com'}, {n:'악바리호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://akbari.sunsang24.com'}
     ]},
-    { name:'장고항', port:'장고항', boats:[ {n:'해안선호', sp:'쭈/갑', add:true} ]},
-    { name:'마량항', port:'마량항', boats:[ {n:'파워피싱호', sp:'쭈/갑', add:true} ]},
+    { name:'장고항', port:'장고항', boats:[ {n:'해안선호', sp:'쭈/갑', add:true, plat:'선상24', url:'https://coastline.sunsang24.com/'} ]},
+    { name:'마량항', port:'마량항', boats:[ {n:'파워피싱호', sp:'쭈/갑', add:true, plat:'자체 홈페이지', url:'http://mrpfishing.com/'} ]},
     /* 2026-12-12 추가: 도감에 카드가 없던 승선 선사(출조 이력에서 연결) */
     { name:'제주', port:'제주', sub:'제주항 · 심해 갑오징어', boats:[
-      {n:'비비호', sp:'갑', alias:'비비 1·2호', memo:'심해 갑오징어'}
+      {n:'비비호', sp:'갑', alias:'비비 1·2호', memo:'심해 갑오징어', plat:'자체 홈페이지', url:'http://stellafishing.kr/'}
     ]},
     { name:'여수', port:'여수', sub:'문어·섬치기', boats:[
-      {n:'만진스타호', sp:'문어'}
+      {n:'만진스타호', sp:'문어', plat:'선상24', url:'https://manjinstar.sunsang24.com/'}
     ]},
     { name:'태안권', port:'태안권', sub:'서해 · 좌대낚시', boats:[
       {n:'고려호', sp:'우럭', memo:'좌대낚시'}
