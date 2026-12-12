@@ -347,7 +347,7 @@
   .wx-badge.mid{color:#ffd77a;background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.34)}
   .wx-badge.bad{color:#ffb8a8;background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.4)}
   .wx-link{margin-left:auto;font-size:10px;font-weight:800;color:#8fd7f2;text-decoration:none;white-space:nowrap;opacity:.92}
-  .wx-link:active,.wx-inline:active{opacity:.6}
+  .wx-link:active{opacity:.6}
   .wx-sum{margin-top:5px;font-size:10.5px;line-height:1.5;color:var(--muted);letter-spacing:-.01em}
   .wx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:7px}
   table.wx-tbl{border-collapse:collapse;width:100%;min-width:322px;font-variant-numeric:tabular-nums}
@@ -362,7 +362,6 @@
   .wx-arw{display:inline-block;font-size:12px;line-height:1;color:#8fd7f2}
   .wx-dir{display:inline-block;font-size:10px;color:#c3dcea;margin-left:1px;min-width:1.9em}
   .wx-wait{margin-top:6px;font-size:11px;line-height:1.55;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:4px}
-  .wx-inline{color:#8fd7f2;font-weight:800;text-decoration:none}
   .wx-foot{margin-top:5px;font-size:9.5px;color:var(--muted-2);letter-spacing:-.01em}
   .wx-spin{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.6px solid rgba(143,215,242,.3);border-top-color:#8fd7f2;animation:wxs .8s linear infinite}
   @keyframes wxs{to{transform:rotate(360deg)}}
@@ -3411,14 +3410,13 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
   function wxInner(date){
     var cache = wxCached();
     if (!cache) {
-      if (WX.fail) return wxHead('') + '<div class="wx-wait">' + esc(WX.fail) + ' · <a class="wx-inline" href="' + WX.wf + '" target="_blank" rel="noopener noreferrer">Windfinder 보령 ↗</a></div>';
+      if (WX.fail) return wxHead('') + '<div class="wx-wait">' + esc(WX.fail) + ' — Windfinder에서 직접 확인해 주세요</div>';
       return wxHead('') + '<div class="wx-wait"><span class="wx-spin"></span>예보 불러오는 중…</div>';
     }
     var day = wxDay(cache, date);
     if (!day) {
       var dd = wxDaysAhead(date);
-      return wxHead('') + '<div class="wx-wait">예보 16일 전부터 자동 표시 (현재 D-' + (dd > 0 ? dd : 0) + ') · ' +
-        '<a class="wx-inline" href="' + WX.wf + '" target="_blank" rel="noopener noreferrer">Windfinder 보령 ↗</a></div>';
+      return wxHead('') + '<div class="wx-wait">예보 16일 전부터 자동 표시 (현재 D-' + (dd > 0 ? dd : 0) + ') — 그 전 날씨는 Windfinder에서 확인</div>';
     }
     var sum = '주간(06~18시) 최대 ' + (day.maxWind === null ? '–' : day.maxWind.toFixed(1) + 'm/s') +
       (day.maxGust === null ? '' : ' · 돌풍 ' + day.maxGust.toFixed(1) + 'm/s') +
