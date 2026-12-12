@@ -102,6 +102,8 @@
   }
   .tab em{font-style:normal;font-size:15px;line-height:1.05}
   .tab span{white-space:nowrap}
+  /* 라이트박스(.lb) 클래스와 이름이 겹쳐 탭 글자가 숨는 문제 수정 */
+  .tab .lb{position:static;inset:auto;z-index:auto;display:inline;background:none;overflow:visible}
   .tab[aria-selected="true"]{
     background:linear-gradient(145deg,#0c4a6e,#0f766e);color:#f0fdff;
     box-shadow:0 6px 16px -8px rgba(13,148,136,.95), inset 0 1px 0 rgba(255,255,255,.22);
@@ -504,9 +506,10 @@
     .tab{min-width:0;padding:7px 7px;font-size:10.5px}
     .tab em{font-size:14px}
   }
-  /* 좀은 화면에서는 탭 이름을 짧게 (가로 스크롤 없이 6개가 한 줄에) */
+  /* 좁은 화면에서는 탭 이름을 짧게 (가로 스크롤 없이 한 줄에) */
   .tab .lb2{display:none}
-  @media (max-width:430px){
+  @media (max-width:879px){ .tab{min-width:0} }
+  @media (max-width:560px){
     .tab .lb1{display:none}
     .tab .lb2{display:inline}
     .tabbar-in{gap:3px;padding:5px}
@@ -891,8 +894,8 @@
 
     /* capsule tab bar: 중앙 정렬 · 최대 720px */
     .tabbar{margin:0 -24px;padding:10px 24px 12px}
-    .tabbar-in{max-width:720px;margin:0 auto;justify-content:center;gap:5px}
-    .tab{flex:0 1 auto;flex-direction:row;min-width:0;padding:8px 15px;gap:7px;font-size:12.5px}
+    .tabbar-in{max-width:880px;margin:0 auto;justify-content:center;gap:5px}
+    .tab{flex:0 1 auto;flex-direction:row;min-width:0;padding:8px 11px;gap:6px;font-size:12px}
     .tab em{font-size:16px}
 
     /* 물때달력: PC에서는 칸을 넓게 */
@@ -1103,7 +1106,7 @@
         <div class="hero-stats">
           <div class="hstat"><b id="winterStatBoats">0</b><span>겨울침선 선사</span></div>
           <div class="hstat"><b id="winterStatPorts">0</b><span>항구</span></div>
-          <div class="hstat warn"><b>11~3월</b><span>시즌</span></div>
+          <div class="hstat warn"><b style="white-space:nowrap;font-size:19px">11~3월</b><span>시즌</span></div>
         </div>
       </div>
 
@@ -1418,7 +1421,7 @@
 
   /* --- ❄️ 겨울침선: 11~3월 먼바다 우럭·침선 출조 선사 --- */
   var WINTER = [
-    { port:'신진도항', n:'태풍호', tag:'대표', desc:'11~3월 먼바다 침선 우럭 · 18인승 · 04:00 집결(신진부두길 118) / 05:00 출항 · 자리 추첨제', tel:'010-5404-9992' },
+    { port:'신진도항', n:'태풍호', tag:'대표', noSpec:true, desc:'11~3월 먼바다 침선 우럭 · 18인승 · 04:00 집결(신진부두길 118) / 05:00 출항 · 자리 추첨제', tel:'010-5404-9992' },
     { port:'남당항', n:'워너비호', tag:'막내선장', desc:'남당피싱 겨울 우럭·열기 · 좌석지정 · 예약은 더피싱에서' },
     { port:'남당항', n:'장현호', tag:'캡틴블랙', desc:'남당피싱 겨울 우럭·열기 · 사무장 탑승 · 예약은 더피싱에서' },
     { port:'삼길포항', n:'넘버원호', tag:'겨울 우럭', desc:'12월 겨울 우럭·광어 예약 중 · 9.77톤 21인승 · 좌석지정 · 사무장 · 도시락 제공' },
@@ -2762,7 +2765,7 @@
             (b && b.star ? '<span class="dd soon">⭐ 추천</span>' : '') +
           '</div>' +
           '<div class="note">' + esc(w.desc) + '</div>' +
-          (b && b.spec ? '<div class="note muted-note">' + esc(b.spec) + '</div>' : '') +
+          (b && b.spec && !w.noSpec ? '<div class="note muted-note">' + esc(b.spec) + '</div>' : '') +
           '<div class="card-foot">' +
             homeBtn(r.url, w.port, w.n) +
             (r.tel ? '<a class="btn ghost sm" href="tel:' + esc(String(r.tel).replace(/[^0-9+]/g, '')) + '">☎ ' + esc(r.tel) + '</a>' : '') +
