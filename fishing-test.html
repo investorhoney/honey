@@ -1032,7 +1032,7 @@
   .temp-d.flat b{color:#cfe6f4}
   .temp-chart-wrap{position:relative;margin-top:11px;border:1px solid var(--line);border-radius:14px;
     padding:6px 4px 2px;background:rgba(3,14,25,.55)}
-  .temp-chart{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none}
+  .temp-chart{display:block;width:100%;max-width:640px;margin:0 auto;height:auto;touch-action:pan-y;user-select:none}
   .temp-chart .tc-grid{stroke:rgba(125,211,252,.13);stroke-width:1}
   .temp-chart .tc-axis{fill:#7f9db2;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
   .temp-chart .tc-past{fill:none;stroke:#38bdf8;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
@@ -1100,6 +1100,7 @@
   .trip-vid-url{display:flex;gap:6px;margin-top:7px}
   .trip-vid-url .inp{flex:1;min-width:0;padding:7px 9px;font-size:11.5px}
   .trip-vid-busy{margin:6px 0 0;font-size:10.5px;color:#8fd0ea;line-height:1.5}
+  .trip-vid-busy.err{color:#ffd7a1}
   .trip-vid-hint{margin:6px 0 0;font-size:10px;line-height:1.55;color:var(--muted-2)}
   @media (max-width:430px){
     .temp-now b{font-size:29px}
@@ -2543,7 +2544,7 @@
   /* ============================ 상태 ============================ */
   var state = { fleetNotes:{}, trips:null, customFleets:{}, checks:{}, tips:[], tipsAt:0, seededAt:0, checksAt:0, checkItems:null, checkItemsAt:0,
     gearItems:null, gearItemsAt:0, checkGroups:null, checkGroupsAt:0 };
-  var ui = { tab:'open', tipCat:'all', tipForm:null, tipDraft:null, tipPhotos:[], tipBusy:0, lb:null, openPort:'all', openMonth:'all', fleetPort:'all', fleetQ:'', fleetStar:false, fleetNb:false, fleetNbv:false, fleetRecorded:false, tripForm:null, tripPhotos:[], tripBusy:0, tripVideos:[], tripVideoBusy:0, tempStation:'namdang', tcTideDate:'', tcTideStation:'namdang', addFleet:false, tideDate:'', tideStation:'namdang', gearSeason:'all', gearEdit:false, gearForm:null, checkEdit:{}, checkForm:null, groupForm:null, tcMonth:'9', tcFilter:'all', tcSel:null, tripPrefill:null,
+  var ui = { tab:'open', tipCat:'all', tipForm:null, tipDraft:null, tipPhotos:[], tipBusy:0, lb:null, openPort:'all', openMonth:'all', fleetPort:'all', fleetQ:'', fleetStar:false, fleetNb:false, fleetNbv:false, fleetRecorded:false, tripForm:null, tripPhotos:[], tripBusy:0, tripVideos:[], tripVideoBusy:0, tripVideoErr:'', tempStation:'namdang', tcTideDate:'', tcTideStation:'namdang', addFleet:false, tideDate:'', tideStation:'namdang', gearSeason:'all', gearEdit:false, gearForm:null, checkEdit:{}, checkForm:null, groupForm:null, tcMonth:'9', tcFilter:'all', tcSel:null, tripPrefill:null,
     sheet:{ id:null, draftStatus:'none', draftRating:0, memo:'', memoDirty:false, histForm:null, histDate:'', histSp:'', histCatch:'', histMemo:'' } };
   var boatsCache = null;
 
@@ -3619,16 +3620,19 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     var mk = '';
     [[maxI, '최고', '', -1], [minI, '최저', 'sm', 1]].forEach(function(o){
       var x = X(o[0]), y = Y(days[o[0]].avg);
+      var anchor = x < 86 ? 'start' : (x > W - 86 ? 'end' : 'middle');
+      var lx = anchor === 'start' ? x - 2 : (anchor === 'end' ? x + 2 : x);
       mk += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.2" fill="#8ef4e3"/>' +
-        '<text class="tc-lbl ' + o[2] + '" x="' + x.toFixed(1) + '" y="' + (y + (o[3] < 0 ? -9 : 17)).toFixed(1) + '" text-anchor="middle">' + o[1] + ' ' + days[o[0]].avg.toFixed(1) + '℃</text>';
+        '<text class="tc-lbl ' + o[2] + '" x="' + lx.toFixed(1) + '" y="' + (y + (o[3] < 0 ? -9 : 17)).toFixed(1) + '" text-anchor="' + anchor + '">' + o[1] + ' ' + days[o[0]].avg.toFixed(1) + '℃</text>';
     });
     var todayX = X(ti);
     var todayMark = '<line class="tc-today" x1="' + todayX.toFixed(1) + '" y1="' + (T - 6) + '" x2="' + todayX.toFixed(1) + '" y2="' + (H - B) + '"/>';
-    if (ti < n - 1) todayMark += '<text class="tc-lbl sm" x="' + (todayX + 5).toFixed(1) + '" y="' + (T + 4) + '">오늘</text>';
+    if (ti < n - 1) todayMark += '<text class="tc-lbl sm" x="' + (todayX + (todayX > W - 120 ? -5 : 5)).toFixed(1) + '" y="' + (T + 4) + '" text-anchor="' + (todayX > W - 120 ? 'end' : 'start') + '">오늘</text>';
     var curLbl = '';
     if (d.cur && ti !== maxI && ti !== minI) {
       var cy = Y(days[ti].avg);
-      curLbl = '<text class="tc-lbl" x="' + (todayX - 6).toFixed(1) + '" y="' + (cy + 17).toFixed(1) + '" text-anchor="end">현재 ' + d.cur.v.toFixed(1) + '℃</text>';
+      var canchor = todayX > W - 110 ? 'end' : 'middle';
+      curLbl = '<text class="tc-lbl" x="' + (canchor === 'end' ? todayX - 6 : todayX).toFixed(1) + '" y="' + (cy + 17).toFixed(1) + '" text-anchor="' + canchor + '">현재 ' + d.cur.v.toFixed(1) + '℃</text>';
     }
     return '<svg class="temp-chart" viewBox="0 0 560 210" role="img" aria-label="' + esc(d.station.label) + ' 표층 수온 67일 추이 그래프">' +
       '<defs><linearGradient id="tempGrad" x1="0" y1="0" x2="0" y2="1">' +
@@ -4444,8 +4448,9 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
   function storageErrText(e){
     var c = String((e && (e.code || e.message)) || '');
     if (/unauthorized|permission|PERMISSION_DENIED/i.test(c)) return 'Firebase Storage 보안 규칙이 업로드를 막고 있어요. Firebase 콘솔 > Storage > 규칙에서 rooms/kgh-fishing-log-2026/videos 쓰기를 허용하면 올라갑니다. 지금은 아래 “동영상 링크” 칸에 유튜브·네이버TV 같은 주소를 넣어 주세요.';
+    if (/storage\/unknown|unknown error/i.test(c)) return 'Firebase Storage 버킷이 아직 없거나 사용 설정이 안 되어 있어요(서버가 storage/unknown으로 응답). Firebase 콘솔 > Storage에서 버킷을 시작하면 업로드되고, 그 전에는 아래 “동영상 링크” 칸에 주소를 붙여 주세요.';
     if (/quota|exceeded|storage\/retry-limit/i.test(c)) return 'Storage 저장·전송 한도를 넘었어요. 용량이 큰 영상은 링크로 붙여 주세요.';
-    if (/cors|network|timeout|unavailable|unknown/i.test(c)) return 'Storage 버킷에 연결하지 못했어요(CORS·네트워크). 아래 “동영상 링크” 칸에 주소를 붙여 넣으면 카드에서 열 수 있어요.';
+    if (/cors|network|timeout|unavailable/i.test(c)) return 'Storage 버킷에 연결하지 못했어요(CORS·네트워크). 아래 “동영상 링크” 칸에 주소를 붙여 넣으면 카드에서 열 수 있어요.';
     return '동영상 업로드에 실패했어요' + (c ? ' (' + c + ')' : '') + '. 아래 “동영상 링크” 칸을 이용해 주세요.';
   }
   function uploadTripVideo(file, onProgress){
@@ -4468,9 +4473,8 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     var busy = (ui.tripBusy || 0) > 0 || (ui.tripVideoBusy || 0) > 0;
     b.disabled = busy;
     b.textContent = busy ? '사진·동영상 처리 중…' : (ui.tripForm && ui.tripForm !== 'new' ? '저장' : '추가');
-    var n1 = $('tripPhotoBusy'), n2 = $('tripVideoBusy');
+    var n1 = $('tripPhotoBusy');
     if (n1) n1.textContent = (ui.tripBusy || 0) > 0 ? '📷 사진을 줄이는 중이에요 · 끝나면 저장할 수 있어요' : '';
-    if (n2 && !n2.getAttribute('data-msg')) n2.textContent = (ui.tripVideoBusy || 0) > 0 ? '🎬 동영상을 올리는 중이에요…' : '';
   }
   function renderTripPhotoGrid(){
     var host = $('tripPhotoGrid'), list = ui.tripPhotos || [];
@@ -4548,7 +4552,12 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     if (btn) btn.disabled = list.length >= VIDEO_MAX;
     updateTripSaveBtn();
   }
-  function setVideoBusy(txt){ ui.tripVideoBusyTxt = txt; var el = $('tripVideoBusy'); if (el) { if (txt) el.setAttribute('data-msg', '1'); else el.removeAttribute('data-msg'); el.textContent = txt || ((ui.tripVideoBusy || 0) > 0 ? '🎬 동영상을 올리는 중이에요…' : ''); } }
+  function setVideoBusy(txt, isErr){
+    var el = $('tripVideoBusy');
+    if (!el) return;
+    el.textContent = txt || '';
+    if (el.classList) el.classList.toggle('err', !!isErr);
+  }
   function addTripVideoFiles(files){
     if (!files || !files.length) return;
     var list = ui.tripVideos || (ui.tripVideos = []);
@@ -4563,6 +4572,7 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     var room = VIDEO_MAX - list.length;
     if (room <= 0) { toast('동영상은 ' + VIDEO_MAX + '개까지 붙일 수 있어요'); return; }
     arr = arr.slice(0, room);
+    ui.tripVideoErr = '';
     ui.tripVideoBusy = (ui.tripVideoBusy || 0) + arr.length;
     setVideoBusy('🎬 동영상 ' + arr.length + '개를 Firebase Storage에 올리는 중…');
     renderTripVideoList();
@@ -4575,12 +4585,13 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
           list.push(v);
           setVideoBusy('');
         }).catch(function(e){
-          setVideoBusy(storageErrText(e));
+          ui.tripVideoErr = storageErrText(e);
+          setVideoBusy(ui.tripVideoErr, true);
           toast('동영상은 링크로 붙여 주세요');
         }).then(function(){
           ui.tripVideoBusy = Math.max(0, (ui.tripVideoBusy || 1) - 1);
           renderTripVideoList();
-          if ((ui.tripVideoBusy || 0) === 0) setTimeout(function(){ if (!ui.tripVideoBusy) setVideoBusy(''); }, 4500);
+          if ((ui.tripVideoBusy || 0) === 0) setVideoBusy(ui.tripVideoErr || '', !!ui.tripVideoErr);
         });
       });
     });
@@ -4616,13 +4627,14 @@ var TIDE_STATIONS = [{"id":"namdang","label":"남당항","sub":"남당피싱·�
     ui.tripForm = id;
     ui.tripBusy = 0;
     ui.tripVideoBusy = 0;
+    ui.tripVideoErr = '';
     ui.tripPhotos = tripPhotosOf(editing).map(function(pid){ return { pid: pid, isNew: false }; });
     ui.tripVideos = tripVideosOf(editing);
     ensureThumbs(ui.tripPhotos.map(function(p){ return p.pid; }));
     renderTrips();
   }
   function endTripForm(){
-    ui.tripForm = null; ui.tripPhotos = []; ui.tripVideos = []; ui.tripBusy = 0; ui.tripVideoBusy = 0;
+    ui.tripForm = null; ui.tripPhotos = []; ui.tripVideos = []; ui.tripBusy = 0; ui.tripVideoBusy = 0; ui.tripVideoErr = '';
   }
   function tripSliderHtml(t){
     var pids = tripPhotosOf(t);
