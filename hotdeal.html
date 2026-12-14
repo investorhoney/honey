@@ -561,7 +561,7 @@
       : '<span class="pct ' + pctClass + '">' + esc((Math.round(p * 10) / 10)) + '<small>%↓</small></span>';
 
     var chips = chipList(d.tier).filter(function(t){
-      return t !== d.label && t !== "역대최저";
+      return t !== d.label;
     }).map(function(t){
       var hot = /역대최저|최저|핫딜|🔥/.test(t);
       return '<span class="tag' + (hot ? " hot" : "") + '">' + esc(t) + "</span>";
