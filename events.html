@@ -315,7 +315,7 @@
 
     <p class="foot" id="footNote">
       <b>2026-12-14 기준</b> 공개된 공고를 정리한 목록이에요. 마감·경품·당첨 인원은 주최 기관 사정으로 바뀔 수 있으니 응모 전 공고 원문을 한 번 더 확인하세요.
-      <b>응모 완료 체크</b>는 이 기기 브라우저(localStorage)에만 저장되고 서버로 전송되지 않아요.
+      <b>응모 완료 체크</b>는 이 기기 브라우저(localStorage)에만 저장되고 서버로 전송되지 않아요. <b>2026-12-14 응모를 마친 6건</b>(식품안전정보원·성평등가족부·방송통계포털·광산구·부산항만공사·서울시)은 어느 기기에서 열어도 완료로 표시돼요.
       <span class="foot-row">
         <a class="foot-link" href="fishing.html">🚢 낚시계획</a>
         <a class="foot-link" href="index.html">📈 투자스캐너</a>
@@ -491,6 +491,18 @@
   var DONE_KEY = "honey-events-done-v1";
   var PREF_KEY = "honey-events-pref-v1";
 
+  // 2026-12-14 실제로 응모를 마친 6건.
+  // localStorage는 기기마다 따로라서, 어느 기기에서 열어도 완료로 보이도록 페이지에 함께 기록해 둔다.
+  // (서울 중구청 '순신의 동작에 한마디'는 AI 자동응모 금지 조건이라 넣지 않았다)
+  var DONE_DEFAULT = {
+    "ev-tfood": true,
+    "ev-mogef": true,
+    "ev-mediastat": true,
+    "ev-gwangsan": true,
+    "ev-bpa": true,
+    "ev-seoul": true
+  };
+
   var today = new Date();
   today.setHours(0,0,0,0);
 
@@ -533,7 +545,10 @@
     if(d <= 3) return "dd soon";
     return "dd";
   }
-  function isDone(id){ return doneMap[id] === true; }
+  function isDone(id){
+    if(Object.prototype.hasOwnProperty.call(doneMap, id)) return doneMap[id] === true;
+    return DONE_DEFAULT[id] === true;
+  }
   function num(n){ return n.toLocaleString("ko-KR"); }
   function fmtDate(dt){
     return dt.getFullYear() + "-" + String(dt.getMonth()+1).padStart(2,"0") + "-" + String(dt.getDate()).padStart(2,"0");
@@ -660,8 +675,8 @@
     for(var i = 0; i < EVENTS.length; i++){
       if(EVENTS[i].id === id){ ev = EVENTS[i]; break; }
     }
-    if(doneMap[id]){
-      delete doneMap[id];
+    if(isDone(id)){
+      doneMap[id] = false;
       toast("응모 완료를 해제했어요");
     }else{
       doneMap[id] = true;
@@ -717,9 +732,10 @@
 
   // reset done records
   document.getElementById("resetDoneBtn").addEventListener("click", function(){
-    if(Object.keys(doneMap).length === 0){ toast("지울 완료 기록이 없어요"); return; }
-    if(window.confirm("이 기기에 저장된 응모 완료 체크를 모두 지울까요?")){
+    if(EVENTS.filter(function(ev){ return isDone(ev.id); }).length === 0){ toast("지울 완료 기록이 없어요"); return; }
+    if(window.confirm("저장된 응모 완료 체크를 모두 지울까요?")){
       doneMap = {};
+      Object.keys(DONE_DEFAULT).forEach(function(k){ doneMap[k] = false; });
       saveJSON(DONE_KEY, doneMap);
       render();
       toast("완료 기록을 지웠어요");
