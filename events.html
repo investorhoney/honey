@@ -81,15 +81,15 @@
     border-bottom:1px solid rgba(236,72,153,.09);
   }
   .tabbar-in{
-    display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-    background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;
+    display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 6px;
     box-shadow:0 12px 26px -20px rgba(219,39,119,.8), inset 0 1px 0 #fff;
   }
   .tabbar-in::-webkit-scrollbar{display:none}
   .tab{
     flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;
-    padding:8px 10px;border:0;border-radius:999px;background:transparent;cursor:pointer;
-    color:var(--muted);font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.03em;
+    padding:8px 9px;border:0;border-radius:999px;background:transparent;cursor:pointer;
+    color:var(--muted);font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.03em;
     white-space:nowrap;min-width:0;transition:background .18s,color .18s,box-shadow .18s;
   }
   .tab em{font-style:normal;font-size:13px;line-height:1}
@@ -229,11 +229,14 @@
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
+  @media (max-width:480px){
+    .tab .cnt{display:none}
+  }
   @media (max-width:430px){
     .tab .lb1{display:none}
     .tab .lb2{display:inline}
-    .tab{padding:8px 8px;font-size:11px;gap:3px}
-    .tab em{font-size:12.5px}
+    .tab{padding:8px 6px;font-size:10.5px;gap:3px}
+    .tab em{font-size:12px}
     .sitenav a span{display:none}
     .sitenav a{padding:8px 9px;font-size:13px}
     .brand h1{font-size:16px}
