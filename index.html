@@ -6408,6 +6408,36 @@ try {
     var L1 = luminance(a), L2 = luminance(b);
     return (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
   }
+  function toHsl(hexColor) {
+    var c = toRgb(hexColor).map(function (v) { return v / 255; });
+    var mx = Math.max.apply(null, c), mn = Math.min.apply(null, c), d = mx - mn;
+    var h = 0, s = 0, l = (mx + mn) / 2;
+    if (d) {
+      s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      if (mx === c[0]) h = ((c[1] - c[2]) / d + (c[1] < c[2] ? 6 : 0));
+      else if (mx === c[1]) h = (c[2] - c[0]) / d + 2;
+      else h = (c[0] - c[1]) / d + 4;
+      h *= 60;
+    }
+    return [h, s, l];
+  }
+  function fromHsl(h, s, l) {
+    h = ((h % 360) + 360) % 360;
+    var c = (1 - Math.abs(2 * l - 1)) * s;
+    var x = c * (1 - Math.abs((h / 60) % 2 - 1));
+    var m = l - c / 2, r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; }
+    else if (h < 180) { g = c; b = x; } else if (h < 240) { g = x; b = c; }
+    else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+    return hex([(r + m) * 255, (g + m) * 255, (b + m) * 255]);
+  }
+  /* 강조색의 짝 — 파랑·보라 계열은 색상환을 돌려 그라디언트를 만들고,
+     그 밖(주황·초록 등)은 같은 색조에서 밝기만 옮겨 튀지 않게 한다 */
+  function accentPair(accent, light) {
+    var hsl = toHsl(accent), h = hsl[0], sat = hsl[1], lum = hsl[2];
+    if (h >= 195 && h <= 295) return fromHsl(h + 32, Math.min(1, sat * 1.02), Math.min(0.9, lum + (light ? 0.03 : 0.06)));
+    return fromHsl(h, Math.min(1, sat * 1.04), Math.max(0.16, light ? lum - 0.13 : lum + 0.1));
+  }
 
   /* ---------- 상태 ---------- */
   var state = null;   /* null = CSS 기본값(기본 밝은 화면) */
@@ -6464,7 +6494,7 @@ try {
     d['--link'] = light ? mix(accent, text, 0.25) : mix(accent, '#ffffff', 0.35);
 
     d['--accent'] = accent;
-    d['--accent-2'] = mix(accent, light ? '#7b45e8' : '#a87bff', 0.55);
+    d['--accent-2'] = accentPair(accent, light);
     d['--accent-ink'] = light ? mix(accent, text, 0.22) : mix(accent, '#ffffff', 0.55);
     d['--accent-ink-2'] = light ? mix(accent, text, 0.35) : mix(accent, '#ffffff', 0.4);
     d['--accent-bg'] = alpha(accent, light ? 0.09 : 0.22);
