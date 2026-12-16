@@ -6713,10 +6713,13 @@ try {
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && modal && modal.classList.contains('on')) close();
   });
-  var resetBtn = document.getElementById('themeReset');
-  if (resetBtn) resetBtn.addEventListener('click', function () {
+  function resetTheme() {
     try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
     apply(null, { save: false });
+  }
+  var resetBtn = document.getElementById('themeReset');
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    resetTheme();
     toast('기본 밝은 화면으로 초기화했어요');
   });
 
@@ -6731,7 +6734,7 @@ try {
     open: open,
     close: close,
     current: function () { return current(); },
-    reset: function () { apply(null, { save: false }); },
+    reset: resetTheme,
     apply: apply
   };
 })();
